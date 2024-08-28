@@ -1,5 +1,7 @@
 Welcome to the loki wiki!
 
+Creating a new application repository? Start with the [application repository layout guide](Guidance-on-LOKI-Project-Toplevel-Design), and see [LOKI-based Adapter Creation](Guidance-on-Carrier-Class-Creation).
+
 ## Code Reference
 
 The LOKI base adapter code is documented with Sphinx. See the `./docs/` directory. See also the [maintainer LOKI adapter wiki page](Maintainer-LOKI-Carrier-Class-Documentation).
