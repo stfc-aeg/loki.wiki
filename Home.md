@@ -18,3 +18,4 @@ The LOKI base adapter code is documented with Sphinx. See the `./docs/` director
 | [Creating Live-mounted Debug Virtual Environments](../Process-For-Creating-LOKI-Control-Host-Virtual-Environments) |  | :heavy_check_mark: | :heavy_check_mark: |
 | [Altering the Hardware Design](../Guidance-on-Altering-Hardware-Design) |  |  | ✔️ |
 | [Upgrading LOKI Kernel version](../Upgrading-LOKI-Kernel-Version) |  |  | ✔️ |
+| [LOKI-based Adapter Maintainer Docs](../Maintainer-LOKI-Carrier-Class-Documentation) |  |  | ✔️ |
