@@ -1,5 +1,9 @@
 Welcome to the loki wiki!
 
+## Code Reference
+
+The LOKI base adapter code is documented with Sphinx. See the `./docs/` directory. See also the [maintainer LOKI adapter wiki page](../Maintainer-LOKI-Carrier-Class-Documentation).
+
 ## Relevant Documentation:
 - **Users:** Those using LOKI systems at experiments, using pre-built images.
 - **Developers:** Those building control systems with the LOKI platform, developing application-specifics.
@@ -7,4 +11,10 @@ Welcome to the loki wiki!
 
 | Guide | Users | Developers | Maintainers |
 | - | ----- | ---------- | ----------- |
-| [Booting, Updating, Debugging and Configuring LOKI Systems](../Booting-Updating-Debugging-and-Configuring-LOKI-Systems) | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | 
+| [Booting, Updating, Debugging and Configuring LOKI Systems](../Booting-Updating-Debugging-and-Configuring-LOKI-Systems) | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
+| [System Integration](../Guidance-on-Integration) |  | :heavy_check_mark: | :heavy_check_mark: |
+| [Application Repository Toplevel Design](../Guidance-on-LOKI-Project-Toplevel-Design) |  | :heavy_check_mark: | :heavy_check_mark: |
+| [LOKI-based Adapter Creation](../Guidance-on-Carrier-Class-Creation) |  | :heavy_check_mark: | :heavy_check_mark: |
+| [Creating Live-mounted Debug Virtual Environments](../Process-For-Creating-LOKI-Control-Host-Virtual-Environments) |  | :heavy_check_mark: | :heavy_check_mark: |
+| [Altering the Hardware Design](../Guidance-on-Altering-Hardware-Design) |  |  | ✔️ |
+| [Upgrading LOKI Kernel version](../Upgrading-LOKI-Kernel-Version) |  |  | ✔️ |
