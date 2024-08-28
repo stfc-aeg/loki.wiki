@@ -16,7 +16,7 @@ This part of the project will as a minimum include:
 And optionally:
 - Sequences for the odin-sequencer
 
-#TODO Explain general structure of a project, what ties into what, how ABCs have been used (some of this may go in [[Zynq Control - Maintainer LOKI Carrier Class Documentation]]).
+#TODO Explain general structure of a project, what ties into what, how ABCs have been used (some of this may go in [Maintainer LOKI Carrier Class Documentation](Maintainer-LOKI-Carrier-Class-Documentation).
 #TODO generally advertise what functionality is available in the base code already (in less detail than below summary)
 
 ## A Note on Function Scope
