@@ -51,6 +51,8 @@ from loki.adapter import LokiCarrier_1v0, DeviceHandler
 
 class LokiCarrier_BabyD (LokiCarrier_1v0):
     def __init__(self, **kwargs):
+        self._logger = logging.getLogger('LOKI-based Carrier')
+
         # Must currently be set to ~something~ due to bug
         self._default_clock_config = 'ZL30266_LOKI_Nosync_500MHz_218MHz.mfg'
         kwargs.setdefault('clkgen_base_dir', './clkgen/')
