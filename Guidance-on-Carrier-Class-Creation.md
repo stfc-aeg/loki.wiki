@@ -61,8 +61,6 @@ class LokiCarrier_BabyD (LokiCarrier_1v0):
 
 Create your adapter class as normal, but it is suggested that you read and make use of the functionality provided by the base class, documented in detail [below](#utilising-base-carrier-functionality).
 
-#TODO Define any lines that might fall into typical roles like `app_en` or `per_en`, as these have provided functions and parameter tree entries already
-
 ### 3. Creation of the ASIC Class
 #TODO General suggestions, not requirements: just explain how the register controller works
 
