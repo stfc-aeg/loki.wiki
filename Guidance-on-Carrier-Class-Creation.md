@@ -7,7 +7,7 @@ References to the actual creation of images for LOKI-based systems, altering the
 Creating new carrier base classes is also out of scope.
 See [[#Related]].
 
-It is assumed that the top-level project has already been created elsewhere, and that this 'control' portion of the project is either within the overall application repository or a standalone repository that will be installed into the image with Yocto (see #TODO for further details).
+It is assumed that the top-level project has already been created elsewhere, and that this 'control' portion of the project is either within the overall application repository (in a toplevel `./control` directory) or a standalone repository that will be installed into the image with Yocto (see [Yocto Layer for Odin Control](Yocto-Layer-for-Odin-Control) for further details).
 
 This part of the project will as a minimum include:
 - Python source for any application-specific odin-control adapters
@@ -21,12 +21,22 @@ And optionally:
 
 ## A Note on Function Scope
 #TODO Talk about function visibility- anything without an underscore should be considered 'resonable callable' by someone running sequences from the UI. Everything else should be hidden. I have a repeated pattern of external functions, internal loops, and internal direct read functions. See the thread creation section.
+
 ## General Steps
+These general steps assume that you are currently in the control root directory, either in a control repository for your project, or a subdirectory in a general project.
+
 ### 1. Creation of the Project
+
+1. Create a directory for python adapter source code
+```bash
+mkdir src
+mkdir src/carrier
+```
+
+
 #TODO
-### 2. Creation of the Adapter
-#TODO
-### 3. Creation of the Carrier Class
+
+### 2. Creation of the Carrier Class
 #TODO
 #TODO add functionality that ties in with existing tasks: for example, setting up the clock generator, adding any environmental monitoring devices. Probably do pin mapping first.
 #TODO Define any lines that might fall into typical roles like `app_en` or `per_en`, as these have provided functions and parameter tree entries already
@@ -35,8 +45,25 @@ And optionally:
 #### Bare Minimum Requirements Imposed By Abstract Base Class
 #TODO
 #TODO extending parameter tree
-### 4. Creation of the ASIC Class
+
+### 3. Creation of the ASIC Class
 #TODO General suggestions, not requirements: just explain how the register controller works
+
+### 4. Creation of the Adapter
+
+Create the adapter source file. The exact contents of this is beyond scope, but it should at least instantiate your new carrier class. See the [BabyD version for an example](https://github.com/stfc-aeg/babyd-embedded/blob/main/control/src/carrier/adapter.py).
+
+```bash
+touch src/carrier/adapter.py
+```
+
+Note that it will also need to provide context for functions within the carrier and ASIC classes to be accessible from the sequencer.
+An example of this (where the ASIC is instantiated inside the carrier) from BabyD looks like this (added to the `ApiAdapter`'s `initialize` function:
+```python
+self.adapters['odin_sequencer'].add_context('carrier', self.carrier)
+self.adapters['odin_sequencer'].add_context('asic', self.carrier._asic)
+```
+
 ### 5. Creation of the Configuration File
 #TODO 
 #TODO the carrier configuration file specifies the static directory where the UI will need to be installed to, in the Yocto recipe... which is a standardised place, though the exact location of this in the ui repo can be changed. Therefore, the location specified in this config file should always be the same?
