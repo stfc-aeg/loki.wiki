@@ -53,7 +53,7 @@ LAYERSERIES_COMPAT_<project> = "zeus"
 IMAGE_INSTALL_APPENDS = " <project>-detector"
 ```
 
-5. Update your makefile (see [below](writing-the-makefile)) to include the user layer in your LOKI build.
+5. Update your makefile (see [below](Guidance-on-LOKI-Project-Toplevel-Design/writing-the-makefile)) to include the user layer in your LOKI build.
 
 ### Control Layer
 #TODO likely separate article, summarise and link
