@@ -40,6 +40,7 @@ Since there are so many common elements, the LOKI core project contains a `LokiC
 
 Much of the parameter tree is also standardised and created by the base class, so see [Extending the Parameter Tree](#extending-the-parameter-tree).
 
+#### Bare Minimum Requirements Imposed By Abstract Base Class
 Create your own derived carrier class with the following basic content:
 ```Python
 
@@ -47,14 +48,7 @@ Create your own derived carrier class with the following basic content:
 
 Create your adapter class as normal, but it is suggested that you read and make use of the functionality provided by the base class, documented in detail [below](#utilising-base-carrier-functionality).
 
-#TODO
-#TODO add functionality that ties in with existing tasks: for example, setting up the clock generator, adding any environmental monitoring devices. Probably do pin mapping first.
 #TODO Define any lines that might fall into typical roles like `app_en` or `per_en`, as these have provided functions and parameter tree entries already
-#TODO Add additional functionality as desired, with use of additional tasks ideally. It is suggested that the device handler is used where possible.
-#TODO This stuff will probably be in [[#Adding Other Application-specific Functionality]]
-#### Bare Minimum Requirements Imposed By Abstract Base Class
-#TODO
-#TODO extending parameter tree
 
 ### 3. Creation of the ASIC Class
 #TODO General suggestions, not requirements: just explain how the register controller works
