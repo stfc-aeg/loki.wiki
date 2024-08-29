@@ -52,9 +52,8 @@ class LokiCarrier_BabyD (LokiCarrier_1v0):
         # Potentially instantiate your ASIC here (RegisterController)
         self._logger.info('ASIC instance creation complete')
 
-        # MUST call the superclass init
+        # MUST call the superclass init LAST
         super(LokiCarrier_BabyD, self).__init__(**kwargs)
-
         self._logger.info('LOKI super init complete')
 ```
 
