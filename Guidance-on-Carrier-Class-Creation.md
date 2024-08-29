@@ -40,7 +40,7 @@ touch src/carrier/carrier.py
 ```
 
 The bulk of control functionality for your project will be provided with a carrier class (meant to represent the whole system aside from the ASIC).
-Since there are so many common elements, the LOKI core project contains a `LokiCarrier_1v0` class, which (by making liberal use of abstract base class functionality) can be extended to meet varied applications.
+Since there are so many common elements, the LOKI core project contains a `LokiCarrier_1v0` class, which (by making liberal use of abstract base class functionality) can be extended to meet varied applications. Source code for this class can be found [here](https://github.com/stfc-aeg/loki/blob/master/control/loki/adapter.py).
 
 Much of the parameter tree is also standardised and created by the base class, so see [Extending the Parameter Tree](#extending-the-parameter-tree).
 
