@@ -27,13 +27,17 @@ These general steps assume that you are currently in the control root directory,
 
 ### 1. Creation of the Project
 
-1. Create a directory for python adapter source code
+Create a directory for python adapter source code
 ```bash
 mkdir src
 mkdir src/carrier
 ```
 
 ### 2. Creation of the Carrier Class
+
+```bash
+mkdir src/carrier/carrier.py
+```
 
 The bulk of control functionality for your project will be provided with a carrier class (meant to represent the whole system aside from the ASIC).
 Since there are so many common elements, the LOKI core project contains a `LokiCarrier_1v0` class, which (by making liberal use of abstract base class functionality) can be extended to meet varied applications.
