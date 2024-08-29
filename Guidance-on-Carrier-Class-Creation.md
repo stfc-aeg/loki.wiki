@@ -36,7 +36,7 @@ mkdir src/carrier
 ### 2. Creation of the Carrier Class
 
 ```bash
-mkdir src/carrier/carrier.py
+touch src/carrier/carrier.py
 ```
 
 The bulk of control functionality for your project will be provided with a carrier class (meant to represent the whole system aside from the ASIC).
