@@ -4,12 +4,11 @@
 #TODO What LOKI is, the hardware it relates to, and what is already defined in the base project (use diagrams!). General concepts like what odin-control is.
 
 ## Typical Application Repository Architecture
-#TODO Emphasis that these are guidelines
-#TODO Emphasis that these could be different repositories, or combined together!
 
 #TODO A top level diagram of the parts
 
 ### The LOKI Submodule
+
 ### Constraints Directory - Defining Pinouts
 #TODO likely separate article, summarise and link
 
