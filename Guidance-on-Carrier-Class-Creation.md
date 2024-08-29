@@ -33,10 +33,20 @@ mkdir src
 mkdir src/carrier
 ```
 
-
-#TODO
-
 ### 2. Creation of the Carrier Class
+
+The bulk of control functionality for your project will be provided with a carrier class (meant to represent the whole system aside from the ASIC).
+Since there are so many common elements, the LOKI core project contains a `LokiCarrier_1v0` class, which (by making liberal use of abstract base class functionality) can be extended to meet varied applications.
+
+Much of the parameter tree is also standardised and created by the base class, so see [Extending the Parameter Tree](#extending-the-parameter-tree).
+
+Create your own derived carrier class with the following basic content:
+```Python
+
+```
+
+Create your adapter class as normal, but it is suggested that you read and make use of the functionality provided by the base class, documented in detail [below](#utilising-base-carrier-functionality).
+
 #TODO
 #TODO add functionality that ties in with existing tasks: for example, setting up the clock generator, adding any environmental monitoring devices. Probably do pin mapping first.
 #TODO Define any lines that might fall into typical roles like `app_en` or `per_en`, as these have provided functions and parameter tree entries already
