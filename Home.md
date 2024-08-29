@@ -1,6 +1,6 @@
 Welcome to the loki wiki!
 
-Creating a new application repository? Start with the [application repository layout guide](Guidance-on-LOKI-Project-Toplevel-Design), and see [LOKI-based Adapter Creation](Guidance-on-Carrier-Class-Creation).
+Creating a new application repository? Start with the [Top-Level Project Design Guide](Guidance-on-LOKI-Project-Toplevel-Design).
 
 ## Code Reference
 
