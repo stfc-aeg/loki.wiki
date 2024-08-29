@@ -43,7 +43,19 @@ Much of the parameter tree is also standardised and created by the base class, s
 #### Bare Minimum Requirements Imposed By Abstract Base Class
 Create your own derived carrier class with the following basic content:
 ```Python
+class LokiCarrier_BabyD (LokiCarrier_1v0):
+    def __init__(self, **kwargs):
+        # Must currently be set to ~something~ due to bug
+        self._default_clock_config = 'ZL30266_LOKI_Nosync_500MHz_218MHz.mfg'
+        kwargs.setdefault('clkgen_base_dir', './clkgen/')
 
+        # Potentially instantiate your ASIC here (RegisterController)
+        self._logger.info('ASIC instance creation complete')
+
+        # MUST call the superclass init
+        super(LokiCarrier_BabyD, self).__init__(**kwargs)
+
+        self._logger.info('LOKI super init complete')
 ```
 
 Create your adapter class as normal, but it is suggested that you read and make use of the functionality provided by the base class, documented in detail [below](#utilising-base-carrier-functionality).
