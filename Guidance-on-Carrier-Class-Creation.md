@@ -99,7 +99,35 @@ setup(
 )
 ```
 
-### 6. Including in the Linux Image Build
+### 6. Create an `odin-control` Config File
+An `odin-control` instance will require a config file to tell the server what to do.
+It can be created wherever you like, but for consistency I would create it here:
+```bash
+mkdir config
+touch config/config.cfg
+```
+
+The contents should look something like this:
+```python
+[server]
+debug_mode = 1
+http_port  = 8888
+http_addr  = 127.0.0.1
+static_path = static
+adapters   = detector, odin_sequencer
+
+[tornado]
+logging = info
+
+[adapter.detector]
+module = carrier.adapter.CarrierAdapter
+clkgen_base_dir = ./clkgen/
+
+[adapter.odin_sequencer]
+module = odin_sequencer.adapter.CommandSequenceManagerAdapter
+sequence_location = sequences
+```
+### 7. Including in the Linux Image Build
 To include this adapter in the Yocto build, it needs its own recipe in the application Yocto user layer.
 See [Yocto Layer for Odin Control](Yocto-Layer-for-Odin-Control).
 
