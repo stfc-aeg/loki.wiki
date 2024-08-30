@@ -37,9 +37,7 @@ LAYERSERIES_COMPAT_<project> = "zeus"
 IMAGE_INSTALL_APPENDS = " <project>-detector"
 ```
 
-5. Update your repository environment file to include the location of the new user layer (see [Repository Configuration Files](Guidance-on-LOKI-Project-Toplevel-Design#repository-configuration-files) for more information).
-
-In `repo.env`:
+5. Update your repository environment file to include the location of the new user layer (see [Repository Configuration Files](Guidance-on-LOKI-Project-Toplevel-Design#repository-configuration-files) for more information). In `repo.env`:
 ```conf
 yocto_user_layer_0=$(shell pwd)/meta-<project>
 ```
