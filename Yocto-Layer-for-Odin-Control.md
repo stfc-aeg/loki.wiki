@@ -154,7 +154,7 @@ do_install_append() {
 #### Advanced - Building an `odin-sequencer` UI Alongside the Detector UI
 > Check that this is still a requirement; it is only used while `odin-sequencer` is not available as part of `odin-react` and must therefore be included separately. WARNING: This is hacky.
 
-Essentially this boils down to two steps:
+Essentially this boils down to three steps:
 1. Install the sequencer UI as a static page, using the instructions [above](#)
 2. Move the sequencer's `index.html` to a page with a different name post-install, to clear the way for the React UI:
 ```conf
