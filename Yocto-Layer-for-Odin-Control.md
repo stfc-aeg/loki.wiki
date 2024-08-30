@@ -73,4 +73,53 @@ touch <project>-detector.bb
 ```
 
 ### Adding the Control Source
-If your control code is in 
+If your control code is in the current repository, create a **relative** symlink to it (if your control code is in a repository, skip this step).
+
+This way, the logic for moving the control software into the image is kept in the Yocto layer, and the control software is in the toplevel with no required knowledge of how this is done, making it easier to work in in isolation.
+
+```bash
+ln -s ../../../../control files/control
+```
+
+### Edit the Recipe File
+Edit the recipe file `<project>-detector.bb`, initially creating it from this template:
+```conf
+inherit odin-control-instance
+
+RDEPENDS_${PN} += " python3-tabulate"
+RDEPENDS_${PN} += " odin-control (=1.5.0)"
+
+SUMMARY = "This is a recipe for the BabyD Odin-Control Instance"
+
+FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
+
+# The react UI tag is a separate repository, used to download pre-built static assets
+# This will only accept tags that have been built (releases)
+REACT_UI_TAG = "v0.0.4"
+REACT_SOURCE_PATH = "babyd-ui-${REACT_UI_TAG}"
+
+SRC_URI = "file://control/static \
+           file://control/sequences \
+           file://control/config/config.cfg \
+           file://control/* \
+            https://github.com/stfc-aeg/babyd-ui/releases/download/${REACT_UI_TAG}/build.zip;subdir=${REACT_SOURCE_PATH};name=react-build-zip \
+           "
+SRC_URI[react-build-zip.md5sum] = "4d7a8b16f7f8c6848335bad367581d0f"
+
+# This has to be in the format expected in Yocto's license list...
+LICENSE = "CLOSED"
+
+S = "${WORKDIR}/"
+
+# Used to specify the repository location of setup.py
+DISTUTILS_SETUP_PATH = "./control"
+
+# Relative repository locations of standard resources
+REPO_STATIC_PATH = 'control/static/'
+REPO_SEQUENCES_PATH = 'control/sequences/'
+REPO_CONFIG_PATH = 'control/config/config.cfg'
+
+# include the rootfs build directory locations in the yocto rootfs on exit
+FILES_${PN} += "${base_prefix}/opt/loki-detector/*"
+```
+```
