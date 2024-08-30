@@ -1,5 +1,7 @@
 # Creating a Yocto Layer for an application Odin-Control Instance
 
+## Creating the Yocto Layer
+
 The Yocto recipe layer is a directory that specifies how the application-specific code should be baked into the Linux image. The is combined with general layers for the hardware provided by the vendor, as well as additional layers for supporting the LOKI infrastructure. In a typical LOKI application repository, this layer is used to create recipe derived from an odin-control base recipe to install the custom adapter into the image such that resources end up in a predictable place, and everything is executed automatically.
 
 A good example of how this can work is in the [BabyD repository](https://github.com/stfc-aeg/babyd-embedded/tree/main/meta-babyd).
@@ -34,7 +36,7 @@ BBFILE_PRIORITY_<project> = "9"
 LAYERVERSION_<project> = "1"
 LAYERSERIES_COMPAT_<project> = "zeus"
 ```
-3. Create an odin-detector recipe instance (see [external guide]())
+3. Create an odin-detector recipe instance (see [Creating a Recipe for an Odin-Control Instance](#creating-a-recipe-for-an-odin-control-instance))
 
 4. Add the recipe name to the `layer.conf` so that it will always be brought into the Linux image without being a dependency.
 ```conf
@@ -45,3 +47,5 @@ IMAGE_INSTALL_APPENDS = " <project>-detector"
 ```conf
 yocto_user_layer_0=$(shell pwd)/meta-<project>
 ```
+
+## Creating a Recipe For an Odin-Control Instance
