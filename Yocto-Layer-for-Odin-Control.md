@@ -15,9 +15,9 @@ cd meta-<project>
 ```bash
 mkdir conf
 mkdir recipes-apps
-touch petalinuxbsp.conf
-touch user-rootfsconfig
-touch layer.conf
+touch conf/petalinuxbsp.conf
+touch conf/user-rootfsconfig
+touch conf/layer.conf
 ```
 2. Edit the main config file. `layer.conf` describes the contents of this layer as well as how it overlays. These settings should work fine, but remember to replace "<project>" with whatever your project's name is.
 ```conf
