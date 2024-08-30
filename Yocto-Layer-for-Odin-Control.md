@@ -36,7 +36,7 @@ BBFILE_PRIORITY_<project> = "9"
 LAYERVERSION_<project> = "1"
 LAYERSERIES_COMPAT_<project> = "zeus"
 ```
-3. Create an odin-detector recipe instance (see [Creating a Recipe for an Odin-Control Instance](#creating-a-recipe-for-an-odin-control-instance))
+3. Create an odin-detector recipe instance (see [Creating a Recipe for an Odin-Control Instance](#creating-a-recipe-for-an-odin-control-instance)), by convention called `<project>-detector`.
 
 4. Add the recipe name to the `layer.conf` so that it will always be brought into the Linux image without being a dependency.
 ```conf
