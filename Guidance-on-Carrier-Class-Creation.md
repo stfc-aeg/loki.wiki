@@ -101,7 +101,7 @@ setup(
 
 ### 6. Create an `odin-control` Config File
 An `odin-control` instance will require a config file to tell the server what to do.
-It can be created wherever you like, but for consistency I would create it here:
+It can be created wherever you like, but for consistency I would create it here (from the `control` directory):
 ```bash
 mkdir config
 touch config/config.cfg
