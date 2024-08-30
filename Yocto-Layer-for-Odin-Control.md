@@ -124,10 +124,17 @@ FILES_${PN} += "${base_prefix}/opt/loki-detector/*"
 - `REPO_CONFIG_PATH` is used to point the base recipe to the `odin-control` config file for starting the server
 
 #### Add UI Static Resources - React (Recommended)
+> A UI is optional
+
+#TODO
 
 #### Add UI Static Resources - Local
+> A UI is optional
+
+#TODO
 
 #### Advanced - Directly Including Additional Files / Folders
+#TODO there are helpers to build things into the image in known locations, explain them.
 
 #### Advanced - Building an `odin-sequencer` UI Alongside the Detector UI
 > Check that this is still a requirement; it is only used while `odin-sequencer` is not available as part of `odin-react` and must therefore be included separately. WARNING: This is hacky.
