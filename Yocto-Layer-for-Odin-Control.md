@@ -7,11 +7,15 @@ A good example of how this can work is in the [BabyD repository](https://github.
 1. Create the parent directories from your project root. The name `meta-<project>` is just a convention, but the other directories and files must have the same names to overlay properly.
 ```bash
 mkdir meta-<project>
-mkdir meta-<project>/conf
-mkdir meta-<project>/recipes-apps
-touch meta-<project>/petalinuxbsp.conf
-touch meta-<project>/user-rootfsconfig
-touch meta-<project>/layer.conf
+cd meta-<project>
+```
+
+```bash
+mkdir conf
+mkdir recipes-apps
+touch petalinuxbsp.conf
+touch user-rootfsconfig
+touch layer.conf
 ```
 2. Edit the main config file. `layer.conf` describes the contents of this layer as well as how it overlays. These settings should work fine, but remember to replace "<project>" with whatever your project's name is.
 ```conf
