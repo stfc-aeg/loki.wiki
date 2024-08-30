@@ -51,6 +51,7 @@ yocto_user_layer_0=$(shell pwd)/meta-<project>
 An instance of `odin-control` is the combination of `odin-control` adapter(s), configuration files(s), sequences for `odin-sequencer` (optional) any other supporting files.
 To make this easier -and to standardise installation locations- a base recipe from which application-specific recipes can be derived has been created.
 This means that everything to do with automatically starting the process, system outputs and static resource target locations are all handled.
+Additionally, it includes the the `odin-control` software, dependencies, and supporting code (`odin-devices` and `odin-sequencer`) in the image.
 
 This guide assumes that you have already created an `odin-control` adapter for your project, and that it is present in the repository's `/control` directory, or is in another known repository.
 
@@ -89,22 +90,13 @@ inherit odin-control-instance
 RDEPENDS_${PN} += " python3-tabulate"
 RDEPENDS_${PN} += " odin-control (=1.5.0)"
 
-SUMMARY = "This is a recipe for the BabyD Odin-Control Instance"
+SUMMARY = "This is a recipe for the <Project> Odin-Control Instance"
 
 FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
 
-# The react UI tag is a separate repository, used to download pre-built static assets
-# This will only accept tags that have been built (releases)
-REACT_UI_TAG = "v0.0.4"
-REACT_SOURCE_PATH = "babyd-ui-${REACT_UI_TAG}"
-
-SRC_URI = "file://control/static \
-           file://control/sequences \
-           file://control/config/config.cfg \
+SRC_URI = "file://control/config/config.cfg \
            file://control/* \
-            https://github.com/stfc-aeg/babyd-ui/releases/download/${REACT_UI_TAG}/build.zip;subdir=${REACT_SOURCE_PATH};name=react-build-zip \
            "
-SRC_URI[react-build-zip.md5sum] = "4d7a8b16f7f8c6848335bad367581d0f"
 
 # This has to be in the format expected in Yocto's license list...
 LICENSE = "CLOSED"
@@ -122,4 +114,20 @@ REPO_CONFIG_PATH = 'control/config/config.cfg'
 # include the rootfs build directory locations in the yocto rootfs on exit
 FILES_${PN} += "${base_prefix}/opt/loki-detector/*"
 ```
-```
+
+- The `RDEPENDS` is used to specify any dependencies you need along with your recipe
+- `SUMMARY` should be updated for your project
+` This example is using a react-based UI, which has already been compiled and made available as a build artifact from a separate repository. This is the recommended way of producing a UI. See below.
+- `DISTUTILS_SETUP_PATH` tells the recipe where to look for the `setup.py`
+- `REPO_STATIC_PATH` is used to point the base recipe to static resources from this repository, if there are any (see UI options below)
+- `REPO_SEQUENCES_PATH` is used to point the base recipe to `odin-sequencer` sequences that should be baked into the image
+- `REPO_CONFIG_PATH` is used to point the base recipe to the `odin-control` config file for starting the server
+
+#### Add UI Static Resources - React (Recommended)
+
+#### Add UI Static Resources - Local
+
+#### Advanced - Directly Including Additional Files / Folders
+
+#### Advanced - Building an `odin-sequencer` UI Alongside the Detector UI
+> Check that this is still a requirement; it is only used while `odin-sequencer` is not available as part of `odin-react` and must therefore be included separately. WARNING: This is hacky.
