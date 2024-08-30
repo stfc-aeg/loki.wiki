@@ -153,3 +153,28 @@ do_install_append() {
 
 #### Advanced - Building an `odin-sequencer` UI Alongside the Detector UI
 > Check that this is still a requirement; it is only used while `odin-sequencer` is not available as part of `odin-react` and must therefore be included separately. WARNING: This is hacky.
+
+Essentially this boils down to two steps:
+1. Install the sequencer UI as a static page, using the instructions [above](#)
+2. Move the sequencer's `index.html` to a page with a different name post-install, to clear the way for the React UI:
+```conf
+do_install_prepend() {
+    # Rename the original UI index.html to prevent conflict. This means the sequencer
+    # can be accessed at <IP>:8888/original.html
+    # TEMPORARY UNTIL SEQUENCER IS INCLUDED IN REACT UI
+    mv '${REPO_STATIC_PATH}/index.html' '${REPO_STATIC_PATH}/original.html'
+}
+```
+3. Copy of the React resources manually, hoping that none of the filenames conflict with filenames of the sequencer UI already added to the same location:
+```conf
+do_install_append() {
+
+    # Directly copy the react resources into the default working static location.
+    # This is an untidy way of doing things, and relies on a lack of conflicts
+    # (apart from the manually handled index.html), but means the two 'separate'
+    # UI's can be used a the same time.
+    # A better future solution would be to integrate the sequencer UI into react.
+    # TEMPORARY UNTIL SEQUENCER IS INCLUDED IN REACT UI
+    copy_resource_protected '${REACT_SOURCE_PATH}/.' ${LOKI_STATIC_DESTINATION}
+}
+```
