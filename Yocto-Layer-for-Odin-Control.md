@@ -14,7 +14,6 @@ cd meta-<project>
 
 ```bash
 mkdir conf
-mkdir recipes-apps
 touch conf/petalinuxbsp.conf
 touch conf/user-rootfsconfig
 touch conf/layer.conf
@@ -49,3 +48,29 @@ yocto_user_layer_0=$(shell pwd)/meta-<project>
 ```
 
 ## Creating a Recipe For an Odin-Control Instance
+An instance of `odin-control` is the combination of `odin-control` adapter(s), configuration files(s), sequences for `odin-sequencer` (optional) any other supporting files.
+To make this easier -and to standardise installation locations- a base recipe from which application-specific recipes can be derived has been created.
+This means that everything to do with automatically starting the process, system outputs and static resource target locations are all handled.
+
+This guide assumes that you have already created an `odin-control` adapter for your project, and that it is present in the repository's `/control` directory, or is in another known repository.
+
+### Basic File Structure
+The recipe must be created inside a subdirectory `recipes-apps` in the user layer. This step takes place assuming the user is CD'ed into `/meta-<project>/`
+```bash
+mkdir recipes-apps
+mkdir recipes-apps/detector
+cd recipes-apps/detector
+```
+
+Create a directory for any files that the recipe will need to import later:
+```bash
+mkdir files
+```
+
+Create the recipe file itself (update the name to match your project):
+```bash
+touch <project>-detector.bb
+```
+
+### Adding the Control Source
+If your control code is in 
