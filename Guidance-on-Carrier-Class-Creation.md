@@ -101,6 +101,10 @@ setup(
 )
 ```
 
+### 6. Including in the Linux Image Build
+To include this adapter in the Yocto build, it needs its own recipe in the application Yocto user layer.
+See [Yocto Layer for Odin Control](Yocto-Layer-for-Odin-Control).
+
 ## Utilising Base Carrier Functionality
 #TODO Generally introduce what is already available in the base carrier, and mention that many of these things lead to a standardised parameter tree.
 ### Working with Tasks (Threads)
