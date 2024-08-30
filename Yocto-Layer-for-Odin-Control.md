@@ -47,6 +47,8 @@ IMAGE_INSTALL_APPENDS = " <project>-detector"
 yocto_user_layer_0=$(shell pwd)/meta-<project>
 ```
 
+Note that you may have to clean and re-build the entire project for this to take effect.
+
 ## Creating a Recipe For an Odin-Control Instance
 An instance of `odin-control` is the combination of `odin-control` adapter(s), configuration files(s), sequences for `odin-sequencer` (optional) any other supporting files.
 To make this easier -and to standardise installation locations- a base recipe from which application-specific recipes can be derived has been created.
