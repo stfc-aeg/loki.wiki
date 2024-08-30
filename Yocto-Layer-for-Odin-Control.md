@@ -126,7 +126,20 @@ FILES_${PN} += "${base_prefix}/opt/loki-detector/*"
 #### Add UI Static Resources - Remote Compiled React (Recommended)
 > A UI is optional
 
-#TODO
+1. Add the target repository location so that it will grab a certain tag's build outputs, **assuming that the repository has been set up with automation to build tagged versions**:
+```conf
+# The react UI tag is a separate repository, used to download pre-built static assets
+# This will only accept tags that have been built (releases)
+REACT_UI_TAG = "v0.0.4"
+REACT_SOURCE_PATH = "babyd-ui-${REACT_UI_TAG}"
+```
+
+2. ADd the following to the `SRCURI` so that the recipe will pull it (corrected for your repository):
+```conf
+https://github.com/stfc-aeg/hexitec-mhz-ui/releases/download/${REACT_UI_TAG}/build.zip;subdir=${REACT_SOURCE_PATH};name=react-build-zip \
+```
+
+#TODO add how to get it included in the image
 
 #### Add UI Static Resources - Remote Repository
 > A UI is optional
