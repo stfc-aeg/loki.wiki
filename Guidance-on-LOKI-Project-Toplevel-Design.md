@@ -31,6 +31,76 @@ See the main guide here: [Yocto Layer for Odin Control](./Yocto-Layer-for-Odin-C
 #TODO Base the structure off of an example
 #TODO Justfication for choices
 
+Create `Makefile` in the top level of the repository, using the following example:
+```make
+LOKI_DIR=./loki/
+
+# Include project autoconf params here:
+
+# Any machine-specific params (such as the Yocto tmpdir) should be in machine.env
+# This file will be ignored by git.
+ifneq (,$(wildcard ./machine.env))
+        include machine.env
+        export
+endif
+
+# Any repo-specific params (such as nested directories) should be in repo.env
+# This file will be included in the repo
+ifneq (,$(wildcard ./repo.env))
+        include repo.env
+        export
+endif
+
+# Run the configuration using the autoconf params
+include ${LOKI_DIR}/config.mk
+
+block_design=./loki/design/block_design/zusys_bd.tcl
+
+constraints_src_dir=$(shell pwd)/garud-constraints/
+constraints_filename=_l_garud-constraints.xdc
+constraints_dst_dir=${LOKI_DIR}/design/constraints/${platform_module_shortname}/
+
+.PHONY: all os hardware software project
+
+${constraints_dst_dir}/${constraints_filename}: loki-configure-hw ${constraints_src_dir}/${constraints_filename}
+        $(info Adding project constraints from ${constraints_src_dir}/${constraints_filename} to ${constraints_dst_dir}/${constraints_filename} as a symlink)
+
+        # Using a symlink works because it will simply create it if it does not exist. The timestamp will be based on the
+        # file it points to, which doesn't matter; the times being identical will just mean that if the symlink exists and
+        # points to something, it will not be re-created.
+        $(shell ln -s -f ${constraints_src_dir}/${constraints_filename} ${constraints_dst_dir}/${constraints_filename})
+
+        $(info $(shell ls -lah ${constraints_dst_dir}${constraints_filename}))
+
+project: loki-configure-hw ${constraints_dst_dir}/${constraints_filename}
+        # Instead of actually building the hardware, just make the project in Vivado and stop
+        $(MAKE) -C ${LOKI_DIR} project
+
+hardware: project
+        $(MAKE) -C ${LOKI_DIR} hardware
+
+software: loki-configure-sw hardware
+        $(MAKE) -C ${LOKI_DIR} software
+
+os: loki-configure-os software
+        $(MAKE) -C ${LOKI_DIR} os
+
+mostlyclean:
+        $(MAKE) -C ${LOKI_DIR} mostlyclean
+
+clean:
+        $(MAKE) -C ${LOKI_DIR} clean
+
+distclean:
+        $(MAKE) -C ${LOKI_DIR} distclean
+
+clobber:
+        $(MAKE) -C ${LOKI_DIR} clobber
+```
+
+Ensure that:
+- The `constraints_src_dir` and `constraints_filename` match the constraints location for your project.
+
 ## Repository Configuration Files
 #TODO Why I've used two different env files
 #TODO environment variables you would want to use in the configuration
