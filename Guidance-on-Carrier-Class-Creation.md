@@ -85,9 +85,22 @@ self.adapters['odin_sequencer'].add_context('carrier', self.carrier)
 self.adapters['odin_sequencer'].add_context('asic', self.carrier._asic)
 ```
 
-### 5. Creation of the Configuration File
+### 5. Creation of the Setup File
 #TODO 
 #TODO the carrier configuration file specifies the static directory where the UI will need to be installed to, in the Yocto recipe... which is a standardised place, though the exact location of this in the ui repo can be changed. Therefore, the location specified in this config file should always be the same?
+
+The Python module now needs a setup file. This is a standardised file and out of scope. However, some considerations:
+- `install_requires` should include `odin-control`
+- The repository URL should point to your own repository
+- Use the following to specify the location of project source:
+```config
+setup(
+    ...
+    packages=find_packages('src'),
+    package_dir={'': 'src'},
+)
+```
+
 ## Utilising Base Carrier Functionality
 #TODO Generally introduce what is already available in the base carrier, and mention that many of these things lead to a standardised parameter tree.
 ### Working with Tasks (Threads)
