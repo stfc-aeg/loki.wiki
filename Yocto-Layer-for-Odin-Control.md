@@ -139,6 +139,16 @@ FILES_${PN} += "${base_prefix}/opt/loki-detector/*"
 #TODO
 
 #### Advanced - Directly Including Additional Files / Folders
+
+For example:
+```conf
+do_install_append() {
+    # Add a directory to the image for the clock configs at the same relative place
+    loki_mkdir 'carrier'    # Must create parent
+    copy_resource_protected '${MERCURY_REPO_CLONED_BASE}/control/test/carrier/clk_config' 'carrier/clk_config'
+}
+```
+
 #TODO there are helpers to build things into the image in known locations, explain them.
 
 #### Advanced - Building an `odin-sequencer` UI Alongside the Detector UI
