@@ -123,7 +123,12 @@ FILES_${PN} += "${base_prefix}/opt/loki-detector/*"
 - `REPO_SEQUENCES_PATH` is used to point the base recipe to `odin-sequencer` sequences that should be baked into the image
 - `REPO_CONFIG_PATH` is used to point the base recipe to the `odin-control` config file for starting the server
 
-#### Add UI Static Resources - React (Recommended)
+#### Add UI Static Resources - Remote Compiled React (Recommended)
+> A UI is optional
+
+#TODO
+
+#### Add UI Static Resources - Remote Repository
 > A UI is optional
 
 #TODO
