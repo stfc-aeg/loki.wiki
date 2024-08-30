@@ -28,8 +28,6 @@ See the main guide here: [Yocto Layer for Odin Control](./Yocto-Layer-for-Odin-C
 #TODO likely separate article, summarise and link
 
 ## Writing the Makefile
-#TODO Base the structure off of an example
-#TODO Justfication for choices
 
 Create `Makefile` in the top level of the repository, using the following example:
 ```make
