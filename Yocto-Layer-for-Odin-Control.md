@@ -134,7 +134,7 @@ REACT_UI_TAG = "v0.0.4"
 REACT_SOURCE_PATH = "babyd-ui-${REACT_UI_TAG}"
 ```
 
-2. ADd the following to the `SRCURI` so that the recipe will pull it (corrected for your repository):
+2. Add the following to the `SRC_URI` so that the recipe will pull it (corrected for your repository):
 ```conf
 https://github.com/stfc-aeg/hexitec-mhz-ui/releases/download/${REACT_UI_TAG}/build.zip;subdir=${REACT_SOURCE_PATH};name=react-build-zip \
 ```
