@@ -366,6 +366,18 @@ The LEDs are also exposed to the parameter tree, both read and write under `user
 Button state is read with `buttons_get_button(self, friendly_name)`.
 
 The buttons also appear in the parameter tree, read-only at `user_interaction/buttons/<friendly name>`.
+
+#### Working with Multiple GPIO Buses ('chips')
+The `gpiod` bindings use the term 'chip' to refer to each separate GPIO bus.
+In the majority of LOKI systems, there is only one bus: the default one provided as part of the ZynqMP IP called `/dev/gpiochip0`.
+
+However, if more (AXI) GPIO buses have been added to the system in the hardware design, this may no longer be the case.
+
+If this is true:
+- You **must** specify the chip number of the base bus using the kwarg `zynqmp_base_gpio_chip_num`, which will be picked up by the pin handler. It is suggested that you do this in the carrier `__init__()` before the `super()` call.
+- If lines are being identified by unique names added in the device tree, this will continue to work as normal assuming that the names are unique including all buses present
+- If lines are being identified by line numbers, you will need to specify a chip number too. This is done in the same manner as other pin options with `<pinname>_chipnum`. By default, the chip will be assumed to be the base chip for the ZynqMP platform. Make sure this is specified correctly (see top point).
+
 ### Adding Environmental Sensors
 The LOKI carrier implements an 'environmental monitoring' loop intended to gather sensor readings for the general environment of the application system.
 This is typically for temperature and humidity readings.
