@@ -63,6 +63,12 @@ class LokiCarrier_BabyD (LokiCarrier_1v0):
         # MUST call the superclass init LAST
         super(LokiCarrier_BabyD, self).__init__(**kwargs)
         self._logger.info('LOKI super init complete')
+
+    def _gen_app_paramtree(self):
+        # This custom parameter tree function must be overridden, even if it is empty for now
+        self.custom_pt = {
+        }
+        return custom_pt
 ```
 
 Create your adapter class as normal, but it is suggested that you read and make use of the functionality provided by the base class, documented in detail [below](#utilising-base-carrier-functionality).
