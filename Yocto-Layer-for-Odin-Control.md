@@ -193,3 +193,22 @@ do_install_append() {
     copy_resource_protected '${REACT_SOURCE_PATH}/.' ${LOKI_STATIC_DESTINATION}
 }
 ```
+
+## Troubleshooting
+### Recipe resources not appearing in finished image
+This is not really a specific error in itself, but to find out more to aid in debugging, you should attempt to build the recipe on its own.
+This may allow you to spot errors that were masked during the build process (sometimes errors occur and the PetaLinux build just carriers on anyway...).
+
+1. Make sure you have the correct PetaLinux tools activated (`module load xilinx/2020-1; petalinux_env`)
+2. Change directory to the PetaLinux root (`cd loki/os/petalinux-custom/`)
+3. Build just your recipe's name (e.g. `petalinux-build -c <projectname>-detector`)
+
+This should build properly by itself, or otherwise print out errors with more information.
+
+### `not a git repository` Error on building detector recipe
+If you get the following error, it may not exactly be what it suggests:
+```
+'PATCHTOOL = "git" set for source tree that is not a git repository.
+```
+
+This is actually returned by the `patch.bbclass` when
