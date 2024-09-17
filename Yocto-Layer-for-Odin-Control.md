@@ -195,6 +195,10 @@ do_install_append() {
 ```
 
 ## Troubleshooting
+Generally if all else fails (and your issue is not mentioned below), a `make clean && make` should sort most issues out.
+Sometimes the PetaLinux tools just get in a state where things are broken and can't easily be recovered.
+To save time, try this first in the PetaLinux directory only (`cd loki/os/petalinux-custom; make clean && make`) before doing the same in the root directory (since the latter will also rebuild the hardware).
+
 ### Recipe resources not appearing in finished image
 This is not really a specific error in itself, but to find out more to aid in debugging, you should attempt to build the recipe on its own.
 This may allow you to spot errors that were masked during the build process (sometimes errors occur and the PetaLinux build just carriers on anyway...).
