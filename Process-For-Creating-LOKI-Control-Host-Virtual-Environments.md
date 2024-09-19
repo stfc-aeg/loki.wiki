@@ -26,6 +26,7 @@ Virtual environments cannot simply be read-only directories; the system utilisin
 	- You will not be able to use the `-e` editable path since the directory will not be writeable by `loki` (and if it is, this will conflict between devices unless this clone is specifically for this single detector)
 		- Changes therefore may not take effect until you restart the service completely
 	- You will need to specify `--no-deps`
+
 	```bash
 	(dev-env) petalinux-custom:/controlhost/babyd/loki_rev2_ser6$ pip3 install --no-deps ../sequences-clone/babyd-embedded/control/
 Processing /controlhost/babyd/sequences-clone/babyd-embedded/control
