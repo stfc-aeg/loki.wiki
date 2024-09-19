@@ -26,16 +26,15 @@ Virtual environments cannot simply be read-only directories; the system utilisin
 	- You will not be able to use the `-e` editable path since the directory will not be writeable by `loki` (and if it is, this will conflict between devices unless this clone is specifically for this single detector)
 		- Changes therefore may not take effect until you restart the service completely
 	- You will need to specify `--no-deps`
-
-            ```bash
-	    (dev-env) petalinux-custom:/controlhost/babyd/loki_rev2_ser6$ pip3 install --no-deps ../sequences-clone/babyd-embedded/control/
-            Processing /controlhost/babyd/sequences-clone/babyd-embedded/control
-            Installing collected packages: babyd
-               Running setup.py install for babyd ... done
-            Successfully installed babyd-0.0.0
-            WARNING: You are using pip version 19.2.3, however version 24.0 is available.
-            You should consider upgrading via the 'pip install --upgrade pip' command	
-            ```
+```bash
+(dev-env) petalinux-custom:/controlhost/babyd/loki_rev2_ser6$ pip3 install --no-deps ../sequences-clone/babyd-embedded/control/
+Processing /controlhost/babyd/sequences-clone/babyd-embedded/control
+Installing collected packages: babyd
+  Running setup.py install for babyd ... done
+Successfully installed babyd-0.0.0
+WARNING: You are using pip version 19.2.3, however version 24.0 is available.
+You should consider upgrading via the 'pip install --upgrade pip' command	
+```
 
 4. Alter the detector config file (in the control host mount) so that it will use this environment when running the detector from boot. Remember that the path is from LOKI's point of view.
 	```conf
