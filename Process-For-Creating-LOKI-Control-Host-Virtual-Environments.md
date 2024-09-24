@@ -43,8 +43,11 @@ You should consider upgrading via the 'pip install --upgrade pip' command
 	# Use a virtual environment hosted on this control host for this specific detector
 	conf_ODIN_DETECTOR_PYVENV_ENABLE=1
 	conf_ODIN_DETECTOR_PYVENV_PATH='/controlhost/babyd/loki_rev2_ser6/dev-env'
-	```
-5. Reboot the detector. After reboot you should see the boot log confirming the use of the external environment:
+	``
+
+5. Set the correct static resources path.
+
+6. Reboot the detector. After reboot you should see the boot log confirming the use of the external environment:
 	```bash
 	Wed Apr 24 05:11:22 2024: Using Python virtual environment at /controlhost/babyd/loki_rev2_ser6/dev-env
 	```
