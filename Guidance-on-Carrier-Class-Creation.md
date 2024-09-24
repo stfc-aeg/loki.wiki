@@ -37,6 +37,7 @@ mkdir src/carrier
 
 ```bash
 touch src/carrier/carrier.py
+touch src/carrier/__init__.py
 ```
 
 The bulk of control functionality for your project will be provided with a carrier class (meant to represent the whole system aside from the ASIC).
