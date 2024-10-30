@@ -23,7 +23,7 @@ Virtual environments cannot simply be read-only directories; the system utilisin
 	```
 3. Install the adapter as a relative path
 	- This can be shared between detectors if desired
-	- You will not be able to use the `-e` editable path since the directory will not be writeable by `loki` (and if it is, this will conflict between devices unless this clone is specifically for this single detector)
+	- You will not be able to use the `-e` editable path if the directory is not be writeable by `loki`. To make sure it is, change to the `src` directory and run `chmod a+w .`, so that the install can create files on install. This may have unpredictable results when used with multiple systems.
 		- Changes therefore may not take effect until you restart the service completely
 	- You will need to specify `--no-deps`
 ```bash
