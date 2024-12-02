@@ -35,26 +35,44 @@ There are several components that are required for a full boot of a PetaLinux sy
 #TODO This is general, and not aimed at modifying the process
 
 ## Updating
+
+> [!WARNING]
+> This section is (hopefully) subject to change with something more robust
+
+### Getting Boot Files Onto The Device
+There are three files (see [#Files]) that are used to boot the device.
+The `image.ub` contains only the OS image, but if you have only made updates to the software build, it is safe to simply replace this.
+However, **if you have made changes to the hardware design (firmware), you *MUST* also replace the `BOOT.BIN`**.
+#TODO How to get them on there with network and uSD
+
 ### Updating Main (Application) Image
 #TODO This is general, and not aimed at modifying the process
 
+
 ### Updating Recovery Image
+
+To be safe, I would reccomend replacing all parts of the system.
+- Update the bootloader script: `eval $(lsmtd -P | grep 'NAME="bootscr"' | cut -d' ' -f 1); flashcp -v /PATH/TO/BOOTFILES/boot.scr ${DEVICE}`
+- Update the bootloader: `eval $(lsmtd -P | grep 'NAME="boot"' | cut -d' ' -f 1); flashcp -v /PATH/TO/BOOTFILES/BOOT.BIN ${DEVICE}`
+- Update the OS image: `eval $(lsmtd -P | grep 'NAME="kernel"' | cut -d' ' -f 1); flashcp -v /PATH/TO/BOOTFILES/image.ub ${DEVICE}`
 
 ## First Boot / Program
 The process of booting a new board for the first time will vary depending on whether your SoM (Trenz module) is already programmed in Flash or not.
 Your eMMC will be empty, and so the default boot switch location will do nothing.
 You will need to either change it to boot from flash (if available) or micro-SD.
-You will also need a mechanism for getting an image onto the board: network `scp` is easiest, but you can also use a micro-SD for the transfer if not.
+If you want to program the board, you will also need a mechanism for getting an image onto it: network `scp` is easiest, but you can also use a micro-SD for the transfer if not.
 
->[!info] **On first boot, the system will automatically format the eMMC for you, so it will appear as `/mnt/sd-mmcblk0p1`**.
+> [!INFO]
+> On first boot, the system will automatically format the eMMC for you, so it will appear as `/mnt/sd-mmcblk0p1`.
 
-If you don't want to actually program the board -if are just testing it- you could use the micro-SD boot method wihtout programming in a new image.
+If you don't want to actually program the board -if are just testing it- you could use the micro-SD boot method without programming in a new image.
 
 ### If your SoM is already programmed (Flash)
 1. Change the boot select switch to flash (See [#Bootswitch Positions]).
 2. Boot the board either with network access to it, or using an XMOD adapter for USB UART (see [#Debugging]).
 
->[!remember] Don't forget to return the boot switches to normal once you're done!
+> [!TIP]
+> Don't forget to return the boot switches to normal once you're done!
 
 ### If you are booting from micro-SD
 1. Add the relevant `boot.scr`, `BOOT.BIN` and `image.ub` files to your micro-SD card.
@@ -63,9 +81,10 @@ If you don't want to actually program the board -if are just testing it- you cou
 4. Boot the board either with network access to it, or using an XMOD adapter for USB UART (see [#Debugging]).
 5. From here you can:
     a. Consider programming a recovery if there is nothing in flash ([#Updating Recovery Image])
-    b. Clone your image to the eMMC (`cp /mnt/sd-mmcblk1p1/{image.ub,boot.scr,BOOT.BIN} /mnt/sd-mmcblkop1`)
+    b. Clone your image to the eMMC (`cp /mnt/sd-mmcblk1p1/{image.ub,boot.scr,BOOT.BIN} /mnt/sd-mmcblkop1`) (#TODO should this be replaced with a 'proper' method from updating)
 
->[!remember] Don't forget to return the boot switches to normal once you're done!
+> [!TIP]
+> Don't forget to return the boot switches to normal once you're done!
 
 ## Bootswitch Positions
 
