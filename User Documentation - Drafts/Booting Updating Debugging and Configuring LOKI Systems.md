@@ -1,12 +1,73 @@
 # LOKI - Booting, Updating, Debugging and Configuration
+This is a summary of how typical LOKI-based systems will boot, and how you can update images / recover them.
+For more detailed documentation on the boot process, see (#TODO).
+
 ## Summary
 #TODO  This is user-oriented, or at least application developer oriented
+LOKI boards have three available boot devices: SoM internal flash, the eMMC (build-in MMC card), and the micro-SD card slot.
+The reccomended use of these devices is below:
+
+#TODO overview diagram here
+
+The SoM flash (given that the SoM is intended to be a swappable component) is intended to contain a 'recovery' image; this can be booted by force or automatically if no other image is avaiable (#TODO is this currently the case automatically?).
+The intention of this image is to boot 'something' and present as many interfaces as possible such that the user can either fix their image, or is able to install a new one in the normal location.
+Note that at present, a 'recovery' image can just be a copy of the main image used for the application, but eventually the intention is to have a recovery-specific image (#TODO update if necessary).
+
+The eMMC is used as the typical boot location for application images.
+This means that the image is a property of the board, which is considered the main part of any system being controlled.
+Swapping the any other part is not changing the system, but swapping the board is (information such as the system ID is also stored in the eMMC).
+
+The micro-SD is currently used as a mechanism for getting images onto the system for flashing, but can be used as a boot device.
+However, this is not reccomended beyond debugging and test since it requires distributing and keeping track of external storage devices.
+It does however have the advantage of having them portable and easily swappable between systems.
 
 ## Boot Process
+### Layout
+#TODO This is general, and not aimed at modifying the process
+#TODO flow diagram here
+
+The boot process will begin with the bootloader (actually, the combination of the FSBL, PMUFW and U-Boot).
+Among other things, this software will scan boot devices for valid images, in order.
+It will also check for the pressing of certain button sequencences to trigger recovery behaviours.
+
+### Files
+There are several components that are required for a full boot of a PetaLinux system.
 #TODO This is general, and not aimed at modifying the process
 
 ## Updating
+### Updating Main (Application) Image
 #TODO This is general, and not aimed at modifying the process
+
+### Updating Recovery Image
+
+## First Boot / Program
+The process of booting a new board for the first time will vary depending on whether your SoM (Trenz module) is already programmed in Flash or not.
+Your eMMC will be empty, and so the default boot switch location will do nothing.
+You will need to either change it to boot from flash (if available) or micro-SD.
+You will also need a mechanism for getting an image onto the board: network `scp` is easiest, but you can also use a micro-SD for the transfer if not.
+
+>[!info] **On first boot, the system will automatically format the eMMC for you, so it will appear as `/mnt/sd-mmcblk0p1`**.
+
+If you don't want to actually program the board -if are just testing it- you could use the micro-SD boot method wihtout programming in a new image.
+
+### If your SoM is already programmed (Flash)
+1. Change the boot select switch to flash (See [#Bootswitch Positions]).
+2. Boot the board either with network access to it, or using an XMOD adapter for USB UART (see [#Debugging]).
+
+>[!remember] Don't forget to return the boot switches to normal once you're done!
+
+### If you are booting from micro-SD
+1. Add the relevant `boot.scr`, `BOOT.BIN` and `image.ub` files to your micro-SD card.
+2. Insert the card into the SD slot with the device powered off.
+3. Change the boot select switch to uSD (SW5=`X101`, See [#Bootswitch Positions]).
+4. Boot the board either with network access to it, or using an XMOD adapter for USB UART (see [#Debugging]).
+5. From here you can:
+    a. Consider programming a recovery if there is nothing in flash ([#Updating Recovery Image])
+    b. Clone your image to the eMMC (`cp /mnt/sd-mmcblk1p1/{image.ub,boot.scr,BOOT.BIN} /mnt/sd-mmcblkop1`)
+
+>[!remember] Don't forget to return the boot switches to normal once you're done!
+
+## Bootswitch Positions
 
 ## Debugging
 #TODO Talk about getting to the UART, using ssh
