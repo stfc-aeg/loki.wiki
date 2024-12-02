@@ -23,7 +23,6 @@ It does however have the advantage of having them portable and easily swappable 
 
 ## Boot Process
 ### Layout
-#TODO This is general, and not aimed at modifying the process
 #TODO flow diagram here
 
 The boot process will begin with the bootloader (actually, the combination of the FSBL, PMUFW and U-Boot).
@@ -46,15 +45,46 @@ However, **if you have made changes to the hardware design (firmware), you *MUST
 #TODO How to get them on there with network and uSD
 
 ### Updating Main (Application) Image
-#TODO This is general, and not aimed at modifying the process
 
+> [!WARNING]
+> You must be root
+
+To update the OS image only (see above):
+```bash
+# loki_update.sh --target=emmc --path /PATH/TO/BOOTFILES/ --srcfile image.ub
+```
+
+To update everything:
+```bash
+# loki_update.sh --target=emmc --path /PATH/TO/BOOTFILES/
+```
+
+#### On Older Systems (without `loki_update`):
+To update the OS image only (see above):
+```bash
+# loki_update_image_emmc /PATH/TO/BOOTFILES/image.ub
+```
+
+To update everything:
+```bash
+# cp /PATH/TO/BOOTFILES/{image.ub,boot.scr,BOOT.BIN} /mnt/sd-mmcblk0p1/
+```
 
 ### Updating Recovery Image
 
-To be safe, I would reccomend replacing all parts of the system.
-- Update the bootloader script: `eval $(lsmtd -P | grep 'NAME="bootscr"' | cut -d' ' -f 1); flashcp -v /PATH/TO/BOOTFILES/boot.scr ${DEVICE}`
-- Update the bootloader: `eval $(lsmtd -P | grep 'NAME="boot"' | cut -d' ' -f 1); flashcp -v /PATH/TO/BOOTFILES/BOOT.BIN ${DEVICE}`
-- Update the OS image: `eval $(lsmtd -P | grep 'NAME="kernel"' | cut -d' ' -f 1); flashcp -v /PATH/TO/BOOTFILES/image.ub ${DEVICE}`
+> [!WARNING]
+> You must be root
+
+To be safe, I would recommend replacing all parts of the system.
+
+```bash
+# loki_update.sh --target=flash --path /PATH/TO/BOOTFILES/
+```
+
+#### On Older Systems (without `loki_update`):
+- Update the bootloader script: `eval $(lsmtd -P | grep 'NAME="bootscr"' | cut -d' ' -f 1); flashcp -v /PATH/TO/BOOTFILES/boot.scr /dev/${DEVICE}`
+- Update the bootloader: `eval $(lsmtd -P | grep 'NAME="boot"' | cut -d' ' -f 1); flashcp -v /PATH/TO/BOOTFILES/BOOT.BIN /dev/${DEVICE}`
+- Update the OS image: `eval $(lsmtd -P | grep 'NAME="kernel"' | cut -d' ' -f 1); flashcp -v /PATH/TO/BOOTFILES/image.ub /dev/${DEVICE}`
 
 ## First Boot / Program
 The process of booting a new board for the first time will vary depending on whether your SoM (Trenz module) is already programmed in Flash or not.
@@ -81,12 +111,13 @@ If you don't want to actually program the board -if are just testing it- you cou
 4. Boot the board either with network access to it, or using an XMOD adapter for USB UART (see [#Debugging]).
 5. From here you can:
     a. Consider programming a recovery if there is nothing in flash ([#Updating Recovery Image])
-    b. Clone your image to the eMMC (`cp /mnt/sd-mmcblk1p1/{image.ub,boot.scr,BOOT.BIN} /mnt/sd-mmcblkop1`) (#TODO should this be replaced with a 'proper' method from updating)
+    b. Clone your image to the eMMC (`loki_update.sh --target=emmc --path /mnt/sd-mmcblk1p1/` as root)
 
 > [!TIP]
 > Don't forget to return the boot switches to normal once you're done!
 
 ## Bootswitch Positions
+#TODO
 
 ## Debugging
 #TODO Talk about getting to the UART, using ssh
