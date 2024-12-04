@@ -258,8 +258,9 @@ If you don't want to actually program the board -if are just testing it- you cou
 3. Change the boot select switch to uSD (SW5=`X101`, See [Bootswitch Positions](#bootswitch-positions)).
 4. Boot the board either with network access to it, or using an XMOD adapter for USB UART (see [Debugging](#debugging)).
 5. From here you can:
-    - Consider programming a recovery if there is nothing in flash ([Updating Recovery Image](#updating-recovery-image))
-    - Clone your image to the eMMC (`loki_update.sh --target=emmc --path /mnt/sd-mmcblk1p1/` as root)
+    - Utilise the tools available in the Embedded Linux image to run test code, debug hardware and operate peripherals.
+    - Clone your image to the eMMC (`loki_update.sh --target=emmc --path /mnt/sd-mmcblk1p1/` as root) if you would like a persistent installation.
+    - Consider programming a recovery image if there is nothing in flash ([Updating Recovery Image](#updating-recovery-image)).
 
 > [!TIP]
 > Don't forget to return the boot switches to normal once you're done!
