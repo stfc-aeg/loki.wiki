@@ -2,20 +2,73 @@
 This is a summary of how typical LOKI-based systems will boot, and how you can update images / recover them.
 For more detailed documentation on the boot process, see (#TODO).
 
+**Table of Contents:**
+- [Summary](#summary)
+- [Boot Process](#boot-process)
+    - [Layout](#layout)
+    - [Files](#files)
+- [Updating](#updating)
+    - [Getting Boot Files Onto The Device](#getting-boot-files-onto-the-device)
+    - [Updating Main (Application) Image](#updating-main-application-image)
+    - [Updating Recovery Image](#updating-recovery-image)
+    - [First Boot / Program](#first-boot--program)
+- [Bootswitch Positions](#bootswitch-positions)
+- [Debugging](#debugging)
+- [Configuration](#configuration)
+
 ## Summary
-#TODO  This is user-oriented, or at least application developer oriented
 LOKI boards have three available boot devices: SoM internal flash, the eMMC (build-in MMC card), and the micro-SD card slot.
 The reccomended use of these devices is below:
 
-#TODO overview diagram here
+```mermaid
+%%{ init : { "theme" : "default" }}%%
+flowchart LR
+    subgraph LOKI["Motherboard: LOKI"]
+        direction TB
+        subgraph eMMCEmbedded["eMMC Embedded Storage"]
+           eMMC["Primary<br>System<br>Image"]
+        end
 
-The SoM flash (given that the SoM is intended to be a swappable component) is intended to contain a 'recovery' image; this can be booted by force or automatically if no other image is avaiable (#TODO is this currently the case automatically?).
-The intention of this image is to boot 'something' and present as many interfaces as possible such that the user can either fix their image, or is able to install a new one in the normal location.
-Note that at present, a 'recovery' image can just be a copy of the main image used for the application, but eventually the intention is to have a recovery-specific image (#TODO update if necessary).
+
+        subgraph SoM["System on Module (SoM)"]
+            subgraph flash
+                recoveryImage["Recovery<br>Image"]
+            end
+        end
+
+        subgraph MicroSDSlot["Micro SD (Optional)"]
+            microSD["Backup / Transfer<br>Image"]
+        end
+    end
+    
+    subgraph ImageDeconstruction["Image Deconstruction"]
+        direction TB
+        bootbin[<b>BOOT.BIN</b><br>Bootloader<br>& Bitstream]
+        bootscr[<b>boot.scr</b><br>Bootloader<br>Script]
+        imageub[<b>image.ub</b><br>Kernel<br>Image]
+    end
+
+    ImageDeconstruction -.-> eMMC 
+
+    classDef board fill:#9f6,stroke:#333,stroke-width:3px;
+    classDef img fill:#f96,stroke:#333,stroke-width:2px;
+    classDef imgpart fill:#fad4c0,stroke:#333,stroke-width:1px;
+    classDef device fill:#829cfa,stroke:#333,stroke-width:2px;
+    classDef optionaldevice fill:#b6c5fa,stroke:#333,stroke-width:2px,stroke-dasharray: 5 5;
+    class SoM,LOKI board
+    class ImageDeconstruction,eMMC,microSD,recoveryImage img
+    class bootbin,bootscr,imageub imgpart
+    class flash,eMMCEmbedded device
+    class MicroSDSlot optionaldevice
+```
 
 The eMMC is used as the typical boot location for application images.
 This means that the image is a property of the board, which is considered the main part of any system being controlled.
 Swapping the any other part is not changing the system, but swapping the board is (information such as the system ID is also stored in the eMMC).
+
+The SoM flash (given that the SoM is intended to be a swappable component) is intended to contain a 'recovery' image; this can be booted by force or automatically if no other image is avaiable (#TODO is this currently the case automatically?).
+The intention of this image is to boot 'something' and present as many interfaces as possible such that the user can either fix their image, or is able to install a new one in the normal location.
+Note that at present, a 'recovery' image can just be a copy of the main image used for the application, but eventually the intention is to have a recovery-specific image (#TODO update if necessary).
 
 The micro-SD is currently used as a mechanism for getting images onto the system for flashing, but can be used as a boot device.
 However, this is not reccomended beyond debugging and test since it requires distributing and keeping track of external storage devices.
@@ -29,6 +82,13 @@ The boot process will begin with the bootloader (actually, the combination of th
 Among other things, this software will scan boot devices for valid images, in order.
 It will also check for the pressing of certain button sequencences to trigger recovery behaviours.
 
+> [!NOTE]
+> The firmware design (bitstream) is part of `BOOT.BIN`, and is stored along with the bootloader.
+> This means that **if you boot directly from flash** (i.e. with the boot select switch configured for flash- this is not the case if you boot the bootloader from eMMC and then the OS image from flash) you will have the **firmware from flash**.
+> Therefore, if your recovery image does not have application specific firmware, it will not be loaded.
+
+Once a U-Boot has located 
+
 ### Files
 There are several components that are required for a full boot of a PetaLinux system.
 #TODO This is general, and not aimed at modifying the process
@@ -40,20 +100,20 @@ For progamming the flash, the files go on separate mtd 'partitions' that must be
 Although this could be done manually, some tools have been written to make it easier.
 
 ### Getting Boot Files Onto The Device
-There are three files (see [#Files]) that are used to boot the device.
+There are three files (see [Files](#files)) that are used to boot the device.
 The `image.ub` contains only the OS image, but if you have only made updates to the software build, it is safe to simply replace this.
 However, **if you have made changes to the hardware design (firmware), you *MUST* also replace the `BOOT.BIN`**.
 
 There are a few methods:
-1. **Network Copy**
+1. **Network Copy:**
 The easiest method is typically to use `scp` to copy over an available network to the unprivileged `loki` user's home directory (convenient since this is volatile and will be erased at restart): `scp /PATH/TO/BUILDFILES/{image.ub,boot.scr,BOOT.BIN} loki@<LOKIIP>:~/`.
 You can then `ssh` in and proceed with steps below.
 
-2. **microSD Transfer**
+2. **microSD Transfer:**
 An alternative method is to use a microSD card: copy the files onto it, insert it into the device, and after logging in they will be found in `/mnt/sd-mmclk1p1/`.
 They can be installed using the tools (below) directly from this directory.
 
-3. **NFS Mount**
+3. **NFS Mount:**
 Finally, some systems are configured to NFS mount directories from a host machine.
 If there is an image update directory (typically configured in the host's `layout.conf` as `IMAGE_UPDATE_LOC`_), copy the files there on the host.
 When you log in, the files will be present at `/controlhost/<APPLICATION NAME>/${IMAGE__UPDATE_LOC}`.
@@ -112,8 +172,8 @@ If you want to program the board, you will also need a mechanism for getting an 
 If you don't want to actually program the board -if are just testing it- you could use the micro-SD boot method without programming in a new image.
 
 ### If your SoM is already programmed (Flash)
-1. Change the boot select switch to flash (See [#Bootswitch Positions]).
-2. Boot the board either with network access to it, or using an XMOD adapter for USB UART (see [#Debugging]).
+1. Change the boot select switch to flash (See [Bootswitch Positions](#bootswitch-positions)).
+2. Boot the board either with network access to it, or using an XMOD adapter for USB UART (see [Debugging](#debugging)).
 
 > [!TIP]
 > Don't forget to return the boot switches to normal once you're done!
@@ -121,11 +181,11 @@ If you don't want to actually program the board -if are just testing it- you cou
 ### If you are booting from micro-SD
 1. Add the relevant `boot.scr`, `BOOT.BIN` and `image.ub` files to your micro-SD card.
 2. Insert the card into the SD slot with the device powered off.
-3. Change the boot select switch to uSD (SW5=`X101`, See [#Bootswitch Positions]).
-4. Boot the board either with network access to it, or using an XMOD adapter for USB UART (see [#Debugging]).
+3. Change the boot select switch to uSD (SW5=`X101`, See [Bootswitch Positions](#bootswitch-positions)).
+4. Boot the board either with network access to it, or using an XMOD adapter for USB UART (see [Debugging](#debugging)).
 5. From here you can:
-    a. Consider programming a recovery if there is nothing in flash ([#Updating Recovery Image])
-    b. Clone your image to the eMMC (`loki_update.sh --target=emmc --path /mnt/sd-mmcblk1p1/` as root)
+    - Consider programming a recovery if there is nothing in flash ([Updating Recovery Image](#updating-recovery-image))
+    - Clone your image to the eMMC (`loki_update.sh --target=emmc --path /mnt/sd-mmcblk1p1/` as root)
 
 > [!TIP]
 > Don't forget to return the boot switches to normal once you're done!
