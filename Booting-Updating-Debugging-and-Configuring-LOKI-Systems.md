@@ -2,6 +2,8 @@
 This is a summary of how typical LOKI-based systems will boot, and how you can update images / recover them.
 For more detailed documentation on the boot process, see (#TODO).
 
+![Successful Boot Strobe](User%20Documentation%20-%20Drafts/LOKI_recovery_strobe.gif)
+
 **Table of Contents:**
 - [Summary](#summary)
 - [Boot Process](#boot-process)
