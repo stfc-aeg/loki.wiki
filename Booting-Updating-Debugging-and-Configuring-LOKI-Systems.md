@@ -2,8 +2,6 @@
 This is a summary of how typical LOKI-based systems will boot, and how you can update images / recover them.
 For more detailed documentation on the boot process, see (#TODO).
 
-![Successful Boot Strobe](User%20Documentation%20-%20Drafts/LOKI_recovery_strobe.gif)
-
 **Table of Contents:**
 - [Summary](#summary)
 - [Boot Process](#boot-process)
@@ -141,6 +139,8 @@ It will also check for the pressing of certain button sequencences to trigger re
 If U-boot is located and finds a valid script to run, it will strobe the user LEDS from 0-3.
 Once U-Boot has located its first 'bootable' device with a valid image, it will boot the available Linux kernel image (`image.ub`) found there.
 
+![Successful Boot Strobe](User%20Documentation%20-%20Drafts/LOKI_boot_strobe.gif)
+
 Debugging both the bootloader and kernel are possible using the available UART (see [Debugging](#debugging)).
 
 ### Booting to Recovery from eMMC Bootloader
@@ -148,6 +148,8 @@ By pressing user button 1 during the boot process, you can boot to the recovery 
 This will work without touching the boot select switch, as long as there is a working bootloader present in the eMMC.
 
 Hold the button down while the device is reset or power cycled until you see the normal strobe from user LED 0-3 (red->green) followed by both green LEDS remaining lit.
+
+![Recovery Boot Strobe](User%20Documentation%20-%20Drafts/LOKI_recovery_strobe.gif)
 
 ### Flashing from uSD
 
