@@ -91,19 +91,19 @@ flowchart LR
         end
 
         subgraph bootflash["SoM Flash"]
-            flash_bl[Recovery Bootloader<br>Primary Bitstream]
+            flash_bl[<b>Recovery Bootloader</b><br>Recovery Bitstream]
             flash_interrupt{Boot Interrupted?}
             flash_buttons{Buttons<br>Pressed?}
-            flash_img[Recovery Kernel Image]
+            flash_img[<b>Recovery Kernel Image</b>]
             flash_bl --> flash_interrupt
             flash_interrupt -->|No| flash_buttons
         end
         bootswpos -->|Flash|flash_bl
 
         subgraph bootemmc["eMMC"]
-            emmc_bl[eMMC Bootloader<br>Primary Bitstream]
+            emmc_bl[<b>eMMC Bootloader</b><br>Primary Bitstream]
             emmc_buttons{Buttons<br>Pressed?}
-            emmc_img[Primary Kernel Image]
+            emmc_img[<b>Primary Kernel Image</b>]
             emmc_bl ==> emmc_buttons
         end
         bootswpos ==>|eMMC|emmc_bl
