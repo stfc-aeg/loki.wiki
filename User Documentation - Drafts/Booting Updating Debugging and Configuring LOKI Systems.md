@@ -76,7 +76,54 @@ It does however have the advantage of having them portable and easily swappable 
 
 ## Boot Process
 ### Layout
-#TODO flow diagram here
+Reduced diagram with most common routes to booting the device.
+In bold, the primary uninterrupted boot with application bitstream.
+Booting into recovery, or interrupting the boot opens up other alternatives.
+
+```mermaid
+%%{ init : { "theme" : "default" }}%%
+flowchart LR
+    subgraph bootselect["Boot Select Switch"]
+        bootswpos{Switch<br>Position?}
+    end
+
+    subgraph bootflash["SoM Flash"]
+        flash_bl[Recovery Bootloader<br>Primary Bitstream]
+        flash_interrupt{Boot Interrupted?}
+        flash_buttons{Buttons<br>Pressed?}
+        flash_img[Recovery Kernel Image]
+        flash_bl --> flash_interrupt
+        flash_interrupt -->|No| flash_buttons
+    end
+    bootswpos -->|Flash|flash_bl
+
+    subgraph bootemmc["eMMC"]
+        emmc_bl[eMMC Bootloader<br>Primary Bitstream]
+        emmc_buttons{Buttons<br>Pressed?}
+        emmc_img[Primary Kernel Image]
+        emmc_bl ==> emmc_buttons
+    end
+    bootswpos ==>|eMMC|emmc_bl
+
+    emmc_buttons -->|Button 1 Pressed| flash_img
+    flash_buttons -->|Button 1 Pressed| flash_img
+    emmc_buttons ==>|None| emmc_img
+    flash_buttons -->|None| flash_img
+
+    flash_interrupt -.->|Yes| flash_img
+    flash_interrupt -.->|Yes| emmc_img
+
+    classDef board fill:#9f6,stroke:#333,stroke-width:3px;
+    classDef img fill:#f96,stroke:#333,stroke-width:2px;
+    classDef imgpart fill:#fad4c0,stroke:#333,stroke-width:1px;
+    classDef device fill:#829cfa,stroke:#333,stroke-width:2px;
+    classDef optionaldevice fill:#b6c5fa,stroke:#333,stroke-width:2px,stroke-dasharray: 5 5;
+    class SoM,LOKI board
+    class ImageDeconstruction,eMMC,microSD,recoveryImage img
+    class bootbin,bootscr,imageub imgpart
+    class flash,eMMCEmbedded device
+    class MicroSDSlot optionaldevice
+```
 
 The boot process will begin with the bootloader (actually, the combination of the FSBL, PMUFW and U-Boot).
 Among other things, this software will scan boot devices for valid images, in order.
@@ -84,14 +131,23 @@ It will also check for the pressing of certain button sequencences to trigger re
 
 > [!NOTE]
 > The firmware design (bitstream) is part of `BOOT.BIN`, and is stored along with the bootloader.
-> This means that **if you boot directly from flash** (i.e. with the boot select switch configured for flash- this is not the case if you boot the bootloader from eMMC and then the OS image from flash) you will have the **firmware from flash**.
-> Therefore, if your recovery image does not have application specific firmware, it will not be loaded.
+> This means that if you take an **indirect route** (for example: booting the eMMC bootloader and then the flash kernel image), you will still have the firmware from the first device you chose with the boot switch.
 
-Once a U-Boot has located 
+> [!NOTE]
+> If you interrupt the boot over UART, you can manually boot any of the available devices from the U-Boot console.
 
-### Files
-There are several components that are required for a full boot of a PetaLinux system.
-#TODO This is general, and not aimed at modifying the process
+If U-boot is located and finds a valid script to run, it will strobe the user LEDS from 0-3.
+Once U-Boot has located its first 'bootable' device with a valid image, it will boot the available Linux kernel image (`image.ub`) found there.
+
+Debugging both the bootloader and kernel are possible using the available UART (see [Debugging](#debugging)).
+
+### Booting to Recovery from eMMC Bootloader
+By pressing user button 1 during the boot process, you can boot to the recovery image in SoM flash.
+This will work without touching the boot select switch, as long as there is a working bootloader present in the eMMC.
+
+Hold the button down while the device is reset or power cycled until you see the normal strobe from user LED 0-3 (red->green) followed by both green LEDS remaining lit.
+
+### Flashing from uSD
 
 ## Updating
 In essence, the idea is to get the boot files (`image.ub`, `boot.scr`, `BOOT.BIN`) onto the desired boot device.
