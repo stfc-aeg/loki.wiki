@@ -251,7 +251,21 @@ If you don't want to actually program the board -if are just testing it- you cou
 > Don't forget to return the boot switches to normal once you're done!
 
 ## Bootswitch Positions
-#TODO
+The selected boot device for the bootloader is chosen based on a dip-switch on the underside of the board (opposite to the SoM headers), near the battery holder: **SW5**.
+The position of the switches can be inspected by looking at the switches themselves, or the small windows to the *right* that show a *black square when on*.
+The first switch is not related to boot selection.
+
+Below is the default setup for a boot from eMMC:
+![eMMC LOKI Boot Switch Positions](User%20Documentation%20-%20Drafts/loki_emmc_bootswitches.jpg)
+
+All relevant combinations:
+
+| Switch Number (top to bottom) | eMMC Boot | Flash (Recovery) Boot | SD Boot |
+| - | - | - | - |
+| 1 | X (don't care) | X (don't care) | X (don't care)
+| 2 | 0 | 0 | 1 |
+| 3 | 1 | 1 | 0 |
+| 4 | 1 | 0 | 1 |
 
 ## Debugging
 #TODO Talk about getting to the UART, using ssh
