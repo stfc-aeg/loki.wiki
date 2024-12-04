@@ -257,7 +257,7 @@ The first switch is not related to boot selection.
 
 Below is the default setup for a boot from eMMC:
 
-<img src="User%20Documentation%20-%20Drafts/loki_emmc_bootswitches.jpg" width="400">
+<img src="User%20Documentation%20-%20Drafts/loki_emmc_bootswitches.jpg" width="300">
 
 All relevant combinations:
 
