@@ -34,15 +34,29 @@ There are several components that are required for a full boot of a PetaLinux sy
 #TODO This is general, and not aimed at modifying the process
 
 ## Updating
-
-> [!WARNING]
-> This section is (hopefully) subject to change with something more robust
+In essence, the idea is to get the boot files (`image.ub`, `boot.scr`, `BOOT.BIN`) onto the desired boot device.
+Typically this is the eMMC, which is mounted to `/mnt/sd-mmcblk0p1`.
+For progamming the flash, the files go on separate mtd 'partitions' that must be programmed with `flashcp`.
+Although this could be done manually, some tools have been written to make it easier.
 
 ### Getting Boot Files Onto The Device
 There are three files (see [#Files]) that are used to boot the device.
 The `image.ub` contains only the OS image, but if you have only made updates to the software build, it is safe to simply replace this.
 However, **if you have made changes to the hardware design (firmware), you *MUST* also replace the `BOOT.BIN`**.
-#TODO How to get them on there with network and uSD
+
+There are a few methods:
+1. **Network Copy**
+The easiest method is typically to use `scp` to copy over an available network to the unprivileged `loki` user's home directory (convenient since this is volatile and will be erased at restart): `scp /PATH/TO/BUILDFILES/{image.ub,boot.scr,BOOT.BIN} loki@<LOKIIP>:~/`.
+You can then `ssh` in and proceed with steps below.
+
+2. **microSD Transfer**
+An alternative method is to use a microSD card: copy the files onto it, insert it into the device, and after logging in they will be found in `/mnt/sd-mmclk1p1/`.
+They can be installed using the tools (below) directly from this directory.
+
+3. **NFS Mount**
+Finally, some systems are configured to NFS mount directories from a host machine.
+If there is an image update directory (typically configured in the host's `layout.conf` as `IMAGE_UPDATE_LOC`_), copy the files there on the host.
+When you log in, the files will be present at `/controlhost/<APPLICATION NAME>/${IMAGE__UPDATE_LOC}`.
 
 ### Updating Main (Application) Image
 
@@ -92,7 +106,7 @@ Your eMMC will be empty, and so the default boot switch location will do nothing
 You will need to either change it to boot from flash (if available) or micro-SD.
 If you want to program the board, you will also need a mechanism for getting an image onto it: network `scp` is easiest, but you can also use a micro-SD for the transfer if not.
 
-> [!INFO]
+> [!NOTE]
 > On first boot, the system will automatically format the eMMC for you, so it will appear as `/mnt/sd-mmcblk0p1`.
 
 If you don't want to actually program the board -if are just testing it- you could use the micro-SD boot method without programming in a new image.
