@@ -83,46 +83,48 @@ Booting into recovery, or interrupting the boot opens up other alternatives.
 ```mermaid
 %%{ init : { "theme" : "default" }}%%
 flowchart LR
-    subgraph bootselect["Boot Select Switch"]
-        bootswpos{Switch<br>Position?}
+    subgraph Boot Process
+        direction LR
+        subgraph bootselect["Boot Select Switch"]
+            bootswpos{Switch<br>Position?}
+        end
+
+        subgraph bootflash["SoM Flash"]
+            flash_bl[Recovery Bootloader<br>Primary Bitstream]
+            flash_interrupt{Boot Interrupted?}
+            flash_buttons{Buttons<br>Pressed?}
+            flash_img[Recovery Kernel Image]
+            flash_bl --> flash_interrupt
+            flash_interrupt -->|No| flash_buttons
+        end
+        bootswpos -->|Flash|flash_bl
+
+        subgraph bootemmc["eMMC"]
+            emmc_bl[eMMC Bootloader<br>Primary Bitstream]
+            emmc_buttons{Buttons<br>Pressed?}
+            emmc_img[Primary Kernel Image]
+            emmc_bl ==> emmc_buttons
+        end
+        bootswpos ==>|eMMC|emmc_bl
+
+        emmc_buttons -->|Button 1 Pressed| flash_img
+        flash_buttons -->|Button 1 Pressed| flash_img
+        emmc_buttons ==>|None| emmc_img
+        flash_buttons -->|None| flash_img
+
+        flash_interrupt -.->|Yes| flash_img
+        flash_interrupt -.->|Yes| emmc_img
     end
 
-    subgraph bootflash["SoM Flash"]
-        flash_bl[Recovery Bootloader<br>Primary Bitstream]
-        flash_interrupt{Boot Interrupted?}
-        flash_buttons{Buttons<br>Pressed?}
-        flash_img[Recovery Kernel Image]
-        flash_bl --> flash_interrupt
-        flash_interrupt -->|No| flash_buttons
-    end
-    bootswpos -->|Flash|flash_bl
 
-    subgraph bootemmc["eMMC"]
-        emmc_bl[eMMC Bootloader<br>Primary Bitstream]
-        emmc_buttons{Buttons<br>Pressed?}
-        emmc_img[Primary Kernel Image]
-        emmc_bl ==> emmc_buttons
-    end
-    bootswpos ==>|eMMC|emmc_bl
-
-    emmc_buttons -->|Button 1 Pressed| flash_img
-    flash_buttons -->|Button 1 Pressed| flash_img
-    emmc_buttons ==>|None| emmc_img
-    flash_buttons -->|None| flash_img
-
-    flash_interrupt -.->|Yes| flash_img
-    flash_interrupt -.->|Yes| emmc_img
-
-    classDef board fill:#9f6,stroke:#333,stroke-width:3px;
-    classDef img fill:#f96,stroke:#333,stroke-width:2px;
     classDef imgpart fill:#fad4c0,stroke:#333,stroke-width:1px;
     classDef device fill:#829cfa,stroke:#333,stroke-width:2px;
     classDef optionaldevice fill:#b6c5fa,stroke:#333,stroke-width:2px,stroke-dasharray: 5 5;
-    class SoM,LOKI board
+    
     class ImageDeconstruction,eMMC,microSD,recoveryImage img
-    class bootbin,bootscr,imageub imgpart
-    class flash,eMMCEmbedded device
-    class MicroSDSlot optionaldevice
+    class flash_bl,emmc_bl,flash_img,emmc_img imgpart
+    class bootselect,bootflash,bootemmc device
+    class bootsd optionaldevice
 ```
 
 The boot process will begin with the bootloader (actually, the combination of the FSBL, PMUFW and U-Boot).
