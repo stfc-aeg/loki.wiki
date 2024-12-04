@@ -139,7 +139,7 @@ It will also check for the pressing of certain button sequencences to trigger re
 If U-boot is located and finds a valid script to run, it will strobe the user LEDS from 0-3.
 Once U-Boot has located its first 'bootable' device with a valid image, it will boot the available Linux kernel image (`image.ub`) found there.
 
-<img src="User%20Documentation%20-%20Drafts/LOKI_boot_strobe.gif" width="100">
+<img src="User%20Documentation%20-%20Drafts/LOKI_boot_strobe.gif" width="400">
 
 Debugging both the bootloader and kernel are possible using the available UART (see [Debugging](#debugging)).
 
@@ -149,7 +149,7 @@ This will work without touching the boot select switch, as long as there is a wo
 
 Hold the button down while the device is reset or power cycled until you see the normal strobe from user LED 0-3 (red->green) followed by both green LEDS remaining lit.
 
-<img src="User%20Documentation%20-%20Drafts/LOKI_recovery_strobe.gif" width="100">
+<img src="User%20Documentation%20-%20Drafts/LOKI_recovery_strobe.gif" width="400">
 
 ### Flashing from uSD
 
@@ -256,8 +256,8 @@ The position of the switches can be inspected by looking at the switches themsel
 The first switch is not related to boot selection.
 
 Below is the default setup for a boot from eMMC:
-![eMMC LOKI Boot Switch Positions]()
-<img src="User%20Documentation%20-%20Drafts/loki_emmc_bootswitches.jpg" width="100">
+
+<img src="User%20Documentation%20-%20Drafts/loki_emmc_bootswitches.jpg" width="400">
 
 All relevant combinations:
 
