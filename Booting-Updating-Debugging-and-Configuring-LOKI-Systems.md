@@ -6,7 +6,8 @@ For more detailed documentation on the boot process, see (#TODO).
 - [Summary](#summary)
 - [Boot Process](#boot-process)
     - [Layout](#layout)
-    - [Files](#files)
+    - [Booting to Recovery](#booting-to-recovery-from-emmc-bootloader)
+    - [Flashing from uSD](#flashing-from-usd)
 - [Updating](#updating)
     - [Getting Boot Files Onto The Device](#getting-boot-files-onto-the-device)
     - [Updating Main (Application) Image](#updating-main-application-image)
@@ -127,7 +128,7 @@ flowchart LR
     class bootsd optionaldevice
 ```
 
-The boot process will begin with the bootloader (actually, the combination of the FSBL, PMUFW and U-Boot).
+1. The boot process will begin with the **bootloader** (actually, the combination of the FSBL, PMUFW, ATF, the bitstream and U-Boot).
 Among other things, this software will scan boot devices for valid images, in order.
 It will also check for the pressing of certain button sequencences to trigger recovery behaviours.
 
@@ -138,15 +139,15 @@ It will also check for the pressing of certain button sequencences to trigger re
 > [!NOTE]
 > If you interrupt the boot over UART, you can manually boot any of the available devices from the U-Boot console.
 
-If U-boot is located and finds a valid script to run, it will strobe the user LEDS from 0-3.
-Once U-Boot has located its first 'bootable' device with a valid image, it will boot the available Linux kernel image (`image.ub`) found there.
+2. If U-boot is located and finds a valid script to run, it will strobe the user LEDS from 0-3.
+Once U-Boot has located its first 'bootable' device with a valid image, it will boot the available **Linux kernel image** (`image.ub`) found there.
 
 <img src="User%20Documentation%20-%20Drafts/LOKI_boot_strobe.gif" width="400">
 
 Debugging both the bootloader and kernel are possible using the available UART (see [Debugging](#debugging)).
 
 ### Booting to Recovery from eMMC Bootloader
-By pressing user button 1 during the boot process, you can boot to the recovery image in SoM flash.
+By holding user button 1 during the boot process, you can boot to the recovery image in SoM flash.
 This will work without touching the boot select switch, as long as there is a working bootloader present in the eMMC.
 
 Hold the button down while the device is reset or power cycled until you see the normal strobe from user LED 0-3 (red->green) followed by both green LEDS remaining lit.
@@ -154,6 +155,17 @@ Hold the button down while the device is reset or power cycled until you see the
 <img src="User%20Documentation%20-%20Drafts/LOKI_recovery_strobe.gif" width="400">
 
 ### Flashing from uSD
+> [!WARNING]
+> Planned feature, not implemented. DRAFT
+
+If you have a bootable bootloader in your selected boot device (boot switches), holding button 0 down while the U-Boot script runs will take all files (if present) from a mounted microSD card and install them in the eMMC.
+
+This would for example allow you to program the eMMC of board which has *no flash image* and *no image in eMMC* without any external connection by inserting a bootable microSD, changing the boot device to SD with the boot switches, and then booting with button 0.
+Following this, you could restore the boot switches to eMMC, remove the SD card and boot as normal (though note that there would be no recovery image installed).
+
+There will need to be a way to indicate that this is done since the user may not even have a UART printout of the progress.
+It should also be able to indicate failure.
+Also consider what happens if someone confuses which button is which - perhaps use both?
 
 ## Updating
 In essence, the idea is to get the boot files (`image.ub`, `boot.scr`, `BOOT.BIN`) onto the desired boot device.
