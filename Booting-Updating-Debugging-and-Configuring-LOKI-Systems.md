@@ -284,7 +284,17 @@ All relevant combinations:
 | 4 | 1 | 0 | 1 |
 
 ## Debugging
-#TODO Talk about getting to the UART, using ssh
+To access a Linux terminal, you have two options:
+1. **`ssh` over ethernet:** If your board has come up on a network that you have access to, and you know the IP (unless otherwise configured for a static IP, LOKI will use DHCP) you can `ssh` into the device with the unprivileged user account `loki`. This account is password protected, so if you require frequent access it is reccomended that you use a key (if configured properly these will be persistent). It is not possible to directly `ssh` as the `root` user.
+2. **Over UART:** The LOKI board has a site for a Trenz XMOD module, which provides a JTAG and UART interface over USB to the SoM. Mount an XMOD, connect a USB cable, and open up the port with any serial terminal software at *baud 115200*. If two interfaces appear, choose the higher number:
+
+```bash
+$ ls /dev/ttyUSB*
+ttyUSB0     ttyUSB1
+$ screen /dev/ttyUSB1 115200
+```
+
+If you aim to debug the boot process (for example if Linux is not booting, or if you are unable to log in over the network), you will need to use the TTY UART method above.
 
 ## Configuration
 #TODO Bootscript behaviour
