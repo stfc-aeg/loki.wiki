@@ -12,7 +12,8 @@ For more detailed documentation on the boot process, see (#TODO).
     - [Getting Boot Files Onto The Device](#getting-boot-files-onto-the-device)
     - [Updating Main (Application) Image](#updating-main-application-image)
     - [Updating Recovery Image](#updating-recovery-image)
-    - [First Boot / Program](#first-boot--program)
+- [Backing up an image](#backing-up-an-image)
+- [First Boot / Program](#first-boot--program)
 - [Bootswitch Positions](#bootswitch-positions)
 - [Debugging](#debugging)
 - [Configuration](#configuration)
@@ -28,6 +29,7 @@ flowchart LR
         direction TB
         subgraph eMMCEmbedded["eMMC Embedded Storage"]
            eMMC["Primary<br>System<br>Image"]
+           eMMCbkp["Backup<br>Image"]
         end
 
 
@@ -38,7 +40,7 @@ flowchart LR
         end
 
         subgraph MicroSDSlot["Micro SD (Optional)"]
-            microSD["Backup / Transfer<br>Image"]
+            microSD["Alternative / Transfer<br>Image"]
         end
     end
     
@@ -66,6 +68,7 @@ flowchart LR
 The eMMC is used as the typical boot location for application images.
 This means that the image is a property of the board, which is considered the main part of any system being controlled.
 Swapping the any other part is not changing the system, but swapping the board is (information such as the system ID is also stored in the eMMC).
+Due to its size, the eMMC is also used as an optional store of a backup image, which can be [restored from any booted image](#backing-up-an-image).
 
 The SoM flash (given that the SoM is intended to be a swappable component) is intended to contain a 'recovery' image; this can be booted by force or automatically if no other image is avaiable (#TODO is this currently the case automatically?).
 The intention of this image is to boot 'something' and present as many interfaces as possible such that the user can either fix their image, or is able to install a new one in the normal location.
@@ -167,6 +170,24 @@ There will need to be a way to indicate that this is done since the user may not
 It should also be able to indicate failure.
 Also consider what happens if someone confuses which button is which - perhaps use both?
 
+## Image Inspection
+You can inspect the version and timestamp of the currently running image, as well as those stored in flash, eMMC, the SD card, and eMMC-backup.
+
+To do this, use the `loki-update.sh --info` flag (check `--help` for more functionality):
+
+```bash
+petalinux-custom:~$ loki-update.sh --info all --source-dev emmc
+image info in emmc:
+        timestamp: Tue Jan  7 11:39:34 GMT 2025
+        Application name: babyd
+        Application version: v1.2.2
+        LOKI core version: v1.3.0
+        Hardware Platform: 4cg_2gb,loki_1_0
+```
+
+> [!NOTE]
+> Note that to inspect the image in flash, you will need to be root.
+
 ## Updating
 In essence, the idea is to get the boot files (`image.ub`, `boot.scr`, `BOOT.BIN`) onto the desired boot device.
 Typically this is the eMMC, which is mounted to `/mnt/sd-mmcblk0p1`.
@@ -197,23 +218,19 @@ When you log in, the files will be present at `/controlhost/<APPLICATION NAME>/$
 > [!WARNING]
 > You must be root
 
-To update the OS image only (see above):
+To update everything from a known directory:
 ```bash
-# loki_update.sh --target=emmc --path /PATH/TO/BOOTFILES/ --srcfile image.ub
+# loki-update.sh --source-path /PATH/TO/BOOTFILES/
 ```
 
-To update everything:
+To update the OS image only (no firmware changes):
 ```bash
-# loki_update.sh --target=emmc --path /PATH/TO/BOOTFILES/
+# loki-update.sh --source-file /PATH/TO/BOOTFILES/image.ub
 ```
 
-#### On Older Systems (without `loki_update`):
-To update the OS image only (see above):
-```bash
-# loki_update_image_emmc /PATH/TO/BOOTFILES/image.ub
-```
+#### On Older Systems (without `loki-update.sh`):
 
-To update everything:
+To update everything, copy manually to the eMMC:
 ```bash
 # cp /PATH/TO/BOOTFILES/{image.ub,boot.scr,BOOT.BIN} /mnt/sd-mmcblk0p1/
 ```
@@ -226,13 +243,31 @@ To update everything:
 To be safe, I would recommend replacing all parts of the system.
 
 ```bash
-# loki_update.sh --target=flash --path /PATH/TO/BOOTFILES/
+# loki-update.sh --target=flash --source-path /PATH/TO/BOOTFILES/
 ```
 
-#### On Older Systems (without `loki_update`):
+#### On Older Systems (without `loki-update.sh`):
 - Update the bootloader script: `eval $(lsmtd -P | grep 'NAME="bootscr"' | cut -d' ' -f 1); flashcp -v /PATH/TO/BOOTFILES/boot.scr /dev/${DEVICE}`
 - Update the bootloader: `eval $(lsmtd -P | grep 'NAME="boot"' | cut -d' ' -f 1); flashcp -v /PATH/TO/BOOTFILES/BOOT.BIN /dev/${DEVICE}`
 - Update the OS image: `eval $(lsmtd -P | grep 'NAME="kernel"' | cut -d' ' -f 1); flashcp -v /PATH/TO/BOOTFILES/image.ub /dev/${DEVICE}`
+
+## Backing up an image
+Although the 'recovery' image is present to ensure that a bootable image is already present, you may wish to back up a more current application image before applying an update so that it can be easily restored in the event of error.
+This facility will store the image in a secondary directory in the eMMC so that it can be later recovered.
+The eMMC is by far large enough to accommodate this.
+
+To back up the current eMMC image:
+
+```bash
+# loki-update.sh --backup
+```
+
+You can then restore the backed up image to the main image location (**even if booted from the recovery image**):
+```bash
+# loki-update.sh --restore
+```
+
+To inspect the image that is stored in the backup, use `loki-update.sh --info all --target backup`.
 
 ## First Boot / Program
 The process of booting a new board for the first time will vary depending on whether your SoM (Trenz module) is already programmed in Flash or not.
@@ -259,8 +294,8 @@ If you don't want to actually program the board -if are just testing it- you cou
 4. Boot the board either with network access to it, or using an XMOD adapter for USB UART (see [Debugging](#debugging)).
 5. From here you can:
     - Utilise the tools available in the Embedded Linux image to run test code, debug hardware and operate peripherals.
-    - Clone your image to the eMMC (`loki_update.sh --target=emmc --path /mnt/sd-mmcblk1p1/` as root) if you would like a persistent installation.
-    - Consider programming a recovery image if there is nothing in flash ([Updating Recovery Image](#updating-recovery-image)).
+    - Clone your image to the eMMC (`loki-update.sh --target=emmc --source-dev sd` as root) if you would like a persistent installation.
+    - Consider programming a recovery image if there is nothing in flash (`loki-update.sh --target=flash --source-dev sd` as root) ([Updating Recovery Image](#updating-recovery-image)).
 
 > [!TIP]
 > Don't forget to return the boot switches to normal once you're done!
@@ -295,11 +330,3 @@ $ screen /dev/ttyUSB1 115200
 ```
 
 If you aim to debug the boot process (for example if Linux is not booting, or if you are unable to log in over the network), you will need to use the TTY UART method above.
-
-## Configuration
-#TODO Bootscript behaviour
-#TODO Starting and stopping the main odin process
-#TODO Configuration file behaviour, directory etc, default location, auto-creation
-#TODO Available flags
-#TODO Custom odin-control config files
-#TODO Generic boot scripts- avoided if possible, but very handy for custom installations and specific experiments
