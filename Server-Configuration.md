@@ -1,5 +1,12 @@
 # Operating and Configuring a Live odin-control Server on LOKI systems
 
+**Table of Contents:**
+
+- [Background](#background)
+- [Starting and Stopping the odin-control Service](#starting-and-stopping-the-odin-control-service)
+- [Accessing odin-control Logs](#accessing-odin-control-logs)
+- [Control Host Configuration](#control-host-configuration)
+
 ## Background
 LOKI-based control systems provide their control interface using an instance of [odin-control](https://github.com/odin-detector/odin-control), a modular framework for control system development.
 This instance is brought up with an application-specific adapter, which will be developed as part of system integration with hardware.
@@ -8,6 +15,21 @@ See [LOKI-based Adapter Creation](Guidance-on-Carrier-Class-Creation).
 
 By default, this adapter will run automatically on boot, and present a web interface on port 8888.
 The HTTP REST API can be accessed via the same port.
+
+> [!WARNING]
+> A LOKI unit **must** be connected to an isolated network; it is not a hardened device. You have been warned.
+
+## LOKI Device IP
+By default, a LOKI unit is configured for a DHCP-obtained address.
+This means that either it must be plugged into a DHCP-enabled network shared with the machine intended to access the interface, or the controlling machine must provide DHCP in the case of a direct connection.
+
+Alternatively, the unit can be configured with a static IP address.
+
+### Setting up a static IP address
+Log into the LOKI unit, and as root (use `su -`):
+```bash
+# loki_set_static_ip <ip address>
+```
 
 ## Starting and Stopping the odin-control Service
 The PetaLinux image produced for LOKI uses System V scripts to control services.
@@ -30,12 +52,53 @@ Alternatively, use the init script to start, stop, and restart the odin-control 
 By default, the instance will output logs to `/var/log/loki/detector.log`.
 This file can be read by the `loki` user, and is accessible from a logged in terminal only (unless redirected to a network mounted location).
 
+## Control Host Configuration
+### What is a Control Host?
+The LOKI system is able to function independently as a controller, with minimal reliance on an external machine to simply access the web interface for whatever detector is being controlled.
+
+> [!WARNING]
+> Once again: A LOKI unit **must** be connected to an isolated network; it is not a hardened device. You have been warned.
+
+For mimimal operation (web interface access), requirements are:
+- A DHCP server on the connected network, or configured static IP
+- A machine on the same network with a web browser installed
+
+For more advanced operation that allows for *non-standard configuration*, as well as the abilty to *write files to network mounts on the host machine* as well as *edit sequences for odin-sequencer*, we can connect a **standardised control host**.
+
+> [!NOTE]
+> While the system is under active development, it is typical that any controlling machine should be a standardised control host, as we are almost always going to want to live-edit odin-sequencer sequence files at the very least.
+> This may change in the future when sequences become more standardised, and we can rely on baked-in control.
+
+Requirements of a Standardised Control Host:
+- DHCP server on isolated interface, which allows the LOKI unit to be plugged in directly
+- An exported NFS mount at `/opt/export/loki`, which will be writable by LOKI devices
+
+#### Control Host Network Mount Layout
+#TODO
+
+### Unique System Identifiers
+#TODO
+
+### Binding Known Directories
+#TODO
+
+#### Using the System Identifier in Paths
+#TODO
+
+### Overriding the odin-control config file
+#TODO
+
+### Overriding the LOKI startup config file
+#TODO
+
 ## Remounting the Host Mountpoint
 System V scripts are relatively primitive, and do not have dependencies.
 Therefore , you should **stop the control service while you restart this one**.
 
 ```bash
-# /etc/init.d/loki-config.sh stop
+# loki_stop_app
+# /etc/init.d/loki-connect-control-host.sh restart
+# loki_restart_app
 ```
 
 #TODO
