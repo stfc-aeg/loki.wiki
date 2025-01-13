@@ -35,6 +35,7 @@ Successfully installed babyd-0.0.0
 WARNING: You are using pip version 19.2.3, however version 24.0 is available.
 You should consider upgrading via the 'pip install --upgrade pip' command	
 ```
+        - You can repeat this for other modules you want in your virtual environment if you have cloned them to the control host mountpoint, such as `odin-devices` if you are using a branch that is not build in.
 
 4. Alter the detector config file (in the control host mount) so that it will use this environment when running the detector from boot. Remember that the path is from LOKI's point of view.
 	```conf
