@@ -27,7 +27,7 @@ Virtual environments cannot simply be read-only directories; the system utilisin
 		- Changes therefore may not take effect until you restart the service completely
 	- You will need to specify `--no-deps`
 ```bash
-(dev-env) petalinux-custom:/controlhost/babyd/loki_rev2_ser6$ pip3 install --no-deps ../sequences-clone/babyd-embedded/control/
+(dev-env) petalinux-custom:/controlhost/babyd/loki_rev2_ser6$ pip3 install --no-deps -e ../sequences-clone/babyd-embedded/control/
 Processing /controlhost/babyd/sequences-clone/babyd-embedded/control
 Installing collected packages: babyd
   Running setup.py install for babyd ... done
