@@ -46,9 +46,9 @@ flowchart LR
     
     subgraph ImageDeconstruction["Image Deconstruction"]
         direction TB
-        bootbin[<b>BOOT.BIN</b><br>Bootloader<br>& Bitstream]
+        bootbin[<b>BOOT.BIN</b><br>Bootloader<br>Bitstream<br>FSBL<br>PMUFW<br>ATF<br>Device Tree]
         bootscr[<b>boot.scr</b><br>Bootloader<br>Script]
-        imageub[<b>image.ub</b><br>Kernel<br>Image]
+        imageub[<b>image.ub</b><br>Kernel Image<br>RootFS<br>Device Tree]
     end
 
     ImageDeconstruction -.-> eMMC 
