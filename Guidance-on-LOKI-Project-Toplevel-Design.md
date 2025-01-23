@@ -28,6 +28,13 @@ Repository Contents:
 
 ### Application Constraints
 #TODO likely separate article, summarise and link
+Constraints are the method for -among other things- connecting internal programmable logic signals to named package pins.
+LOKI already contains definitions for connections to its own on-board devices and interfaces, so this will be for defining any application-specific connections.
+Constraints are specified in Xilinx `.xdc` files.
+
+Note that if you have added application-specific GPIO connections, you might want to name them to make it easier to tell which is which when accessing them via your control software.
+This requires adding GPIO line name definitions as a modification to the device tree.
+See [Device Tree Modification](https://github.com/stfc-aeg/loki/wiki/Guidance-on-Altering-Hardware-Design-and-Device-Tree#modifying-the-loki-device-tree).
 
 ### Control Layer
 
