@@ -1,5 +1,16 @@
 # LOKI - Guidance on Top-level Project Architecture
 
+Contents:
+- [Introduction](#introduction)
+- [Typical Application Repository Architecture](#typical-application-repository-architecture)
+  - [The LOKI Submodule](#the-loki-submodule)
+  - [Application Constraints - Defining Pinouts](#application-constraints)
+  - [Control Layer](#control-layer)
+  - [Yocto Recipe Layer](#yocto-recipe-layer)
+  - [React User Interface](#user-interface)
+- [Building the Recovery Image](#building-the-recovery-image)
+- [Creating an Application Project with LOKI as a Submodule](#creating-an-application-project-with-loki-as-a-submodule)
+
 ## Introduction
 #TODO What LOKI is, the hardware it relates to, and what is already defined in the base project (use diagrams!). General concepts like what odin-control is.
 
@@ -15,7 +26,7 @@ Repository Contents:
 - `os`: The PetaLinux Embedded Linux project, used for building the final system image and providing configuration and all software dependencies for odin-control based detector systems.
 - `loki-recovery`, `MakefileRecovery`: Serves as a base and example application configuration, which builds an image with some self-test capability.
 
-### Constraints Directory - Defining Pinouts
+### Application Constraints
 #TODO likely separate article, summarise and link
 
 ### Control Layer
@@ -45,7 +56,7 @@ make -f MakefileRecovery
 The image outputs will be built to `os/petalinux-custom/images/linux/`.
 To upload these files to a board, see [Booting, Configuring and Updating Systems](https://github.com/stfc-aeg/loki/wiki/Booting-Updating-Debugging-and-Configuring-LOKI-Systems).
 
-## Building an Application Image with LOKI as a Submodule
+## Creating an Application Project with LOKI as a Submodule
 1. Create your application directory / repository
 #TODO
 ```bash
