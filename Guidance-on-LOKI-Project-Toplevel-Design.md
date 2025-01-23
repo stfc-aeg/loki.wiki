@@ -114,16 +114,8 @@ Update the Makefile to suit your application:
 make
 ```
 
-## Repository Configuration Files
-#TODO Why I've used two different env files
-#TODO environment variables you would want to use in the configuration
-#TODO How using `git describe` works, and how it doesn't
-
-## Building the Project
-#TODO How to build the project with the above
-#TODO How to clean the project
-#TODO Where the build artifacts end up
-#TODO Quirks....
+The built files that you need will appear in `loki/os/petalinux-custom/images/linux/`.
+See also [Booting, Updating and Debugging](https://github.com/stfc-aeg/loki/wiki/Booting-Updating-Debugging-and-Configuring-LOKI-Systems).
 
 
 ## Examples of Different Techniques - HEXITEC-MHz vs BabyD
