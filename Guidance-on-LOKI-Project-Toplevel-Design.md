@@ -104,10 +104,10 @@ Update the Makefile to suit your application:
 
 4. Populate your application-specifics
 	- Add any constraints to the `constraints` directory in a file with name `_l_<whatever>.xdc. This prefix means they will override other definitions.
-        - You must set CONSTRAINTS_SOURCE_DIR in your makefile so that they are automatically included.
+        - You must set CONSTRAINTS_SOURCE_DIR in your makefile so that they are automatically included. Otherwise, add `undefine CONSTRAINTS_SOURCE_DIR`.
 	- If using one, define a Yocto layer in `meta-<whatever>`. See [Odin Control Yocto Layer Creation](https://github.com/stfc-aeg/loki/wiki/Yocto-Layer-for-Odin-Control) for more information.
         - Add the location to `repo.env`
-    - If you are using a pre-built (or externally built) XSA (HW), FSBL & PMUFW (SW), set the location they are exported to in variables `HW_EXPORT_DIR` and `SW_EXPORT_DIR` in your Makefile.
+    - If you are using a pre-built (or externally built) XSA (HW), FSBL & PMUFW (SW), set the location they are exported to in variables `HW_EXPORT_DIR` and `SW_EXPORT_DIR` in your Makefile. Otherwise, both should have `undefine` lines as above for the constraints, after the `export`.
 
 5. Build the project
 ```bash
