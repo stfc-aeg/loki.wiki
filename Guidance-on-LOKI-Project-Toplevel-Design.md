@@ -27,7 +27,6 @@ Repository Contents:
 - `loki-recovery`, `MakefileRecovery`: Serves as a base and example application configuration, which builds an image with some self-test capability.
 
 ### Application Constraints
-#TODO likely separate article, summarise and link
 Constraints are the method for -among other things- connecting internal programmable logic signals to named package pins.
 LOKI already contains definitions for connections to its own on-board devices and interfaces, so this will be for defining any application-specific connections.
 Constraints are specified in Xilinx `.xdc` files.
