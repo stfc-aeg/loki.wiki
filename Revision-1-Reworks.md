@@ -30,16 +30,17 @@ The peripheral support devices on LOKI that are on the SPI bus not routed off bo
 Each device has four channels split into pairs, with each pair having its own direction pin.
 There are three such pins that require a direction swap.
 
-See [[LOKI - Initial Testing 27-08-2023#Error in Level Shifter Direction]]
 ### Rework Required
 - Disconnect U22 1DIR (pin 4) from its via and connect to ground, easiest on the right of capacitor C71
 - Disconnect U23 1DIR (pin 4) and 2DIR (pin 5) from their vias and connect to 1v8, easiest to just bridge across to pin 3 (VCCA) with a wire.
 
 Instructional image:
-![[20230822084643 LOKIrev1 levelshiftreworkinstruct.png]]
+![20230822084643 LOKIrev1 levelshiftreworkinstruct](https://github.com/user-attachments/assets/5edb8f15-0e10-46ef-a122-2798b4c964aa)
+
 
 Example completed rework:
-![[20230823085820 LOKIrev1 levelshiftreworkdone.png]]
+![20230823085820 LOKIrev1 levelshiftreworkdone](https://github.com/user-attachments/assets/a34930df-7160-4ec0-84e1-31c08be6a562)
+
 
 ## 3. USB Power Supply (5v) Feedback Resistor Correction
 ### Issue Summary
