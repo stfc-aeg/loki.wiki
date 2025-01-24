@@ -2,7 +2,7 @@
 
 | Rework                                                     | Description                                                                                                                                                    |
 | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [[#1. I2C MUX Reset and Channel Change]]                   | I2C MUXes nRST was not connected, and address prevented connection of BME280 sensors, which are commonly used. This address is changed to one less often used. |
+| [#1. I2C MUX Reset and Channel Change](#1.-i2c-mux-reset-and-channel-change)                   | I2C MUXes nRST was not connected, and address prevented connection of BME280 sensors, which are commonly used. This address is changed to one less often used. |
 | [[#2. SPI Level Shifter Direction Swap]]                   | SPI level shifters for application support peripherals had direction pins wired the wrong way around, meaning no temperature monitor or DAC control.           |
 | [[#3. USB Power Supply (5v) Feedback Resistor Correction]] |                                                                                                                                                                |
 
