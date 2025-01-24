@@ -47,7 +47,8 @@ The Yocto recipe layer is a directory that specifies how the application-specifi
 
 For generic odin-control instances, you can follow the guide in this Wiki ([Yocto Layer for Odin Control](./Yocto-Layer-for-Odin-Control) - this guide assumes control software is already present in the `./control` directory, or elsewhere in some repository).
 
-> [!NOTE] For more advanced layer modification, you should have knowledge of working with Yocto in general, but a lot can be figured out by looking at other recipes in the LOKI project and [OpenEmbedded](https://git.openembedded.org/meta-openembedded/tree) for reference.
+> [!NOTE]
+> For more advanced layer modification, you should have knowledge of working with Yocto in general, but a lot can be figured out by looking at other recipes in the LOKI project and [OpenEmbedded](https://git.openembedded.org/meta-openembedded/tree) for reference.
 
 ### User Interface
 #TODO likely separate article, summarise and link
