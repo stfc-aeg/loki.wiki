@@ -53,18 +53,6 @@ For generic odin-control instances, you can follow the guide in this Wiki ([Yoct
 ### User Interface
 #TODO likely separate article, summarise and link
 
-
-## Building the recovery image
-The recovery image uses a standalone makefile -`MakefileRecovery`- that will build the project without being a submodule.
-
-To build the image:
-```bash
-make -f MakefileRecovery
-```
-
-The image outputs will be built to `os/petalinux-custom/images/linux/`.
-To upload these files to a board, see [Booting, Configuring and Updating Systems](https://github.com/stfc-aeg/loki/wiki/Booting-Updating-Debugging-and-Configuring-LOKI-Systems).
-
 ## Creating an Application Project with LOKI as a Submodule
 1. Create your application directory / repository
 #TODO
@@ -120,5 +108,17 @@ make
 The built files that you need will appear in `loki/os/petalinux-custom/images/linux/`.
 See also [Booting, Updating and Debugging](https://github.com/stfc-aeg/loki/wiki/Booting-Updating-Debugging-and-Configuring-LOKI-Systems).
 
+
+
+## Building the recovery image
+The recovery image uses a standalone makefile -`MakefileRecovery`- that will build the project without being a submodule.
+
+To build the image:
+```bash
+make -f MakefileRecovery
+```
+
+The image outputs will be built to `os/petalinux-custom/images/linux/`.
+To upload these files to a board, see [Booting, Configuring and Updating Systems](https://github.com/stfc-aeg/loki/wiki/Booting-Updating-Debugging-and-Configuring-LOKI-Systems).
 
 ## Examples of Different Techniques - HEXITEC-MHz vs BabyD
