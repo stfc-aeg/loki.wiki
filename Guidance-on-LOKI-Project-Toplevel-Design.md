@@ -8,8 +8,8 @@ Contents:
   - [Control Layer](#control-layer)
   - [Yocto Recipe Layer](#yocto-recipe-layer)
   - [React User Interface](#user-interface)
-- [Building the Recovery Image](#building-the-recovery-image)
 - [Creating an Application Project with LOKI as a Submodule](#creating-an-application-project-with-loki-as-a-submodule)
+- [Building the Recovery Image](#building-the-recovery-image)
 
 ## Introduction
 #TODO What LOKI is, the hardware it relates to, and what is already defined in the base project (use diagrams!). General concepts like what odin-control is.
