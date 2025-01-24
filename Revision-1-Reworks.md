@@ -37,7 +37,7 @@ There are three such pins that require a direction swap.
 Instructional image:
 
 ![20230822084643 LOKIrev1 levelshiftreworkinstruct](https://github.com/user-attachments/assets/5edb8f15-0e10-46ef-a122-2798b4c964aa)
-<img src="https://github.com/user-attachments/assets/5edb8f15-0e10-46ef-a122-2798b4c964aa" alt="loki level shift rework instruction" style="width:200; height:auto;">
+<img src="https://github.com/user-attachments/assets/5edb8f15-0e10-46ef-a122-2798b4c964aa" alt="loki level shift rework instruction" width=200>
 
 Example completed rework:
 
