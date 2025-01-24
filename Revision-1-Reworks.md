@@ -46,8 +46,6 @@ Example completed rework:
 ### Issue Summary
 The USB power supply is at the wrong voltage because the feedback resistors on the power supply IC (AD5593R).
 
-See [[LOKI - Initial Testing 27-08-2023#Debugging the low 5v rail]].
-
 Swapping the resistors would fix the issue, for an easier rework it is possible to only adapt one.
 This will not achieve the noise performance modelled with the original resistances however.
 R84 is much easier to get to.
