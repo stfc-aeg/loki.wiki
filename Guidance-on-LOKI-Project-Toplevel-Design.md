@@ -45,7 +45,9 @@ Instances of adapters used to control LOKI systems should be derived from a base
 
 The Yocto recipe layer is a directory that specifies how the application-specific code should be baked into the Linux image. The is combined with general layers for the hardware provided by the vendor, as well as additional layers for supporting the LOKI infrastructure. In a typical LOKI application repository, this layer is used to create recipe derived from an odin-control base recipe to install the custom adapter into the image such that resources end up in a predictable place, and everything is executed automatically.
 
-See the main guide here: [Yocto Layer for Odin Control](./Yocto-Layer-for-Odin-Control) (this guide assumes control software is already present in the `./control` directory, or elsewhere in some repository.
+For generic odin-control instances, you can follow the guide in this Wiki ([Yocto Layer for Odin Control](./Yocto-Layer-for-Odin-Control) - this guide assumes control software is already present in the `./control` directory, or elsewhere in some repository).
+
+> [!NOTE] For more advanced layer modification, you should have knowledge of working with Yocto in general, but a lot can be figured out by looking at other recipes in the LOKI project and [OpenEmbedded](https://git.openembedded.org/meta-openembedded/tree) for reference.
 
 ### User Interface
 #TODO likely separate article, summarise and link
