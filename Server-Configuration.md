@@ -1,4 +1,4 @@
-# Operating and Configuring a Live odin-control Server on LOKI systems
+# Operating and Configuring a Live odin-control Server on LOKI Systems
 
 **Table of Contents:**
 
@@ -75,9 +75,33 @@ Requirements of a Standardised Control Host:
 
 #### Control Host Network Mount Layout
 #TODO
+#TODO include how it locates the control host, expected IP etc
 
 ### Unique System Identifiers
-#TODO
+Each LOKI board has a unique identifier from production, regardless of the SoM placed in it.
+The intention is to identify a specific board, or when built into a system to identify a specific system (or detector head etc).
+For this reason, the system identifier can be modified.
+Before being built into systems, the identifier is routinely updated to the format 'loki__<Board Revision>___<Board Number>' during commissioning (e.g. `loki_rev2_008').
+
+The current system identifier can be printed out when logged in to a terminal session:
+```bash
+petalinux-custom:~$ loki_system_id 
+loki_rev2_008
+```
+
+Alternatively, if you know the IP address and application adapter name, it is returned as part of the REST API. From another machine:
+```bash
+$ http GET http://<LOKI IP>:8888/api/0.1/<Application Adapter name>/carrier_info/system_id
+
+{
+    "system_id": "loki_rev2_008\n"
+}
+```
+
+To update the system identifier, as root (use `su -`):
+```bash
+# loki_set_system_id <NEW ID>
+```
 
 ### Binding Known Directories
 #TODO
