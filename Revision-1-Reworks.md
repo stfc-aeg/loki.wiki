@@ -35,12 +35,13 @@ There are three such pins that require a direction swap.
 - Disconnect U23 1DIR (pin 4) and 2DIR (pin 5) from their vias and connect to 1v8, easiest to just bridge across to pin 3 (VCCA) with a wire.
 
 Instructional image:
-![20230822084643 LOKIrev1 levelshiftreworkinstruct](https://github.com/user-attachments/assets/5edb8f15-0e10-46ef-a122-2798b4c964aa)
 
+![20230822084643 LOKIrev1 levelshiftreworkinstruct](https://github.com/user-attachments/assets/5edb8f15-0e10-46ef-a122-2798b4c964aa)
+<img src="https://github.com/user-attachments/assets/5edb8f15-0e10-46ef-a122-2798b4c964aa" alt="loki level shift rework instruction" style="width:50%; height:auto;">
 
 Example completed rework:
-![20230823085820 LOKIrev1 levelshiftreworkdone](https://github.com/user-attachments/assets/a34930df-7160-4ec0-84e1-31c08be6a562)
 
+![20230823085820 LOKIrev1 levelshiftreworkdone](https://github.com/user-attachments/assets/a34930df-7160-4ec0-84e1-31c08be6a562)
 
 ## 3. USB Power Supply (5v) Feedback Resistor Correction
 ### Issue Summary
