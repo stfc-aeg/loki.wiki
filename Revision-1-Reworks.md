@@ -1,10 +1,13 @@
 # LOKI Revision 1 Reworks
 
+> [!NOTE]
+> All of these issues have been corrected in the V2 board.
+
 | Rework                                                     | Description                                                                                                                                                    |
 | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [1. I2C MUX Reset and Channel Change](#1-i2c-mux-reset-and-channel-change)                   | I2C MUXes nRST was not connected, and address prevented connection of BME280 sensors, which are commonly used. This address is changed to one less often used. |
 | [2. SPI Level Shifter Direction Swap](#2-spi-level-shifter-direction-swap)                   | SPI level shifters for application support peripherals had direction pins wired the wrong way around, meaning no temperature monitor or DAC control.           |
-| [3. USB Power Supply (5v) Feedback Resistor Correction](#3-usb-power-supply-5v-feedback-resistor-correction) |                                                                                                                                                                |
+| [3. USB Power Supply (5v) Feedback Resistor Correction](#3-usb-power-supply-5v-feedback-resistor-correction) | Feedback resistors on PSU circuit were chosen the wrong way around, require swapping for ratio to be correct |
 
 ## 1. I2C MUX Reset and Channel Change
 ### Issue Summary
