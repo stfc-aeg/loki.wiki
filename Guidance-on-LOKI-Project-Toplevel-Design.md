@@ -99,6 +99,7 @@ Update the Makefile to suit your application:
 	- If using one, define a Yocto layer in `meta-<whatever>`. See [Odin Control Yocto Layer Creation](https://github.com/stfc-aeg/loki/wiki/Yocto-Layer-for-Odin-Control) for more information.
         - Add the location to `repo.env`
     - If you are using a pre-built (or externally built) XSA (HW), FSBL & PMUFW (SW), set the location they are exported to in variables `HW_EXPORT_DIR` and `SW_EXPORT_DIR` in your Makefile. Otherwise, both should have `undefine` lines as above for the constraints, after the `export`.
+        - Note that if you are using pre-built files, any constraints you supply will not be picked up, as these are already part of the XSA compiled XSA hardware file.
 
 5. Build the project
 ```bash
