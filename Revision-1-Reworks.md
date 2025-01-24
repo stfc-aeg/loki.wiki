@@ -36,12 +36,11 @@ There are three such pins that require a direction swap.
 
 Instructional image:
 
-![20230822084643 LOKIrev1 levelshiftreworkinstruct](https://github.com/user-attachments/assets/5edb8f15-0e10-46ef-a122-2798b4c964aa)
 <img src="https://github.com/user-attachments/assets/5edb8f15-0e10-46ef-a122-2798b4c964aa" alt="loki level shift rework instruction" width=400>
 
 Example completed rework:
 
-![20230823085820 LOKIrev1 levelshiftreworkdone](https://github.com/user-attachments/assets/a34930df-7160-4ec0-84e1-31c08be6a562)
+<img src="https://github.com/user-attachments/assets/a34930df-7160-4ec0-84e1-31c08be6a562" alt="loki level shift rework complete" width=400>
 
 ## 3. USB Power Supply (5v) Feedback Resistor Correction
 ### Issue Summary
