@@ -71,7 +71,7 @@ flowchart LR
 
             appyoctolayer["Application Yocto Layer"]
             appyoctolayer -->|App Software Mods| softwareBuild
-            appyoctolayer -->|App Pin Names| dtBuild
+            appyoctolayer -->|App Pin Names & Device Tree Modifications| dtBuild
 
             appconstraints["Application Constraints"] --> hardwarebuild
 
