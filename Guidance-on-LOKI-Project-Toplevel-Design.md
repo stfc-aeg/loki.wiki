@@ -16,7 +16,88 @@ Contents:
 
 ## Typical Application Repository Architecture
 
-#TODO A top level diagram of the parts
+```mermaid
+%%{ init : { "theme" : "default" }}%%
+flowchart LR
+    subgraph Toolchain Flow
+        direction LR
+        
+        subgraph lokicore["LOKI Core Repository"]
+            subgraph lokihwsw["LOKI Repository HW & SW"]
+                subgraph Vivado
+                    hardwarebuild["Hardware Build"] --> fileXSA
+                end
+
+                subgraph Vitis
+                    fileXSA --> xsaImportVitis["Import Hardware Design"]
+                    xsaImportVitis --> buildFSBL["Build FSBL"] --> fileFSBL["fsbl.elf" First Stage Bootloader]
+                    xsaImportVitis --> buildPMUFW["Build PMUFW"] --> filePMUFW["pmufw.elf" Power Management Firmware]
+                end
+            end
+
+            subgraph PetaLinux["LOKI PetaLinux OS Build"]
+                fileXSA --> xsaImport
+                filePMUFW --> pmufwImport["Copy PMUFW"]
+                fileFSBL --> fsblImport["Copy FSBL"]
+                xsaImport --> filesystembit["system.bit Bitstream"]
+                xsaImport["Import Hardware Design"] --> kernelBuild["Kernel Build"] --> fileKernelImg["Kernel Image"]
+                xsaImport --> softwareBuild["Software Build"] --> fileRootFS["RootFS"]
+                xsaImport --> dtBuild["Device Tree Build"] --> fileDTB["system.dtb Device Tree"]
+                xsaImport --> ubootBuild["UBoot Build"] --> fileubootelf["u-boot.elf U-Boot Binary"]
+                ubootBuild --> filebootscr  
+
+                subgraph Packaging
+                    fsblImport --> fileBOOTBIN
+                    pmufwImport --> fileBOOTBIN
+                    filesystembit --> fileBOOTBIN
+                    filebl31 --> fileBOOTBIN
+                    fileDTB --> fileBOOTBIN
+                    fileubootelf --> fileBOOTBIN
+
+                    fileKernelImg --> fileimageub
+                    fileRootFS --> fileimageub
+                    fileDTB --> fileimageub
+
+                    subgraph finalimage
+                        fileBOOTBIN["BOOT.BIN"]
+                        fileimageub["image.ub"]
+                        filebootscr["boot.scr U-Boot Script"]
+                    end
+                end
+            end
+        end
+
+        subgraph apprepo["Application Repository"]
+
+            appyoctolayer["Application Yocto Layer"]
+            appyoctolayer -->|App Software Mods| softwareBuild
+            appyoctolayer -->|App Pin Names| dtBuild
+
+            appconstraints["Application Constraints"] --> hardwarebuild
+
+            subgraph outoftreeHardware["Optional External HW/SW"]
+                outoftreeXSA["Alternative XSA"] -.-> xsaImport
+                outoftreeFSBL["Alternative FSBL"] -.-> fsblImport
+                outoftreePMUFW["Alternative PMUFW"] -.-> pmufwImport
+            end
+        end
+    end
+
+
+    classDef process fill:#829cfa,stroke:#333,stroke-width:2px;
+    classDef file fill:#fad4c0,stroke:#333,stroke-width:1px;
+    classDef optional fill:#b6c5fa,stroke:#333,stroke-width:2px,stroke-dasharray: 5 5;
+    classDef apprepo fill:#b6c5fa,stroke:#333,stroke-width:2px;
+    classDef lokirepo fill:#b6c5fa,stroke:#333,stroke-width:2px;
+    classDef lokireposubpart fill:#f96,stroke:#333,stroke-width:2px;
+    
+    class apprepo apprepo
+    class PetaLinux,lokihwsw lokirepo
+    class Vivado,Vitis,Packaging lokireposubpart
+    class outoftreeHardware optional
+    class filebl31,fileBOOTBIN,filebootscr,fileDTB,fileFSBL,fileimageub,fileKernelImg,filePMUFW,fileRootFS,filesystembit,fileubootelf,fileXSA,outoftreeFSBL,outoftreeXSA,outoftreePMUFW file
+    class hardwarebuild,xsaImport,xsaImportVitis,buildFSBL,buildPMUFW,fsblImport,pmufwImport,dtBuild,kernelBuild,ubootBuild,softwareBuild process
+```
 
 ### The LOKI Submodule
 
