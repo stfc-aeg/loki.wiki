@@ -29,8 +29,8 @@ flowchart LR
                 end
 
                 subgraph Vitis
-                    fileXSA --> buildFSBL["Build FSBL"] --> fileFSBL["fsbl.elf" First Stage Bootloader]
-                    fileXSA --> buildPMUFW["Build PMUFW"] --> filePMUFW["pmufw.elf" Power Management Firmware]
+                    fileXSA --> buildFSBL["Build FSBL"] --> fileFSBL["fsbl.elf"<br>First Stage Bootloader]
+                    fileXSA --> buildPMUFW["Build PMUFW"] --> filePMUFW["pmufw.elf"<br>Power Management Firmware]
                 end
             end
 
@@ -38,11 +38,11 @@ flowchart LR
                 fileXSA --> xsaImport
                 filePMUFW --> pmufwImport["Copy PMUFW"]
                 fileFSBL --> fsblImport["Copy FSBL"]
-                xsaImport --> filesystembit["system.bit Bitstream"]
+                xsaImport --> filesystembit["system.bit<br>Bitstream"]
                 xsaImport["Import Hardware Design"] --> kernelBuild["Kernel Build"] --> fileKernelImg["Kernel Image"]
                 xsaImport --> softwareBuild["Software Build"] --> fileRootFS["RootFS"]
-                xsaImport --> dtBuild["Device Tree Build"] --> fileDTB["system.dtb Device Tree"]
-                xsaImport --> ubootBuild["UBoot Build"] --> fileubootelf["u-boot.elf U-Boot Binary"]
+                xsaImport --> dtBuild["Device Tree Build"] --> fileDTB["system.dtb<br>Device Tree"]
+                xsaImport --> ubootBuild["UBoot Build"] --> fileubootelf["u-boot.elf<br>U-Boot Binary"]
                 ubootBuild --> filebootscr  
 
                 subgraph Packaging
@@ -58,9 +58,9 @@ flowchart LR
                     fileDTB --> fileimageub
 
                     subgraph finalimage
-                        fileBOOTBIN["BOOT.BIN"]
-                        fileimageub["image.ub"]
-                        filebootscr["boot.scr U-Boot Script"]
+                        fileBOOTBIN["BOOT.BIN<br>Combined Bootloader"]
+                        fileimageub["image.ub<br>Boot Image"]
+                        filebootscr["boot.scr<br>U-Boot Script"]
                     end
                 end
             end
@@ -68,11 +68,11 @@ flowchart LR
 
         subgraph apprepo["Application Repository"]
 
-            appyoctolayer["Application Yocto Layer"]
+            appyoctolayer["Application<br>Yocto Layer"]
             appyoctolayer -->|App Software Mods| softwareBuild
             appyoctolayer -->|App Pin Names & Device Tree Modifications| dtBuild
 
-            appconstraints["Application Constraints"] --> hardwarebuild
+            appconstraints["Application<br>Constraints"] --> hardwarebuild
 
             subgraph outoftreeHardware["Optional External HW/SW"]
                 outoftreeXSA["Alternative XSA"] -.-> xsaImport
