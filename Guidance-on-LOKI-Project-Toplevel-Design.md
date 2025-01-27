@@ -29,9 +29,8 @@ flowchart LR
                 end
 
                 subgraph Vitis
-                    fileXSA --> xsaImportVitis["Import Hardware Design"]
-                    xsaImportVitis --> buildFSBL["Build FSBL"] --> fileFSBL["fsbl.elf" First Stage Bootloader]
-                    xsaImportVitis --> buildPMUFW["Build PMUFW"] --> filePMUFW["pmufw.elf" Power Management Firmware]
+                    fileXSA --> buildFSBL["Build FSBL"] --> fileFSBL["fsbl.elf" First Stage Bootloader]
+                    fileXSA --> buildPMUFW["Build PMUFW"] --> filePMUFW["pmufw.elf" Power Management Firmware]
                 end
             end
 
@@ -96,7 +95,7 @@ flowchart LR
     class Vivado,Vitis,Packaging lokireposubpart
     class outoftreeHardware optional
     class filebl31,fileBOOTBIN,filebootscr,fileDTB,fileFSBL,fileimageub,fileKernelImg,filePMUFW,fileRootFS,filesystembit,fileubootelf,fileXSA,outoftreeFSBL,outoftreeXSA,outoftreePMUFW file
-    class hardwarebuild,xsaImport,xsaImportVitis,buildFSBL,buildPMUFW,fsblImport,pmufwImport,dtBuild,kernelBuild,ubootBuild,softwareBuild process
+    class hardwarebuild,xsaImport,buildFSBL,buildPMUFW,fsblImport,pmufwImport,dtBuild,kernelBuild,ubootBuild,softwareBuild process
 ```
 
 ### The LOKI Submodule
