@@ -5,7 +5,7 @@ This guide is intended for anyone looking to create a new odin-control instance 
 
 References to the actual creation of images for LOKI-based systems, altering the firmware design, and actually installing this adapter into the build are out of scope.
 Creating new carrier base classes is also out of scope.
-See [[#Related]].
+See [Related](#related).
 
 It is assumed that the top-level project has already been created elsewhere, and that this 'control' portion of the project is either within the overall application repository (in a toplevel `./control` directory) or a standalone repository that will be installed into the image with Yocto (see [Yocto Layer for Odin Control](Yocto-Layer-for-Odin-Control) for further details).
 
