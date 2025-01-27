@@ -43,6 +43,12 @@ do_configure_append() {
 }
 ```
 
+> [!NOTE]
+> This line will include the custom DTSI file after the main system one, meaning the modifications in the LOKI DTSI will be applied **after** it, and as such will override it.
+> 
+> To apply your changes last and override *everything* otherwise generated, use this line instead:
+> `sed -i -e  '$a/include/ "<YOUR FILENAME HERE>"' ${WORKDIR}/system-user.dtsi`
+
 ### Step 2 - Add the Device Tree Modification
 The new `.dsti` file will allow you to modify the device tree using the standard DTS include rules. Note that this will be based on a tree you might not have seen, so it is easier if you have already compiled and checked the contents of the `system.dts` output file to get an idea of what to expect.
 
