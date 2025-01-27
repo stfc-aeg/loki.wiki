@@ -176,7 +176,7 @@ You can inspect the version and timestamp of the currently running image, as wel
 To do this, use the `loki-update.sh --info` flag (check `--help` for more functionality):
 
 ```bash
-petalinux-custom:~$ loki-update.sh --info all --source-dev emmc
+petalinux-custom:~$ loki-update.sh --info all --target emmc
 image info in emmc:
         timestamp: Tue Jan  7 11:39:34 GMT 2025
         Application name: babyd
