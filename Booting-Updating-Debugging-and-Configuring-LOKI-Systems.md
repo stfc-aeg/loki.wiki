@@ -11,6 +11,7 @@ For more detailed documentation on the boot process, see (#TODO).
 - [Updating](#updating)
     - [Getting Boot Files Onto The Device](#getting-boot-files-onto-the-device)
     - [Updating Main (Application) Image](#updating-main-application-image)
+    - [All-in-one Update Bash Function](#All-in-one-Update-Bash-Function)
     - [Updating Recovery Image](#updating-recovery-image)
 - [Backing up an image](#backing-up-an-image)
 - [First Boot / Program](#first-boot--program)
@@ -234,6 +235,33 @@ To update everything, copy manually to the eMMC:
 ```bash
 # cp /PATH/TO/BOOTFILES/{image.ub,boot.scr,BOOT.BIN} /mnt/sd-mmcblk0p1/
 ```
+
+### All-in-one Update Bash Function
+To make all of this even easier, I like to combine the upload to the device and update of the image with one command defined in a couple of shell functions I add to my `~/.bashrc`:
+
+```bash
+# General LOKI utilities
+function loki-netflash() {
+    # First arg is LOKI host, the last number in the IP
+    local FILEPATH=$2
+    local LOKI_HOST=$1
+    echo "Flashing LOKI at host $LOKI_HOST with files $FILEPATH"
+    scp $FILEPATH/{image.ub,boot.scr,BOOT.BIN} loki@$LOKI_HOST:~/ && \
+        ssh -t loki@$LOKI_HOST 'su - root -c "loki-update.sh --source-path /home/loki/"'
+    return $?
+}
+
+function loki-netflash-reboot() {
+    local FILEPATH=$2
+    local LOKI_HOST=$1
+    loki-netflash "$@" && ssh -t loki@$LOKI_HOST 'su - root -c reboot'
+    return $?
+}
+```
+
+This means that assuming I've already added my SSH key to the device, everything works on one command and I only have to type in the root password.
+If you've added an SSH config entry for the device (and potentially used a passwordless key) this could be as simple as something like `loki-netflash-reboot babyd loki/os/petalinux-custom/images/linux/` assuming I'm in the application project's root directory.
+
 
 ### Updating Recovery Image
 
