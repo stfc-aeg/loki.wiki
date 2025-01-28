@@ -25,7 +25,7 @@ Virtual environments cannot simply be read-only directories; the system utilisin
 	- This can be shared between detectors if desired
 	- You will not be able to use the `-e` editable path if the directory is not be writeable by `loki`. To make sure it is, change to the `src` directory and run `chmod a+w .`, so that the install can create files on install. This may have unpredictable results when used with multiple systems.
 		- Changes therefore may not take effect until you restart the service completely
-	- You will need to specify `--no-deps`
+	- You will need to specify `--no-deps`. **Make sure `--no-deps` comes first**.
 	- You can repeat this for other modules you want in your virtual environment if you have cloned them to the control host mountpoint, such as `odin-devices` if you are using a branch that is not build in.
 ```bash
 (dev-env) petalinux-custom:/controlhost/babyd/loki_rev2_ser6$ pip3 install --no-deps -e ../sequences-clone/babyd-embedded/control/
