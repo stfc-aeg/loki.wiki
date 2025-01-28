@@ -135,13 +135,15 @@ For generic odin-control instances, you can follow the guide in this Wiki ([Yoct
 
 ## Creating an Application Project with LOKI as a Submodule
 1. Create your application directory / repository
-#TODO
+
 ```bash
+git init
 ```
 
 2. Add LOKI as a submodule
-#TODO
+
 ```bash
+git submodule add git@github.com:stfc-aeg/loki.git
 ```
 
 3. Create a basic application configuration using `loki-recovery` as a reference:
