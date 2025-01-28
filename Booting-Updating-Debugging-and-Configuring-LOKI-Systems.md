@@ -1,6 +1,9 @@
 # LOKI - Booting, Updating, Debugging and Configuration
 This is a summary of how typical LOKI-based systems will boot, and how you can update images / recover them.
-For more detailed documentation on the boot process, see (#TODO).
+For more detailed documentation on the project toolflow and build process, see [Guidance on Top-level Design](https://github.com/stfc-aeg/loki/wiki/Guidance-on-LOKI-Project-Toplevel-Design).
+
+Generally, your tool for working with images on the LOKI system itself is `loki-update.sh`, which is built in.
+See `loki-update.sh --help` for information beyond what appears in this guide.
 
 **Table of Contents:**
 - [Summary](#summary)
