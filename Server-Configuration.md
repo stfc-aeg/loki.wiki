@@ -74,8 +74,29 @@ Requirements of a Standardised Control Host:
 - An exported NFS mount at `/opt/export/loki`, which will be writable by LOKI devices
 
 #### Control Host Network Mount Layout
-#TODO
-#TODO include how it locates the control host, expected IP etc
+
+On boot, the LOKI system will look for a control host providing a valid control mount.
+By default it will expect this to be located at default control host IP and mountpoint `192.168.100.1:/opt/export/loki`.
+By convention, most systems should have it located here (all 'standard' control hosts).
+
+However, if you need to override the default location, **you must modify the /mnt/sd-mmcblk0p1/loki-config/loki-host.conf` file on your specific unit's eMMC card**.
+
+Inside this file, set the host IP and mountpoint with variables `LOKI_CONTROLHOST_IP` and `LOKI_CONTROLHOST_MOUNTPOINT`.
+
+From here, the system will look for a top-level `<APPLICATION NAME>/layout.conf` file that tells it where to look further for the other optional components on the mountpoint.
+The application name here is defined by the application of the current project, as defined in the environment variable `loki_application_name` supplied in `repo.env` to the [Makefile when building your system's image](https://github.com/stfc-aeg/loki/wiki/Guidance-on-LOKI-Project-Toplevel-Design#creating-an-application-project-with-loki-as-a-submodule).
+This means you can control multiple different kinds of LOKI-based system from the same control host **without them interfering with each other**.
+
+> [!NOTE]
+> All locations in the `layout.conf` are relative to the mountpoint root.
+
+| `layout.conf` variable | Usage |
+| - | - |
+| `CREATE_SYSTEM_ID_DIRECTORY` | If `1` will create a directory at `<MOUNTPOINT ROOT>/<SYSTEM ID>` for your system, which can then be referred to in below variables as ${LOKI_SYSTEMID}`. See [Unique System Identifiers](#unique-system-identifiers)|
+| `SEQUENCES_LOC` | [User sequences location](#binding-known-directories) |
+| `EXPORTS_LOC` | [General purpose output directory location](#binding-known-directories) |
+| `IMAGE_UPDATE_LOC` | A read-only directory intended for standardised location to place image files for later install. |
+| `LOKI_CONFIG_FILENAME` | Optional override of `loki-config.conf`. [Details](#overriding-the-loki-startup-config-file) |
 
 ### Unique System Identifiers
 Each LOKI board has a unique identifier from production, regardless of the SoM placed in it.
@@ -104,16 +125,47 @@ To update the system identifier, as root (use `su -`):
 ```
 
 ### Binding Known Directories
-#TODO
+LOKI systems expect to (optionally) mount two directories from the control host.
+- **Exports**:
+    - Mounted on LOKI to `/opt/loki-detector/exports`
+    - Used for the output of general use files from users (typically experiment metadata from sequences).
+    - This directory **must be writeable by LOKI**, therefore on the control host modify the permissions to allow it. The most permissive way to do this would be to run `chmod a+rw <YOUR CONTROL HOST EXPORTS DIRECTORY>`.
+- **Sequences:**:
+    - Mounted on LOKI to `/opt/loki-detector/sequences`
+    - Used for storing user sequences for `odin-sequencer`.
+    - This directory must be r/w from LOKI as above
+    - If not set, the image will use the sequences built into it (for production systems, this might be typical; you can execute sequences, but not edit them).
+
+The control host locations for these are specified in the control host layout file, in `EXPORTS_LOC` and `SEQUENCES_LOC` respectively.
+This location may include the system identifier in case you want different sequences for each device, or a different metadata output directory (see below).
+
+The LOKI system will check if it can see the target at boot.
+If it does not exist, or the permissions are not correct, it will give up and use the internal version instead.
 
 #### Using the System Identifier in Paths
-#TODO
+In directories such as the exports and sequences directory above, you can use the location ${LOKI_SYTEMID} to automatically refer to a directory created for the specific system you are using.
+This will be created if it does not exist (if the `CREATE_SYSTEM_ID_DIRECTORY` is set to 1) in the control host mount root.
 
-### Overriding the odin-control config file
-#TODO
+> [!WARNING]
+> I would however encourage that you don't do this by default unless you specifically require output to be different for different units; it may cause confusion if swapping out LOKI units causes behaviour to change.
 
 ### Overriding the LOKI startup config file
-#TODO
+LOKI systems use a general (legacy) configuration file that is baked into the image.
+This is not used for much any more, but is still the method for overriding the `odin-control` config file location, as well as forcing it to use an external python environment (see [Process for Creating LOKI Control Host Virtual Environments](https://github.com/stfc-aeg/loki/wiki/Process-For-Creating-LOKI-Control-Host-Virtual-Environments)).
+
+To override the default configuration with your own from the control host, set `LOKI_CONFIG_FILENAME` in the layout file.
+By convention this file is called `loki-config.conf`.
+
+### Overriding the odin-control config file
+The `odin-control` configuration file `config.cfg` will be familiar to those who have worked with other `odin-control` systems.
+The specifics of the contents will depend on the system.
+
+The location of the file used is defined in the `loki-config.conf` above.
+If you want to override it, you must add a location to the variable `conf_ODIN_DETECTOR_CONFIG_LOC=` in `loki-config.conf`.
+If you do not include a definition, the config file included in the image will be used.
+
+> [!WARNING]
+> Locations specified in the `loki-config.conf` file will not be relative to the control host mountpoint, so you must include the path as mounted by LOKI. This means that a location inside your mountpoint will be `/controlhost/<APPLICATION NAME>/<LOCATION IN MOUNT>`.
 
 ## Remounting the Host Mountpoint
 System V scripts are relatively primitive, and do not have dependencies.
