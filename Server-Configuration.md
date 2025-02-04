@@ -176,12 +176,3 @@ Therefore , you should **stop the control service while you restart this one**.
 # /etc/init.d/loki-connect-control-host.sh restart
 # loki_restart_app
 ```
-
-#TODO
-- Background; this is more aimed at general use
-- Unique system identifiers
-- Starting and stopping the odin-control server
-- Link to 'process for creating odin-control instance' wiki article
-- Control Host intention and functionality
-- odin-control hosted configuration file
-- Link to 'creating live virtual environments'
