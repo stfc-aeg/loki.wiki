@@ -11,6 +11,7 @@ See `loki-update.sh --help` for information beyond what appears in this guide.
     - [Layout](#layout)
     - [Booting to Recovery](#booting-to-recovery-from-emmc-bootloader)
     - [Flashing from uSD](#flashing-from-usd)
+- [Image Inspection](#image-inspection)
 - [Updating](#updating)
     - [Getting Boot Files Onto The Device](#getting-boot-files-onto-the-device)
     - [Updating Main (Application) Image](#updating-main-application-image)
