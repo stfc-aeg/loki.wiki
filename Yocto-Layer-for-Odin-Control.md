@@ -140,6 +140,7 @@ FILES_${PN} += "${base_prefix}/opt/loki-detector/*"
 - `REPO_CONFIG_PATH` is used to point the base recipe to the `odin-control` config file for starting the server
 
 #### Add UI Static Resources - Remote Compiled React (Recommended)
+> [!NOTE]
 > A UI is optional
 
 1. Add the target repository location so that it will grab a certain tag's build outputs, **assuming that the repository has been set up with automation to build tagged versions**:
@@ -155,21 +156,42 @@ REACT_SOURCE_PATH = "babyd-ui-${REACT_UI_TAG}"
 https://github.com/stfc-aeg/hexitec-mhz-ui/releases/download/${REACT_UI_TAG}/build.zip;subdir=${REACT_SOURCE_PATH};name=react-build-zip \
 ```
 
-#TODO add how to get it included in the image
+3. Add an instruction to copy the automatically-extracted build artifacts into the image, to the pre-defined LOKI static location (common to all systems):
+```conf
+do_install_append() {
+    copy_resource_protected '${REACT_SOURCE_PATH}/.' ${LOKI_STATIC_DESTINATION}
+}
+```
+
+If you already have a `do_install_append()` function, just add this in before or after the existing contents.
 
 #### Add UI Static Resources - Remote Repository
+> [!NOTE]
 > A UI is optional
 
 #TODO
 
 #### Add UI Static Resources - Local
+> [!NOTE]
 > A UI is optional
 
 #TODO
 
 #### Advanced - Directly Including Additional Files / Folders
 
-For example:
+There is a base directory in the LOKI image that is used for including general purpose files and folders.
+The destination locations are relative to this directory.
+
+To add a files from a local directory (files in the Yocto layer):
+```conf
+# Add the files to the source for the recipe
+SRC_URI += " file://control/*"
+
+# Install the target directory into the image
+copy_resource_protected 'control/clkgen' 'clkgen'
+```
+
+To add a directory from a cloned source after creating the destination directory:
 ```conf
 do_install_append() {
     # Add a directory to the image for the clock configs at the same relative place
