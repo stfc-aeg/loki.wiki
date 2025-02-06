@@ -10,6 +10,13 @@ A good example of how this can work is in the [BabyD repository](https://github.
     - [Basic File Structure](#basic-file-structure)
     - [Adding the Control Source](#adding-the-control-source)
     - [Edit the Recipe File](#edit-the-recipe-file)
+        - [Add UI Static Resources - remote compiled React (recommended)](#add-ui-static-resources---remote-compiled-react-recommended)
+        - [Add UI Static Resources - Remote Repository](#add-ui-static-resources---remote-repository)
+        - [Add UI Static Resources - Local](#add-ui-static-resources---local)
+        - [Advanced - Directly Including Additional Files / Folders](#advanced---directly-including-additional-files--folders)
+        - [Advanced - Building an `odin-sequencer` UI Alongside the Detector UI](#advanced---building-an-odin-sequencer-ui-alongside-the-detector-ui)
+- [Troubleshooting](#troubleshooting)
+
 
 ## Creating the Yocto Layer
 
