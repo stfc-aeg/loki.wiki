@@ -29,6 +29,7 @@ flowchart LR
                 end
 
                 subgraph Vitis
+                    fileXSA["design_???.xsa<br>Hardware File"]
                     fileXSA --> buildFSBL["Build FSBL"] --> fileFSBL["fsbl.elf"<br>First Stage Bootloader]
                     fileXSA --> buildPMUFW["Build PMUFW"] --> filePMUFW["pmufw.elf"<br>Power Management Firmware]
                 end
@@ -85,6 +86,7 @@ flowchart LR
 
     classDef process fill:#829cfa,stroke:#333,stroke-width:2px;
     classDef file fill:#fad4c0,stroke:#333,stroke-width:1px;
+    classDef fileHWSW fill:#fad4c0,stroke:red,stroke-width:2px;
     classDef optional fill:#b6c5fa,stroke:#333,stroke-width:2px,stroke-dasharray: 5 5;
     classDef apprepo fill:#b6c5fa,stroke:#333,stroke-width:2px;
     classDef lokirepo fill:#b6c5fa,stroke:#333,stroke-width:2px;
@@ -94,7 +96,8 @@ flowchart LR
     class PetaLinux,lokihwsw lokirepo
     class Vivado,Vitis,Packaging lokireposubpart
     class outoftreeHardware optional
-    class filebl31,fileBOOTBIN,filebootscr,fileDTB,fileFSBL,fileimageub,fileKernelImg,filePMUFW,fileRootFS,filesystembit,fileubootelf,fileXSA,outoftreeFSBL,outoftreeXSA,outoftreePMUFW file
+    class filebl31,fileBOOTBIN,filebootscr,fileDTB,fileimageub,fileKernelImg,fileRootFS,filesystembit,fileubootelf file
+    class fileFSBL,filePMUFW,fileXSA,outoftreeFSBL,outoftreeXSA,outoftreePMUFW fileHWSW
     class hardwarebuild,xsaImport,buildFSBL,buildPMUFW,fsblImport,pmufwImport,dtBuild,kernelBuild,ubootBuild,softwareBuild process
 ```
 
