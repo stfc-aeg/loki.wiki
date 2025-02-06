@@ -192,6 +192,17 @@ image info in emmc:
 > [!NOTE]
 > Note that to inspect the image in flash, you will need to be root.
 
+> [!TIP]
+> You can also supply a file path to `image.ub` to inspect images stored elsewhere on the device.
+
+> [!TIP]
+> If you have the `dumpimage` [tool](https://man.archlinux.org/man/extra/uboot-tools/dumpimage.1.en) on your system, you can get LOKI metadata information by running:
+> ```
+> dumpimage -T flat_dt -p 1 ./image.ub -o /dev/stdout 2>/dev/null | fdtget -t s /dev/fd/0 /loki-metadata application-name
+> ```
+> 
+> Available fields are `application-name`, `application-version`, `loki-version`, `platform`.
+
 ## Updating
 In essence, the idea is to get the boot files (`image.ub`, `boot.scr`, `BOOT.BIN`) onto the desired boot device.
 Typically this is the eMMC, which is mounted to `/mnt/sd-mmcblk0p1`.
