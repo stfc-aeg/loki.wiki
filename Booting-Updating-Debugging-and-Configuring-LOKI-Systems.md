@@ -197,7 +197,7 @@ image info in emmc:
 > You can also supply a file path to `image.ub` to inspect images stored elsewhere on the device.
 
 > [!TIP]
-> If you have `dumpimage` [part of u-boot-tools](https://man.archlinux.org/man/extra/uboot-tools/dumpimage.1.en) on your system, you can get LOKI metadata information by running:
+> If you have `dumpimage` ([part of u-boot-tools](https://man.archlinux.org/man/extra/uboot-tools/dumpimage.1.en)) on your system, you can get LOKI metadata information by running:
 > ```
 > dumpimage -T flat_dt -p 1 ./image.ub -o /dev/stdout 2>/dev/null | fdtget -t s /dev/fd/0 /loki-metadata application-name
 > ```
