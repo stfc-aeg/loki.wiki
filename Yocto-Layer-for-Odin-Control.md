@@ -1,10 +1,17 @@
 # Creating a Yocto Layer for an application Odin-Control Instance
 
-## Creating the Yocto Layer
-
-The Yocto recipe layer is a directory that specifies how the application-specific code should be baked into the Linux image. The is combined with general layers for the hardware provided by the vendor, as well as additional layers for supporting the LOKI infrastructure. In a typical LOKI application repository, this layer is used to create recipe derived from an odin-control base recipe to install the custom adapter into the image such that resources end up in a predictable place, and everything is executed automatically.
+The Yocto recipe layer is a directory that specifies how the application-specific code should be baked into the Linux image. This is combined with general layers for the hardware provided by the vendor, as well as additional layers for supporting the LOKI infrastructure. In a typical LOKI application repository, this layer is used to create recipe derived from an odin-control base recipe to install the custom adapter into the image such that resources end up in a predictable place, and everything is executed automatically.
 
 A good example of how this can work is in the [BabyD repository](https://github.com/stfc-aeg/babyd-embedded/tree/main/meta-babyd).
+
+**Contents:**
+- [Creating the Yocto Layer](#creating-the-yocto-layer)
+- [Creating a Recipe For an Odin-Control Instance](#creating-a-recipe-for-an-odin-control-instance)
+    - [Basic File Structure](#basic-file-structure)
+    - [Adding the Control Source](#adding-the-control-source)
+    - [Edit the Recipe File](#edit-the-recipe-file)
+
+## Creating the Yocto Layer
 
 1. Create the parent directories from your project root. The name `meta-<project>` is just a convention, but the other directories and files must have the same names to overlay properly.
 ```bash
