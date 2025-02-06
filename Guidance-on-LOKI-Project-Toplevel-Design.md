@@ -134,7 +134,14 @@ For generic odin-control instances, you can follow the guide in this Wiki ([Yoct
 > For more advanced layer modification, you should have knowledge of working with Yocto in general, but a lot can be figured out by looking at other recipes in the LOKI project and [OpenEmbedded](https://git.openembedded.org/meta-openembedded/tree) for reference.
 
 ### User Interface
-#TODO likely separate article, summarise and link
+The user interface for a control instance is either supplied alongside it in a static resources directory (therefore part of the application repository), or static resources provided from some other location.
+
+Most typically in recent projects, the UI has been created using React, a component-based library for constructing JavaScript interfaces.
+In this case (and since the development tools are not installed in the LOKI system) the static resources will have to be pre-compiled and placed somewhere the build can access them.
+In several projects, this is achieved by having the user interface in a separate repository that uses GitHub CI/CD to automatically compile the static resources for pushed tags, then hosting them where the associated application Yocto recipe knows where to look.
+A good example of this is the [BabyD UI Repo](https://github.com/stfc-aeg/babyd-ui/).
+
+There is more information on how to build in these resources to Yocto recipes for `odin-control` in [this wiki article](https://github.com/stfc-aeg/loki/wiki/Yocto-Layer-for-Odin-Control).
 
 ## Creating an Application Project with LOKI as a Submodule
 1. Create your application directory / repository
