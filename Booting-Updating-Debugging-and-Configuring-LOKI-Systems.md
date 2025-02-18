@@ -239,10 +239,17 @@ To update everything from a known directory:
 # loki-update.sh --source-path /PATH/TO/BOOTFILES/
 ```
 
+From this point, you **must power cycle** to include firmware changes.
+
+> [!NOTE]
+> You must ensure that the eMMC has been written to fully (synced) before power cycling to avoid corruption. To ensure this happens, I'd recommend running `poweroff`, then hardware resetting the board. You could also use `reboot`, but only if there are no firmware changes.
+
 To update the OS image only (no firmware changes):
 ```bash
 # loki-update.sh --source-file /PATH/TO/BOOTFILES/image.ub
 ```
+
+You can simply `reboot` the board at this point.
 
 #### On Older Systems (without `loki-update.sh`):
 
