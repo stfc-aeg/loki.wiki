@@ -1,5 +1,7 @@
 Welcome to the loki wiki!
 
+![IMG_20250321_141201510_cropped_compressed](https://github.com/user-attachments/assets/89adfb46-f561-4556-ad5d-6ca0730a0f8d)
+
 Creating a new application repository? Start with the [Top-Level Project Design Guide](Guidance-on-LOKI-Project-Toplevel-Design).
 
 ## Code Reference
