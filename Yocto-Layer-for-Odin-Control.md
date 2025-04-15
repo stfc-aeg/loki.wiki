@@ -131,11 +131,47 @@ REPO_CONFIG_PATH = 'control/config/config.cfg'
 FILES_${PN} += "${base_prefix}/opt/loki-detector/*"
 ```
 
+#### Add the control code to the recipe
+
+- Your code will need to be staged by the recipe in `SRC_URI`, but this will depend on where it is stored
+    - If (**typical**) your control code is in the current application repository, specify the local location (this also works with symlink directories). E.g.
+    ```conf
+    SRC_URI = "file://control/* \
+              "
+    ```
+    - If your control code resides in a different repository, you will have to specify it with a `git://` URL, as well as a specific tag or commit hash in `SRCREV` (you cannot simply specify a branch assuming it will pull the latest commit). Note that this is quite different depending on tool version.
+        - For 2020 tools:
+        ```conf
+        SRC_URI = "git://github.com/stfc-aeg/mercury-detector.git;branch=use-loki-carrier \
+                  "
+
+        # Pull specific commit from mercury-detector repository
+        SRCREV = "91b2edb93f2a899b4fa2394eaa3444ca7810459c"
+        PV = "0.0+git${SRCPV}"
+        ```
+        - For 2023 tools (more complicated due to it not liking hanging references):
+        ```conf
+        # To build to a tag, update the tag here as well as the commit hash below.
+        # You can fetch the git hash with git ls-remote https://github.com/<repository> refs/tags/<tag>
+        GIT_TAG = "1.6.0"
+        GIT_HASH = "a5a399d21818405c262a1f09cdfe32a944e5f084"
+
+        PV = "${GIT_TAG}+git${SRCPV}"
+
+        # AUTOREV will just pull latest version
+        # SRCREV must now be the git hash of the target tag since Yocto does not like hanging references.
+        SRCREV = "${GIT_HASH}"
+
+        SRC_URI = "git://github.com/odin-detector/odin-control.git;protocol=http;branch=master"
+        SRC_URI[md5sum] = "1af5b49ffe84b3360b23086c7bb06a15"
+        ```
+
+Some other settings:
 - The `RDEPENDS` is used to specify any dependencies you need along with your recipe
 - `SUMMARY` should be updated for your project
 ` This example is using a react-based UI, which has already been compiled and made available as a build artifact from a separate repository. This is the recommended way of producing a UI. See below.
-- `DISTUTILS_SETUP_PATH` tells the recipe where to look for the `setup.py`
-- `REPO_STATIC_PATH` is used to point the base recipe to static resources from this repository, if there are any (see UI options below)
+- `DISTUTILS_SETUP_PATH` tells the recipe where to look for the `setup.py` that setuptools will use to install the adapter.
+- `REPO_STATIC_PATH` is used to point the base recipe to static resources from this repository/codebase, if there are any (see UI options below)
 - `REPO_SEQUENCES_PATH` is used to point the base recipe to `odin-sequencer` sequences that should be baked into the image
 - `REPO_CONFIG_PATH` is used to point the base recipe to the `odin-control` config file for starting the server
 
