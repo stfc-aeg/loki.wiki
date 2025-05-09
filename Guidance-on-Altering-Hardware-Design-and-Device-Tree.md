@@ -80,3 +80,78 @@ gpiochip0 - 32 lines:
         line   1: "TEST_PIN_2"       unused   input  active-high
         line   2: "TEST_PIN_3"       unused   input  active-high
 ```
+
+## Software Drivers for Custom IP
+The structure of the IP information received from the hardware build is as follows:
+```bash
+.
+├── data
+│   ├── fw_sw_mux.mdd
+│   └── fw_sw_mux.tcl
+└── src
+    ├── fw_sw_mux.c
+    ├── fw_sw_mux.h
+    ├── fw_sw_mux_selftest.c
+    └── Makefile
+```
+
+These files do not require manual import; they will be included in the XSA hardware export, and will be imported into the PetaLinux build automatically (to `hw-description/drivers/`).
+
+### Device Tree Modifications
+
+Without any further intervention, the device tree eventually compiled will already include entries for the IP include in the hardware design like this:
+```devicetree
+fw_sw_mux@80050000 {
+	clock-names = "s00_axi_aclk";
+	clocks = <0x03 0x47>;
+	compatible = "xlnx,fw-sw-mux-1.1";
+	reg = <0x00 0x80050000 0x00 0x10000>;
+	xlnx,s00-axi-addr-width = <0x04>;
+	xlnx,s00-axi-data-width = <0x20>;
+	phandle = <0x80>;
+};
+```
+*Note the `compatible` string*
+
+To expose this to userspace, it is typical to use UIO ('Userspace IO').
+For this to work, the device must be initialised as a UIO device, which requires a change to the `compatible` string in the DTSI device tree input file in the PetaLinux build.
+
+In addition, the UIO system needs to be enabled in the PetaLinux kernel configuration (this was actually already the case), and an additional line needs adding to the bootargs, which are also in the DTSI file:
+
+```devicetree
+/ {
+  chosen {
+    bootargs = "earlycon clk_ignore_unused   uio_pdrv_genirq.of_id=generic-uio";
+    xlnx,eeprom = &eeprom;
+  };
+};
+
+&fw_sw_mux_0 {
+  compatible = "generic-uio";
+};
+  
+&fw_sw_mux_1 {
+  compatible = "generic-uio";
+};
+```
+
+The `compatible` string must be changed for every instance of the IP.
+This will fail if the IP was not included in the hardware design.
+### Probing UIO Devices
+
+### Digilent's PWM as an Example - C Drivers
+Digilent produces a firmware called `PWM`, which can be found [here](https://github.com/Digilent/Petalinux-Arty-Z7-20/tree/master/Arty-Z7-20/project-spec/hw-description/drivers/PWM_v1_0) with the corresponding `data` and `src` directories build into their system.
+Remember that this does not require manual import- it will have appeared from the XSA import.
+
+The entry in the device tree (same repo) DTSI is:
+```devicetree
+&PWM_0 {
+	compatible = "generic-uio";
+};
+```
+
+The recipe, which can be found [here](https://github.com/Digilent/digilent-apps/tree/ccb954d4f2d8e81350f35317097da682d7fa886b/libpwm) installs a library from the separate Digilent [libpwm repository](https://github.com/Digilent/libpwm/tree/master), which implements control **using UIO**.
+As is mentioned in the README, this relies on the use of `libuio`, and requires that the person using the driver knows the correct UIO number and UIO map number.
+### Other UIO Control Info
+- There is a python module for UIO
+- There is a tool called `uioctl` that has been used by some with PetaLinux for testing
