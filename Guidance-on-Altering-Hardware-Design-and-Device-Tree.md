@@ -100,7 +100,7 @@ These files do not require manual import; they will be included in the XSA hardw
 ### Device Tree Modifications
 
 Without any further intervention, the device tree eventually compiled will already include entries for the IP include in the hardware design like this:
-```devicetree
+```properties
 fw_sw_mux@80050000 {
 	clock-names = "s00_axi_aclk";
 	clocks = <0x03 0x47>;
@@ -118,7 +118,7 @@ For this to work, the device must be initialised as a UIO device, which requires
 
 In addition, the UIO system needs to be enabled in the PetaLinux kernel configuration (this was actually already the case), and an additional line needs adding to the bootargs, which are also in the DTSI file:
 
-```devicetree
+```properties
 / {
   chosen {
     bootargs = "earlycon clk_ignore_unused   uio_pdrv_genirq.of_id=generic-uio";
@@ -137,14 +137,41 @@ In addition, the UIO system needs to be enabled in the PetaLinux kernel configur
 
 The `compatible` string must be changed for every instance of the IP.
 This will fail if the IP was not included in the hardware design.
+
+This will result in an updated final device tree:
+```properties
+fw_sw_mux@80050000 {
+	clock-names = "s00_axi_aclk";
+	clocks = <0x03 0x47>;
+	compatible = "generic-uio";
+	reg = <0x00 0x80050000 0x00 0x10000>;
+	xlnx,s00-axi-addr-width = <0x04>;
+	xlnx,s00-axi-data-width = <0x20>;
+	phandle = <0x80>;
+};
+```
 ### Probing UIO Devices
+Once UIO devices are set up, they will appear in the system under `/dev/uioN`.
+
+To find out more information about each device (for example, which IP it is associated with), you can use the SYSFS:
+```bash
+root@petalinux-custom: ~ # cat /sys/class/uio/uio0/name  
+fw_sw_mux
+root@petalinux-custom: ~ # cat /sys/class/uio/uio0/maps/map0/
+addr    name    offset  size
+root@petalinux-custom: ~ # cat /sys/class/uio/uio0/maps/map0/*
+0x0000000080040000
+fw_sw_mux@80040000
+0x0
+0x0000000000010000
+```
 
 ### Digilent's PWM as an Example - C Drivers
 Digilent produces a firmware called `PWM`, which can be found [here](https://github.com/Digilent/Petalinux-Arty-Z7-20/tree/master/Arty-Z7-20/project-spec/hw-description/drivers/PWM_v1_0) with the corresponding `data` and `src` directories build into their system.
 Remember that this does not require manual import- it will have appeared from the XSA import.
 
 The entry in the device tree (same repo) DTSI is:
-```devicetree
+```properties
 &PWM_0 {
 	compatible = "generic-uio";
 };
