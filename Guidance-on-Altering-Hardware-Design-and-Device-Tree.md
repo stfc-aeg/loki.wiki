@@ -194,6 +194,9 @@ This modules allows for the easy access to device registers, which can be mapped
 For example, for the `fw_sw_mux`:
 
 ```python
+from uio.utils import fix_ctypes_struct
+from ctypes import c_uint8, c_uint16, c_uint32
+
 class _fw_sw_mux_Cfg( ctypes.Structure):
     _fields_ = [
         ("REG0", c_uint32),
@@ -213,6 +216,8 @@ class _fw_sw_mux_Cfg( ctypes.Structure):
 These fields can then be mapped onto a UIO device:
 
 ```python
+from uio.device import Uio
+
 class fw_sw_mux():
     def __init__(self, path):
         uio_device = Uio(path)
