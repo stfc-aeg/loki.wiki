@@ -179,6 +179,74 @@ The entry in the device tree (same repo) DTSI is:
 
 The recipe, which can be found [here](https://github.com/Digilent/digilent-apps/tree/ccb954d4f2d8e81350f35317097da682d7fa886b/libpwm) installs a library from the separate Digilent [libpwm repository](https://github.com/Digilent/libpwm/tree/master), which implements control **using UIO**.
 As is mentioned in the README, this relies on the use of `libuio`, and requires that the person using the driver knows the correct UIO number and UIO map number.
+
+### Python UIO Drivers
+Once the UIO device has been installed, it can be accessed in userspace.
+To do this in the LOKI project, drivers are being written using the [py-uio](https://github.com/mvduin/py-uio) module.
+This modules allows for the easy access to device registers, which can be mapped with the use of `ctypes` structures.
+For example, for the `fw_sw_mux`:
+
+```python
+class _fw_sw_mux_Cfg( ctypes.Structure):
+    _fields_ = [
+        ("REG0", c_uint32),
+        # 1 bit per output, 32 bits. 0 is Software control, 1 is firmware control.
+
+        ("REG1", c_uint32),
+        # Reserved
+
+        ("REG2", c_uint32),
+        # Reserved
+
+        ("REG3", c_uint32),
+        # Reserved
+    ]
+```
+
+These fields can then be mapped onto a UIO device:
+
+```python
+class fw_sw_mux():
+    def __init__(self, path):
+        uio_device = Uio(path)
+        self.cfg = uio_device.map(_fw_sw_mux_Cfg)
+```
+
+From here, the fields can be directly written and read.
+For instantiation, you need only the UIO number of the device.
+
+In this example, you could instantiate the driver and set the value of the register 0 like so:
+```python
+FSM = fw_sw_mux('/dev/uio0`)
+FSM.cfg.REG0 = 0xFEED
+```
+
+From here, it is trivial to build up further layers of the driver with more advanced functionality.
+When operating on parts of registers rather than the full value, read-modify-write processes will be needed.
+
+> [!TIP]
+> **You can also nest structures.**
+> 
+> This can be useful if your register map includes several repeated parts for different 'channels'.
+> For example, if the end of the above register map then had a repeating set of paired registers, you could define the pair:
+> ```python
+> @fix_ctypes_struct
+> class _settings_pair( ctypes.structure):
+>     _fields_ = [
+>         ("pair_reg0", c_uint32),
+>         ("pair_reg1", c_uint32),
+>     ]
+> ```
+> Then include a number of these in the original map:
+> ```python
+>     _fields_ = [
+>         ...
+>         ("channels", _settings_pair * 5),
+>         ...
+>     ]
+> ```
+> From here, access would be via `FSM.cfg.channels[<0/1/2/3/4>].pair_reg0`.
+
 ### Other UIO Control Info
 - There is a python module for UIO
 - There is a tool called `uioctl` that has been used by some with PetaLinux for testing
