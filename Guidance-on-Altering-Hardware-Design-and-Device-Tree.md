@@ -197,6 +197,7 @@ For example, for the `fw_sw_mux`:
 from uio.utils import fix_ctypes_struct
 from ctypes import c_uint8, c_uint16, c_uint32
 
+@fix_ctypes_struct
 class _fw_sw_mux_Cfg( ctypes.Structure):
     _fields_ = [
         ("REG0", c_uint32),
