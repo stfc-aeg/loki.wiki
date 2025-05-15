@@ -1,4 +1,11 @@
 # LOKI - Guidance on Altering Hardware Design
+
+- [Summary](#summary)
+- [Changing Constraints](#changing-constraints-pinouts)
+- [Adding Custom Hardware](#adding-custom-hardware)
+- [Modifying the LOKI Device Tree](#modifying-the-loki-device-tree)
+- [Software Drivers for Custom IP](#software-drivers-for-custom-ip)
+
 ## Summary
 #TODO What you might need to do- nothing, pinmaps, even custom firmware
 ## Changing Constraints (Pinouts)
