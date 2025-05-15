@@ -259,3 +259,7 @@ When operating on parts of registers rather than the full value, read-modify-wri
 >     ]
 > ```
 > From here, access would be via `FSM.cfg.channels[<0/1/2/3/4>].pair_reg0`.
+
+> [!NOTE]
+> If your driver is running on LOKI, the `py-uio` module will need to be installed.
+> A Yocto recipe has already been included for this, so you must simply specify ` py-uio` in the `RDEPENDS` of your driver's recipe.
