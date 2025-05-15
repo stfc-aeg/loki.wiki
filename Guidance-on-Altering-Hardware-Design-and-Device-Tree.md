@@ -258,7 +258,3 @@ When operating on parts of registers rather than the full value, read-modify-wri
 >     ]
 > ```
 > From here, access would be via `FSM.cfg.channels[<0/1/2/3/4>].pair_reg0`.
-
-### Other UIO Control Info
-- There is a python module for UIO
-- There is a tool called `uioctl` that has been used by some with PetaLinux for testing
