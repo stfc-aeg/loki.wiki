@@ -224,7 +224,7 @@ For instantiation, you need only the UIO number of the device.
 
 In this example, you could instantiate the driver and set the value of the register 0 like so:
 ```python
-FSM = fw_sw_mux('/dev/uio0`)
+FSM = fw_sw_mux('/dev/uio0')
 FSM.cfg.REG0 = 0xFEED
 ```
 
