@@ -263,3 +263,5 @@ When operating on parts of registers rather than the full value, read-modify-wri
 > [!NOTE]
 > If your driver is running on LOKI, the `py-uio` module will need to be installed.
 > A Yocto recipe has already been included for this, so you must simply specify ` py-uio` in the `RDEPENDS` of your driver's recipe.
+
+The full driver from this example can be found in the [GARUD repository](https://github.com/stfc-aeg/garud-embedded/tree/main/meta-garud/recipes-apps/garud-firmware-utils/files/garud_firmware_utils).
