@@ -145,6 +145,9 @@ In addition, the UIO system needs to be enabled in the PetaLinux kernel configur
 The `compatible` string must be changed for every instance of the IP.
 This will fail if the IP was not included in the hardware design.
 
+> [!INFO]
+> The name of the block (e.g. `fw_sw_mux_0`) matches the name of the IP block in Vivado. If you have a name that is not found in the hardware design, the OS build will fail at the point it tries to compile the device tree.
+
 This will result in an updated final device tree:
 ```properties
 fw_sw_mux@80050000 {
