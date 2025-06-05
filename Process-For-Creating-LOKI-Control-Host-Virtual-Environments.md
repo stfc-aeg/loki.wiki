@@ -37,14 +37,14 @@ WARNING: You are using pip version 19.2.3, however version 24.0 is available.
 You should consider upgrading via the 'pip install --upgrade pip' command	
 ```
 
-4. Alter the detector config file (in the control host mount) so that it will use this environment when running the detector from boot. Remember that the path is from LOKI's point of view.
+4. Alter the detector config file for the instance(s) you wish to use this environment (in the control host mount) so that it will use it when running the detector from boot. Remember that the path is from LOKI's point of view.
 	```conf
-	#loki-config.conf
+	#<instance name>-config.conf
 
 	# Use a virtual environment hosted on this control host for this specific detector
 	conf_ODIN_DETECTOR_PYVENV_ENABLE=1
 	conf_ODIN_DETECTOR_PYVENV_PATH='/controlhost/babyd/loki_rev2_ser6/dev-env'
-	``
+	```
 
 5. Set the correct static resources path.
 
