@@ -25,3 +25,4 @@ The LOKI base adapter code is documented with Sphinx. See the `./docs/` director
 | [Altering the Hardware Design and Device Tree](Guidance-on-Altering-Hardware-Design-and-Device-Tree) |  | ✔️ | ✔️ |
 | [Upgrading LOKI Kernel version](Upgrading-LOKI-Kernel-Version) |  |  | ✔️ |
 | [LOKI-based Adapter Maintainer Docs](Maintainer-LOKI-Carrier-Class-Documentation) |  |  | ✔️ |
+| [Yocto / OS Configuration Maintainer Docs](Maintainer-Yocto-Layer-Design-Choices) |  |  | ✔️ |
