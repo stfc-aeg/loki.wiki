@@ -11,7 +11,7 @@ There are two MMC devices on the board:
 2. SD: The Micro-SD card slot, optionally used as a boot device (typically for recovery)
 
 #### Mountpoints
-As of the new 2023 toolchain, these cards are mounted to `/mnt/emmc` and `/mnt/sd` to more clearly indicate which device is which.
+As of the new 2023 toolchain (status: https://github.com/stfc-aeg/loki/pull/68), these cards are mounted to `/mnt/emmc` and `/mnt/sd` to more clearly indicate which device is which.
 The old mountpoints were `/mnt/sd-mmcblk0p1` and `/mnt/sd-mmcblk1p1` respectively, and were created automatically.
 
 The mountpoints are now created using `fstab` entries, which can be modified in [`project-spec/meta-user/recipes-core/base-files/base-files_%25.bbappend`](https://github.com/stfc-aeg/loki/blob/master/os/petalinux-custom/project-spec/meta-user/recipes-core/base-files/base-files_%25.bbappend).
