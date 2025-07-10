@@ -67,9 +67,13 @@ i2c-10
 The ZLx clock generator has a two-part write/read transaction in its [function for reading registers](https://github.com/stfc-aeg/odin-devices/blob/8c3883ae7384cb6079f81d6c49383ea2c83417f4/src/odin_devices/zlx.py#L194) that is very sensitive- it fails to work properly if there is *any* transaction between the two on the bus.
 Due to this, it has been necessary to remove the `i2c-mux-idle-disconnect` tag in the device tree for its MUX, which will prevent the bus being disconnected between the two transactions (which involves traffic to the MUX itself).
 
-> [!INFO] Required: Proper fix
+> [!NOTE]
+> **Required: Proper fix**
+> 
 > At some point, the control of the ZLx needs to be updated so that it will work without this bodge, as it introduces some fragility into the I2C buses, which luckily so far has not caused any issues.
 > This may either involve somehow ensuring that the transactions take place as a single atomic one as far as the bus handling is concerned, or otherwise somehow grabbing control of all I2C buses until the transaction is complete.
 
-> [!WARNING] Impact: Address conflicts on `0x74` and `0x77`
+> [!WARNING]
+> **Impact: Address conflicts on `0x74` and `0x77`**
+> 
 > Due to the above, the Application Support bus can be left connected at times, meaning that whatever bus is selected on the U8 MUX may conflict with these always-active addresses. Avoid.
