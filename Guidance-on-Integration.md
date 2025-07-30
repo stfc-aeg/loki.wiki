@@ -11,6 +11,8 @@
 > [!TIP]
 > If creating a new target board for LOKI, you should refer to the [main connector pin guidelines](#main-connector-layout-and-pins---detailed-spec) first.
 
+<img width="800" alt="loki-integration-diagram-2025" src="https://github.com/user-attachments/assets/25966079-8371-4b71-a103-5366acf88c59" />
+
 ## Debug Headers
 The debug headers are 1.27mm pitch 2x5 headers.
 [10-pin SWD ribbons](https://uk.rs-online.com/web/p/ribbon-cable/1800016) should be hardware compatible, and can be [broken out](https://www.digikey.co.uk/en/products/detail/adafruit-industries-llc/2743/5699184) to a more common 2.54mm pitch used on most breadboards.
