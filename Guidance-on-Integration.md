@@ -6,7 +6,7 @@
   - [PL4 - Zynq Monitor, Reset and I2C](#pl4---zynq-monitor-reset-and-i2c)
   - [PL3 - Clock Generator Outputs, I2C](#pl3---clock-generator-outputs-i2c)
   - [PL2 - 3.3v IO](#pl2---33v-io-header)
-- [Boot Process](#boot-process)
+- [Main Connector](#main-connector-layout-and-pins---detailed-spec)
 
 ## Debug Headers
 The debug headers are 1.27mm pitch 2x5 headers.
