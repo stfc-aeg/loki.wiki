@@ -1,7 +1,12 @@
 # LOKI - Guidance on Integration
 
-## Contents
-
+**Table of Contents:**
+- [Debug Headers](#debug-headers)
+  - [PL5 - 3.3v IO](#pl5---18v-io-header)
+  - [PL4 - Zynq Monitor, Reset and I2C](#pl4---zynq-monitor-reset-and-i2c)
+  - [PL3 - Clock Generator Outputs, I2C](#pl3---clock-generator-outputs-i2c)
+  - [PL2 - 3.3v IO](#pl2---33v-io-header)
+- [Boot Process](#boot-process)
 
 ## Debug Headers
 The debug headers are 1.27mm pitch 2x5 headers.
