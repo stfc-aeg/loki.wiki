@@ -338,7 +338,7 @@ If you don't want to actually program the board -if are just testing it- you cou
 > Don't forget to return the boot switches to normal once you're done!
 
 ### If you are booting from micro-SD
-1. Add the relevant `boot.scr`, `BOOT.BIN` and `image.ub` files to your micro-SD card.
+1. Add the relevant `boot.scr`, `BOOT.BIN` and `image.ub` files to your micro-SD card (if you have no particular application, use the recovery image from the [latest LOKI core build](https://github.com/stfc-aeg/loki/releases/latest).
 2. Insert the card into the SD slot with the device powered off.
 3. Change the boot select switch to uSD (SW5=`X101`, See [Bootswitch Positions](#bootswitch-positions)).
 4. Boot the board either with network access to it, or using an XMOD adapter for USB UART (see [Debugging](#debugging)).
