@@ -21,7 +21,6 @@ See `loki-update.sh --help` for information beyond what appears in this guide.
 - [First Boot / Program](#first-boot--program)
 - [Bootswitch Positions](#bootswitch-positions)
 - [Debugging](#debugging)
-- [Configuration](#configuration)
 
 ## Summary
 LOKI boards have three available boot devices: SoM internal flash, the eMMC (build-in MMC card), and the micro-SD card slot.
