@@ -8,7 +8,7 @@
   - [PL2 - 3.3v IO](#pl2---33v-io-header)
 - [Main Connector](#main-connector-layout-and-pins---detailed-spec)
 
-> [!INFO]
+> [!TIP]
 > If creating a new target board for LOKI, you should refer to the [main connector pin guidelines](#main-connector-layout-and-pins---detailed-spec) first.
 
 ## Debug Headers
