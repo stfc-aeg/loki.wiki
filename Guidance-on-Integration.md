@@ -8,6 +8,9 @@
   - [PL2 - 3.3v IO](#pl2---33v-io-header)
 - [Main Connector](#main-connector-layout-and-pins---detailed-spec)
 
+> [!INFO]
+> If creating a new target board for LOKI, you should refer to the [main connector pin guidelines](#main-connector-layout-and-pins---detailed-spec) first.
+
 ## Debug Headers
 The debug headers are 1.27mm pitch 2x5 headers.
 [10-pin SWD ribbons](https://uk.rs-online.com/web/p/ribbon-cable/1800016) should be hardware compatible, and can be [broken out](https://www.digikey.co.uk/en/products/detail/adafruit-industries-llc/2743/5699184) to a more common 2.54mm pitch used on most breadboards.
