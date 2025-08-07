@@ -75,6 +75,11 @@ This will name the first three pins on the bus.
 The first and last lines are very important.
 Any contents in this file goes between `/ {` on the first line and `};` on the last.
 
+> [!WARNING]
+> The location in the tree is very important and can change. For example, old systems using the 2020 tools often placed the GPIO peripheral under `/amba_pl` or `amba`. In 2023 it has been found to end up in `/axi`.
+> 
+> The best way to discover where to put your modifications is to **look at the output tree of your system first**, either the `.dts` file created during the build or by using the SYSFS on a booted system at `/sys/firmware/devicetree/base/<path>`.
+
 ### Step 3 - Build the Image
 Use `make` as normal to build the image.
 When it is done, you can check the output text device tree file at `loki/os/petalinux-custom/images/linux/system.dts`, where the modifications you have made should appear.
