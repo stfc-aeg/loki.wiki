@@ -24,12 +24,19 @@ By default, a LOKI unit is configured for a DHCP-obtained address.
 This means that either it must be plugged into a DHCP-enabled network shared with the machine intended to access the interface, or the controlling machine must provide DHCP in the case of a direct connection.
 
 Alternatively, the unit can be configured with a static IP address.
+This is implemented by adding aliases to the network configuration stored in non-volatile storage in the eMMC, which will also work alongside DHCP.
 
 ### Setting up a static IP address
 Log into the LOKI unit, and as root (use `su -`):
 ```bash
 # loki_set_static_ip <ip address>
 ```
+
+### Other Custom Modifications To Wired Network Config (2023 Toolchain)
+To provide a more custom solution, add an override file directly in `/mnt/emmc/wired-network-overrides-mmc/`.
+Note that the file `auto-static-eth0.conf` will be overwritten by the above command, but you can add overrides with any filename as long as it ends in `.conf`.
+
+You could for example use this to disable DHCP and run with only the static address.
 
 ## Starting and Stopping the odin-control Services
 The PetaLinux image produced for LOKI uses System V scripts to control services.
