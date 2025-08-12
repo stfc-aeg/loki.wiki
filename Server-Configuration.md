@@ -170,7 +170,7 @@ It is possible to run multiple instances of odin-control on the LOKI system.
 Most commonly this is used to allow an update server to run alongside the application detector control instance.
 Each of these instances has an instance configuration file (not to be confused with the odin-control server config file), which dictates settings like the user the server is run under, log locations, and whether a host-mounted alternative python environment is used (see [Process for Creating LOKI Control Host Virtual Environments](https://github.com/stfc-aeg/loki/wiki/Process-For-Creating-LOKI-Control-Host-Virtual-Environments)).
 
-By default, each instance will use its own configuration file, as included in the image build (see #TODO).
+By default, each instance will use its own configuration file, as included in the image build and stored in `/etc/conf.d/loki-config/` (see example #TODO).
 To replace the file, you must create a file with the same name in the root of your mount- for example, `loki-update-config.conf`.
 Then, update the variable `INSTANCE_CONFIG_FILENAMES` in your `layout.conf` to include a list of overriding configs in this format:
 
