@@ -96,7 +96,7 @@ This means you can control multiple different kinds of LOKI-based system from th
 | `layout.conf` variable | Usage |
 | - | - |
 | `CREATE_SYSTEM_ID_DIRECTORY` | If `1` will create a directory at `<MOUNTPOINT ROOT>/<SYSTEM ID>` for your system, which can then be referred to in below variables as ${LOKI_SYSTEMID}`. See [Unique System Identifiers](#unique-system-identifiers)|
-| `SEQUENCES_LOC` | [User sequences location](#binding-known-directories) |
+| ~~`SEQUENCES_LOC`~~ | ~~User sequences location~~ This is now only managed by the location in the odin configuration file for simplicity. |
 | `EXPORTS_LOC` | [General purpose output directory location](#binding-known-directories) |
 | `IMAGE_UPDATE_LOC` | A read-only directory intended for standardised location to place image files for later install. |
 | `LOKI_CONFIG_FILENAME` | Optional override of LOKI system-wide config file `loki-config.conf`/`loki-system-config-default.conf`. [Details](#overriding-the-loki-system-config-file) |
@@ -127,21 +127,24 @@ To update the system identifier, as root (use `su -`):
 ```bash
 # loki_set_system_id <NEW ID>
 ```
+### Sequences
+- Formerly these were all mounted to LOKI at `/opt/loki-detector/sequences` in the same way as the 'exports' below.
+- Since the 2023 tool integration, (and because there are now multiple odin instances) sequence locations are managed only by the odin config file.
+- The location in this file can be specified as `/controlhost/<your application name>/<chosen location>` in the network mount, or otherwise will just be the built-in sequences in the image for this odin-control instance.
+- This directory must be r/w from LOKI as above
 
 ### Binding Known Directories
-LOKI systems expect to (optionally) mount two directories from the control host.
+LOKI systems expect to (optionally) mount these directories from the control host.
 - **Exports**:
     - Mounted on LOKI to `/opt/loki-detector/exports`
     - Used for the output of general use files from users (typically experiment metadata from sequences).
     - This directory **must be writeable by LOKI**, therefore on the control host modify the permissions to allow it. The most permissive way to do this would be to run `chmod a+rw <YOUR CONTROL HOST EXPORTS DIRECTORY>`.
-- **Sequences:**:
-    - Mounted on LOKI to `/opt/loki-detector/sequences`
-    - Used for storing user sequences for `odin-sequencer`.
-    - This directory must be r/w from LOKI as above
-    - If not set, the image will use the sequences built into it (for production systems, this might be typical; you can execute sequences, but not edit them).
 
-The control host locations for these are specified in the control host layout file, in `EXPORTS_LOC` and `SEQUENCES_LOC` respectively.
+The control host location for this is specified in the control host layout file, in `EXPORTS_LOC`.
 This location may include the system identifier in case you want different sequences for each device, or a different metadata output directory (see below).
+
+The LOKI system will check if it can see the target at boot.
+If it does not exist, or the permissions are not correct, it will give up and use the internal version instead.
 
 The LOKI system will check if it can see the target at boot.
 If it does not exist, or the permissions are not correct, it will give up and use the internal version instead.
