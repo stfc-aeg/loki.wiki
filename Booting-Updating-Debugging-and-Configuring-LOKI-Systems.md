@@ -208,6 +208,11 @@ image info in emmc:
 > ```
 > 
 > Available fields are `application-name`, `application-version`, `loki-version`, `platform`.
+> 
+> Because the **timestamp is installed in the top-level FIT** automatically by the toolchain, the method to get it does not require partition extraction:
+> ```
+> date -d @$(fdtget -t i ./image.ub / timestamp)
+> ```
 
 ## Updating
 In essence, the idea is to get the boot files (`image.ub`, `boot.scr`, `BOOT.BIN`) onto the desired boot device.
