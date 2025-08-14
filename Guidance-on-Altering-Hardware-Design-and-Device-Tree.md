@@ -101,13 +101,13 @@ The symbol generated will be in the following format: `<sub block(s) in hierarch
 The hierarchy can be found easily by looking at the **address editor** in Vivado.
 
 For example, take a design where there is `pulse_generator` IP, and the top-level design contains a sub-block called `pulse_gen`.
-This block in turn contains three of the `pulse_generator` IP blocks called `pulse_generator_[0:2]`.
+This block in turn contains three of the `pulse_generator` IP blocks called `pulse_generator_[1:3]`.
 
 Looking at the address editor:
 
 <img width="990" height="347" alt="loki_address_edit_vivado" src="https://github.com/user-attachments/assets/7724111c-af60-4ee9-80bf-ba9daf17c069" />
 
-In this case the block in the device tree for the first block will be called `pulse_gen_pulse_generator_0`.
+In this case the block in the device tree for the first block will be called `pulse_gen_pulse_generator_1`.
 Its modification in the device tree (in this case to add a UIO definition, see below) will look like this:
 
 ```conf
