@@ -105,7 +105,7 @@ This block in turn contains three of the `pulse_generator` IP blocks called `pul
 
 Looking at the address editor:
 
-#TODO
+<img width="990" height="347" alt="loki_address_edit_vivado" src="https://github.com/user-attachments/assets/7724111c-af60-4ee9-80bf-ba9daf17c069" />
 
 In this case the block in the device tree for the first block will be called `pulse_gen_pulse_generator_0`.
 Its modification in the device tree (in this case to add a UIO definition, see below) will look like this:
