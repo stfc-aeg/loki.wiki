@@ -204,7 +204,7 @@ image info in emmc:
 > [!TIP]
 > If you have `dumpimage` ([part of u-boot-tools](https://man.archlinux.org/man/extra/uboot-tools/dumpimage.1.en)) on your development host system, you can get LOKI metadata information by running:
 > ```
-> dumpimage -T flat_dt -p 1 ./image.ub -o /dev/stdout 2>/dev/null | fdtget -t s /dev/fd/0 /loki-metadata application-name
+> dumpimage -T flat_dt -p 1 ./image.ub -o /dev/stdout 2>/dev/stderr | fdtget -t s /dev/fd/0 /loki-metadata application-name
 > ```
 > 
 > Available fields are `application-name`, `application-version`, `loki-version`, `platform`.
