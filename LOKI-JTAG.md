@@ -278,3 +278,29 @@ chain = JTAGChain([device1, device2, device3])
 device2.shift_ir("10001110")
 device2.shift_dr()
 ```
+
+### Reading a Register
+
+```python
+device1 = GenericDevice("device1_config.json")
+device2 = GenericDevice("device2_config.json")
+device3 = GenericDevice("device3_config.json")
+
+chain = JTAGChain([device1, device2, device3])
+
+device2.shift_ir("IDCODE")
+device2.read_reg("IDCODE")
+```
+
+### Reading a Destructive Register
+
+```python
+device1 = GenericDevice("device1_config.json")
+device2 = GenericDevice("device2_config.json")
+device3 = GenericDevice("device3_config.json")
+
+chain = JTAGChain([device1, device2, device3])
+
+device2.shift_ir("IDCODE")
+device2.read_modify_write_reg("IDCODE")
+```
