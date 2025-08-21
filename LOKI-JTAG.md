@@ -14,6 +14,7 @@ This is a python library that facilitates the control of JTAG devices.
         -   [Shifting Instructions](#shifting-instructions)
         -   [Data Register Interaction](#data-register-interaction)
         -   [Interacting With Registers](#interacting-with-registers)
+        -   [Manually Shifting Bits](#manually-shifting-bits)
         -   [Reading Register Fields](#reading-register-fields)
         -   [Boundary Scan](#boundary-scan)
 -   [Classes](#classes)
@@ -26,6 +27,8 @@ This is a python library that facilitates the control of JTAG devices.
     -   [Running a Boundary Scan (Read)](#running-a-boundary-scan-read)
     -   [Shifting an Instruction From Configuration File](#shifting-an-instruction-from-configuration-file)
     -   [Shifting an Instruction Not From Configuration File](#shifting-an-instruction-not-from-configuration-file)
+    -   [Reading a Register](#reading-a-register)
+    -   [Reading a Destructive Register](#reading-a-destructive-register)
 
 ## Creating a JTAG Device
 
@@ -40,6 +43,7 @@ A device configuration file is a JSON file that stores information about a devic
 -   The device's instruction register length
 -   Device instructions
 -   Device registers
+-   Register addresses
 -   Fields inside the device's registers
 -   Subfields in the registers' fields
 -   The device's boundary scan register length
@@ -150,11 +154,15 @@ The second is to pass in a string of bits. This is useful if it is an instructio
 
 #### Data Register Interaction
 
-To shift out data from the data register, simply call the `shift_dr()` function without any arguments, this will automatically shift 0s through the data register to shift out all of the data. The data returned will also be trimmed to account for the other devices being in bypass.
+To read the data in a register, simply call the `read_reg()` function, or call the `read_modify_update()` function if the register is destructive, (once the instruction for that register has been loaded into the instruction register)  with the name of the register you would like to read as an argument, this will automatically shift 0s through the data register to shift out all of the data. The data returned will also be trimmed to account for the other devices being in bypass (if applicable).
 
-If you are shifting out data from the data register after shifting in an instruction as a string of bits, you must provide the number of bits you wish to shift out. This is because the length of bits to shift out is usually determined by the register that is associated with the instruction (defined in the device configuration file).
+#### Manually Shifting Bits
 
-Shifting data into the data register is similar, just call the `shift_dr()` function with the string of bits you wish to send through the data register.
+Sometimes, you may just want to manually shift in bits to both the data register and the instruction register (see [here](#shifting-instructions) for information on shifting instructions into the instruction register)
+
+You can manually shift bits into the data register by calling the `shift_dr()` function on the device class. This works in a similar way to the `shift_ir()` function, where you shift in a string of bits.
+
+When shifting out data from the data register after shifting in an instruction as a string of bits, you must provide the number of bits you wish to shift out. This is because the length of bits to shift out is usually determined by the register that is associated with the instruction (defined in the device configuration file).
 
 > [!NOTE]
 > The argument passed into the `shift_dr()` function must be the same length as the data register of the device you are interacting with
