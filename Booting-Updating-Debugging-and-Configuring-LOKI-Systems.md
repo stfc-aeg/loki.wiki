@@ -202,16 +202,20 @@ image info in emmc:
 > You can also supply a file path to `image.ub` to inspect images stored elsewhere on the device.
 
 > [!TIP]
-> If you have `dumpimage` ([part of u-boot-tools](https://man.archlinux.org/man/extra/uboot-tools/dumpimage.1.en)) on your development host system, you can get LOKI metadata information by running:
-> ```
-> dumpimage -T flat_dt -p 1 ./image.ub -o /dev/stdout 2>/dev/stderr | fdtget -t s /dev/fd/0 /loki-metadata application-name
-> ```
+> If you have `fdtget` installed on your **development host system**, you can (on 2023 tools images since LOKI v2.0.0) get image metadata like so:
+> ```bash
+> fdtget -t s ./image.ub /loki-metadata loki-version
+> ``` 
 > 
 > Available fields are `application-name`, `application-version`, `loki-version`, `platform`.
 > 
-> Because the **timestamp is installed in the top-level FIT** automatically by the toolchain, the method to get it does not require partition extraction:
+> The timestamp is also available directly at the root:
 > ```
 > date -d @$(fdtget -t i ./image.ub / timestamp)
+> ```
+> If you have an image using a LOKI core older than v2.0.0, this metadata will not be in the outer FIT, and must be extracted from partition 1 first with  `dumpimage` ([part of u-boot-tools](https://man.archlinux.org/man/extra/uboot-tools/dumpimage.1.en)) on your development host system, you can get LOKI metadata information from the top-level FIT by running:
+> ```
+> dumpimage -T flat_dt -p 1 ./image.ub -o /dev/stdout 2>/dev/stderr | fdtget -t s /dev/fd/0 /loki-metadata application-name
 > ```
 
 ## Updating
