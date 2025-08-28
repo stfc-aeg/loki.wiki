@@ -61,7 +61,7 @@ The LOKI base adapter code is documented with Sphinx. See the `./docs/` director
 | - | ----- | ---------- | ----------- |
 | [Booting, Updating, Debugging and Configuring LOKI Systems](Booting-Updating-Debugging-and-Configuring-LOKI-Systems) | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
 | [Configuring Odin-Control on LOKI Systems](Server-Configuration) | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| [System Integration](Guidance-on-Integration) (Pinouts) |  | :heavy_check_mark: | :heavy_check_mark: |
+| [System Integration](Guidance-on-Integration) (Pinouts) | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
 | [Application Repository Toplevel Design](Guidance-on-LOKI-Project-Toplevel-Design) |  | :heavy_check_mark: | :heavy_check_mark: |
 | [LOKI-based Adapter Creation](Guidance-on-Carrier-Class-Creation) |  | :heavy_check_mark: | :heavy_check_mark: |
 | [Creating Live-mounted Debug Virtual Environments](Process-For-Creating-LOKI-Control-Host-Virtual-Environments) |  | :heavy_check_mark: | :heavy_check_mark: |
