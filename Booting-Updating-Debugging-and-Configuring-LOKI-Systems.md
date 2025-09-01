@@ -2,9 +2,6 @@
 This is a summary of how typical LOKI-based systems will boot, and how you can update images / recover them.
 For more detailed documentation on the project toolflow and build process, see [Guidance on Top-level Design](https://github.com/stfc-aeg/loki/wiki/Guidance-on-LOKI-Project-Toplevel-Design).
 
-Generally, your tool for working with images on the LOKI system itself is `loki-update.sh`, which is built in.
-See `loki-update.sh --help` for information beyond what appears in this guide.
-
 > [!NOTE]
 > Although the information in this page is still relevant, there is now a recently developed [`loki-update`](https://github.com/stfc-aeg/loki-update/) system preinstalled on most images, running as another `odin-control` instance (typically on port 8889).
 > This will allow for the uploading and updating of images, backing up, updating the flash recovery etc with a more intuitive interface.
@@ -219,6 +216,13 @@ image info in emmc:
 > ```
 
 ## Updating
+
+> [!NOTE]
+> Although the information in this page is still relevant, there is now a recently developed [`loki-update`](https://github.com/stfc-aeg/loki-update/) system preinstalled on most images, running as another `odin-control` instance (typically on port 8889).
+> This will allow for the uploading and updating of images, backing up, updating the flash recovery etc with a more intuitive interface.
+>
+> On your control machine browse to `http://<LOKI IP>:8889` to see if this is running.
+
 In essence, the idea is to get the boot files (`image.ub`, `boot.scr`, `BOOT.BIN`) onto the desired boot device.
 Typically this is the eMMC, which is mounted to `/mnt/sd-mmcblk0p1`.
 For progamming the flash, the files go on separate mtd 'partitions' that must be programmed with `flashcp`.
@@ -303,6 +307,9 @@ If you've added an SSH config entry for the device (and potentially used a passw
 
 > [!WARNING]
 > You must be root
+
+> [!WARNING]
+> Recovery images will fit in the partition, but note that many application images are now too large. The limit is 100M.
 
 To be safe, I would recommend replacing all parts of the system.
 
