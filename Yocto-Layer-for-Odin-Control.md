@@ -248,7 +248,8 @@ FILES_${PN} += "${base_prefix}/opt/loki-detector/instances/${PN}/*"
 
 Some other settings:
 
-- The `RDEPENDS` is used to specify any dependencies you need along with your recipe
+- The `RDEPENDS` is used to specify any runtime dependencies you need along with your recipe
+    - Suggested often-used dependencies are `python3-matplotlib` and `python3-numpy`. These were originally always build into the core, but are now only built if the application requires them. You can also add them to `layer.conf` if they are not specific to the recipe.
 - `SUMMARY` should be updated for your project
   ` This example is using a react-based UI, which has already been compiled and made available as a build artifact from a separate repository. This is the recommended way of producing a UI. See below.
 - `REPO_STATIC_PATH` is used to point the base recipe to static resources from this repository/codebase, if there are any (see UI options below)
