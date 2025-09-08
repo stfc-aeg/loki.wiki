@@ -246,6 +246,14 @@ def example_thread_function(self):
 In addition, there is a `carrier.cleanup()` function that should be called by any adapter implementing a LOKI carrier derived class.
 You may extend this function in your carrier to perform any cleanup operations (such as placing the detector in a safe state), but you *must* use `super` to call the superclass method.
 
+Code in the adapter (`cleanup()` is called automatically by `odin-control`):
+```python
+def cleanup():
+    self.carrier_instance.cleanup()
+```
+
+And the carrier function:
+
 ```python
 def cleanup(self):
     # The cleanup function is called by odin-control on exit, for example if reloaded in debug mode
