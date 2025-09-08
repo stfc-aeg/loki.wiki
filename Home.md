@@ -67,6 +67,7 @@ The LOKI base adapter code is documented with Sphinx. See the `./docs/` director
 | [Creating Live-mounted Debug Virtual Environments](Process-For-Creating-LOKI-Control-Host-Virtual-Environments) |  | :heavy_check_mark: | :heavy_check_mark: |
 | [Creating a Yocto Layer for an Application Odin-Control Adapter](Yocto-Layer-for-Odin-Control) |  | ✔️ | ✔️ |
 | [Altering the Hardware Design and Device Tree](Guidance-on-Altering-Hardware-Design-and-Device-Tree) |  | ✔️ | ✔️ |
+| [General Project / PetaLinux / Yocto Tips and Troubleshooting](General-Project---PetaLinux---Yocto-Tips) |  | ✔️ | ✔️ |
 | [Upgrading LOKI Kernel version](Upgrading-LOKI-Kernel-Version) |  |  | ✔️ |
 | [LOKI-based Adapter Maintainer Docs](Maintainer-LOKI-Carrier-Class-Documentation) |  |  | ✔️ |
 | [Yocto / OS Configuration Maintainer Docs](Maintainer-Yocto-Layer-Design-Choices) |  |  | ✔️ |
