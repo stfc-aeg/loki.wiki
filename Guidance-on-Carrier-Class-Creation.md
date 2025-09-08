@@ -242,6 +242,21 @@ def example_thread_function(self):
 		## DO STUFF
 		time.sleep(1)
 ```
+
+In addition, there is a `carrier.cleanup()` function that should be called by any adapter implementing a LOKI carrier derived class.
+You may extend this function in your carrier to perform any cleanup operations (such as placing the detector in a safe state), but you *must* use `super` to call the superclass method.
+
+```python
+def cleanup(self):
+    # The cleanup function is called by odin-control on exit, for example if reloaded in debug mode
+    # by a file edit.
+ 
+    # This will terminate all threads, after setting main enable to false. This should also set SYNC
+    # low first, ensuring that the ASIC completes its last packet before going down.
+    self._exit_nicely()  
+    super(LokiCarrier_BabyD, self).cleanup()
+```
+
 ### Pin Mapping and Pin Handling
 LOKI makes GPIO available to Python through the use of [libgpiod](https://git.kernel.org/pub/scm/libs/libgpiod/libgpiod.git/about/) (or at least, the Python bindings for it).
 The process for requesting access to these pins in various modes is relatively complicated, so is handled internally by reading configuration from the carrier `kwargs` supplied during initialisation.
