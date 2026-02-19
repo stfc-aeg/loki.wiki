@@ -23,6 +23,7 @@ For more detailed documentation on the project toolflow and build process, see [
 - [Backing up an image](#backing-up-an-image)
 - [First Boot / Program](#first-boot--program)
 - [Bootswitch Positions](#bootswitch-positions)
+- [RTC Battery](#rtc-battery)
 - [Debugging](#debugging)
 
 ## Summary
