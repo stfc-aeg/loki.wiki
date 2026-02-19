@@ -389,6 +389,21 @@ All relevant combinations:
 | 3 | 1 | 1 | 0 |
 | 4 | 1 | 0 | 1 |
 
+## RTC Battery
+
+The ZynqMP FPGA has a dedicated power supply for the RTC, which if powered will keep system time while the unit is unplugged. With LOKI, this is provided via a coin cell on the back of the board labelled **BT1**.
+This can be seen clearly in the picture in the section above.
+
+The voltage of the cell must be 1.4-1.6v, and it must be a diameter of 6.8mm, with a thickness of 2.0-2.6mm.
+
+The cell holder is a Keystone 2998, but note that it incorrectly seems to list cells that do not fit inside it (such as ZA13). Any size '13' hearing aid batteries will not fit.
+
+Some compatible cells (fit and voltage):
+- Duracell 364, Varta V364 (and many other batteries using 364, such as Energizer)
+- AG1 / LR621 / SR60 / SR621 from various manufacturers
+
+These are very widely available, often sold as watch batteries.
+
 ## Debugging
 To access a Linux terminal, you have two options:
 1. **`ssh` over ethernet:** If your board has come up on a network that you have access to, and you know the IP (unless otherwise configured for a static IP, LOKI will use DHCP) you can `ssh` into the device with the unprivileged user account `loki`. This account is password protected, so if you require frequent access it is reccomended that you use a key (if configured properly these will be persistent). It is not possible to directly `ssh` as the `root` user.
