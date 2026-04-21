@@ -86,6 +86,14 @@ Each has pin 1 marked.
 | 10 | GND | Ground |
 
 ## Main Connector Layout and Pins - Detailed Spec
+
+> [!WARNING]
+> **Transceivers - only GTH0 on TE0803 4AE11 Modules**
+> 
+> The number of available transceivers is limited by the module choice. Our module series of choice is the TE0803 (though the carrier should technically support TE0807 and TE0808 for full transceiver selection), which only has 4 lanes on GTH0. These lanes are also only present on TE0803 modules with Zu4x FPGA SoC variants.
+> 
+> The typical TE0803 4AE11 modules we use have these four lanes only.
+
 [LOKI - Main Connector Layout - v3.1 30-07-2025.pdf](https://github.com/user-attachments/files/21506995/LOKI.-.Main.Connector.Layout.-.v3.1.30-07-2025.pdf)
 
 [LOKI - Main Connector Pins - v3.1 30-07-2025.pdf](https://github.com/user-attachments/files/21506996/LOKI.-.Main.Connector.Pins.-.v3.1.30-07-2025.pdf)
