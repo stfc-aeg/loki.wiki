@@ -30,8 +30,6 @@ cd meta-<project>
 
 ```bash
 mkdir conf
-touch conf/petalinuxbsp.conf
-touch conf/user-rootfsconfig
 touch conf/layer.conf
 ```
 
@@ -51,7 +49,8 @@ BBFILE_COLLECTIONS += "<project>"
 BBFILE_PATTERN_<project> = "^${LAYERDIR}/"
 BBFILE_PRIORITY_<project> = "9"
 LAYERVERSION_<project> = "1"
-LAYERSERIES_COMPAT_<project> = "zeus"
+LAYERSERIES_COMPAT_<project> = "zeus"    # For 2020 tools
+LAYERSERIES_COMPAT_<project> = "langdale"    # For 2023 tools
 ```
 
 3. Create an odin-detector recipe instance (see [Creating a Recipe for an Odin-Control Instance](#creating-a-recipe-for-an-odin-control-instance)), by convention called `<project>-detector`.
@@ -59,8 +58,12 @@ LAYERSERIES_COMPAT_<project> = "zeus"
 4. Add the recipe name to the `layer.conf` so that it will always be brought into the Linux image without being a dependency.
 
 ```conf
-IMAGE_INSTALL_APPENDS = " <project>-detector"
+IMAGE_INSTALL_APPENDS = " <project>-detector"        # For 2020 tools
+IMAGE_INSTALL:append = " <project>-detector"         # For 2023 tools
 ```
+
+> [!WARNING]
+> DO NOT try and include these lines in any file aside from `layer.conf`, no matter what is already present. This leads to confusion due to the way that some petalinux-specific files are overridden between layers.
 
 5. Update your repository environment file to include the location of the new user layer (see [Repository Configuration Files](Guidance-on-LOKI-Project-Toplevel-Design#repository-configuration-files) for more information). In `repo.env`:
 
@@ -156,6 +159,9 @@ do_install_prepend() {
 LICENSE = "CLOSED"
 ```
 
+> [!WARNING]
+> For 2023 tools, `_prepend` becomes `:prepend`, `_append` becomes `:append`, and `_${PN}` becomes `:${PN}`
+
 #### Application Recipe
 
 You can initially create this file using this template:
@@ -200,6 +206,9 @@ REPO_CONFIG_PATH = 'control/config/config.cfg'
 
 FILES_${PN} += "${base_prefix}/opt/loki-detector/instances/${PN}/*"
 ```
+
+> [!WARNING]
+> For 2023 tools, `_prepend` becomes `:prepend`, `_append` becomes `:append`, and `_${PN}` becomes `:${PN}`
 
 > [!NOTE]
 > If using remote complied React resources, `REPO_STATIC_PATH` must be the same as `REACT_SOURCE_PATH`
