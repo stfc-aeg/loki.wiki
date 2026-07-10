@@ -11,6 +11,12 @@ The *virtual environment method is the better one*, but is can be more difficult
 ## Access Issues
 Virtual environments cannot simply be read-only directories; the system utilising it actually had to be able to write to the area, which means they also don't play well if being used by more than one system.
 ## Steps
+
+> [!NOTE]
+> **These are only example commands**
+> 
+> These examples use test application `babyd`- your directory is likely to differ.
+
 1. Create the virtual environment from the connected LOKI board, in a detector-specific directory. Do this as the `loki` user so that it is able to source the environment (this may mean you need to update permissions of the detector specific directory)
 	- `--system-site-packages` means that any modules not replaced will still be used from the image's installed resources
 	```bash
