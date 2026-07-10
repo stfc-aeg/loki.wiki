@@ -43,7 +43,7 @@ WARNING: You are using pip version 19.2.3, however version 24.0 is available.
 You should consider upgrading via the 'pip install --upgrade pip' command	
 ```
 
-> [!INFO]
+> [!NOTE]
 > From this point forward, you can use your virtual environment to manually run `odin-control`.
 > The following steps concern using this virtual environment for services that automatically run from boot.
 
