@@ -27,7 +27,7 @@ Virtual environments cannot simply be read-only directories; the system utilisin
 	petalinux-custom:/controlhost/babyd/loki_rev2_ser6$ source dev-env/bin/activate
 	(dev-env) petalinux-custom:/controlhost/babyd/loki_rev2_ser6$
 	```
-3. Install the adapter as a relative path
+3. Install the adapter as a relative path - *this assumes that you already have a local copy of an `odin-control` adaptor*
 	- This can be shared between detectors if desired
 	- You will not be able to use the `-e` editable path if the directory is not be writeable by `loki`. To make sure it is, change to the `src` directory and run `chmod a+w .`, so that the install can create files on install. This may have unpredictable results when used with multiple systems.
 		- Changes therefore may not take effect until you restart the service completely
