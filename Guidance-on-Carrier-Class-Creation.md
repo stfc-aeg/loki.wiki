@@ -67,7 +67,7 @@ class LokiCarrier_BabyD (LokiCarrier_1v0):
 
     def _gen_app_paramtree(self):
         # This custom parameter tree function must be overridden, even if it is empty for now
-        self.custom_pt = {
+        custom_pt = {
         }
         return custom_pt
 ```
