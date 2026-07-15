@@ -76,11 +76,11 @@ Each has pin 1 marked.
 | - | - | - | - |
 | 1 | HD_G2_L2_N | 3v3 IO | G10 |
 | 2 | HD_G2_L2_P | 3v3 IO | H11 |
-| 3 | HD_G2_L3_N | 3v3 IO |  |
-| 4 | HD_G2_L3_P | 3v3 IO |  |
-| 5 | HD_G2_L4_N | 3v3 IO |  |
-| 6 | HD_G2_L4_P | 3v3 IO |  |
-| 7 | HD_G2_L5_N | 3v3 IO |  |
+| 3 | HD_G2_L3_N | 3v3 IO | H12 |
+| 4 | HD_G2_L3_P | 3v3 IO | J12 |
+| 5 | HD_G2_L4_N | 3v3 IO | F11 |
+| 6 | HD_G2_L4_P | 3v3 IO | F12 |
+| 7 | HD_G2_L5_N | 3v3 IO | A10 |
 | 8 | HD_G2_L5_P | 3v3 IO |  |
 | 9 | VDD3V3 | 3.3v output |  |
 | 10 | GND | Ground |  |
