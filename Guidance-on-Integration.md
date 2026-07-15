@@ -27,18 +27,18 @@ Each has pin 1 marked.
 #### PL5 - 1.8v IO Header
 
 
-| Pin Number | Signal | Purpose |
-| - | - | - |
-| 1 | HP_G1_L16_P | 1v8 IO |
-| 2 | HP_G1_L16_N | 1v8 IO |
-| 3 | HP_G1_L17_P | 1v8 IO |
-| 4 | HP_G1_L17_N | 1v8 IO |
-| 5 | HP_G1_L18_P | 1v8 IO |
-| 6 | HP_G1_L18_N | 1v8 IO |
-| 7 | HP_G1_L19_P | 1v8 IO |
-| 8 | HP_G1_L19_N | 1v8 IO |
-| 9 | VDD3V3 | 3.3v output |
-| 10 | GND | Ground |
+| Pin Number | Signal | Purpose | TE0803 Package Pin |
+| - | - | - | - |
+| 1 | HP_G1_L16_P | 1v8 IO | F2 |
+| 2 | HP_G1_L16_N | 1v8 IO | E2 |
+| 3 | HP_G1_L17_P | 1v8 IO |  |
+| 4 | HP_G1_L17_N | 1v8 IO |  |
+| 5 | HP_G1_L18_P | 1v8 IO |  |
+| 6 | HP_G1_L18_N | 1v8 IO |  |
+| 7 | HP_G1_L19_P | 1v8 IO |  |
+| 8 | HP_G1_L19_N | 1v8 IO |  |
+| 9 | VDD3V3 | 3.3v output |  |
+| 10 | GND | Ground |  |
 
 #### PL4 - Zynq Monitor, Reset and I2C
 
@@ -72,18 +72,18 @@ Each has pin 1 marked.
 
 #### PL2 - 3.3v IO Header
 
-| Pin Number | Signal | Purpose |
+| Pin Number | Signal | Purpose | TE0803 Package Pin |
 | - | - | - |
-| 1 | HD_G2_L2_N | 3v3 IO |
-| 2 | HD_G2_L2_P | 3v3 IO |
-| 3 | HD_G2_L3_N | 3v3 IO |
-| 4 | HD_G2_L3_P | 3v3 IO |
-| 5 | HD_G2_L4_N | 3v3 IO |
-| 6 | HD_G2_L4_P | 3v3 IO |
-| 7 | HD_G2_L5_N | 3v3 IO |
-| 8 | HD_G2_L5_P | 3v3 IO |
-| 9 | VDD3V3 | 3.3v output |
-| 10 | GND | Ground |
+| 1 | HD_G2_L2_N | 3v3 IO | G10 |
+| 2 | HD_G2_L2_P | 3v3 IO | H11 |
+| 3 | HD_G2_L3_N | 3v3 IO |  |
+| 4 | HD_G2_L3_P | 3v3 IO |  |
+| 5 | HD_G2_L4_N | 3v3 IO |  |
+| 6 | HD_G2_L4_P | 3v3 IO |  |
+| 7 | HD_G2_L5_N | 3v3 IO |  |
+| 8 | HD_G2_L5_P | 3v3 IO |  |
+| 9 | VDD3V3 | 3.3v output |  |
+| 10 | GND | Ground |  |
 
 ## Main Connector Layout and Pins - Detailed Spec
 
