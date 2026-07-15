@@ -73,7 +73,7 @@ Each has pin 1 marked.
 #### PL2 - 3.3v IO Header
 
 | Pin Number | Signal | Purpose | TE0803 Package Pin |
-| - | - | - |
+| - | - | - | - |
 | 1 | HD_G2_L2_N | 3v3 IO | G10 |
 | 2 | HD_G2_L2_P | 3v3 IO | H11 |
 | 3 | HD_G2_L3_N | 3v3 IO |  |
