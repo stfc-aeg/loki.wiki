@@ -94,6 +94,19 @@ self.adapters['odin_sequencer'].add_context('asic', self.carrier._asic)
 
 ### 5. Creation of the Setup File
 
+> [!WARNING]
+> **Yocto 4.1 Limited Compatibility with PEP517**
+> 
+> Within Yocto 4.1 Langdale (check your `layer.conf` for the current version) there is limited support for PEP517 such that a `setup.py` is still required, although `pyproject.toml` can still use used in parallel. In practice this requires that a 'stub' `setup.py` is needed to allow the build to progress.
+> 
+> #TODO stub contents
+> 
+> Additionally, the versions of some install tools are quite old, and therefore you may need to edit or patch (in Yocto) your requirements in the TOML:
+> - `setuptools` [version 65.0.2](https://layers.openembedded.org/layerindex/recipe/37586/)
+> - `setuptools_scm` [version 7.0.5](https://layers.openembedded.org/layerindex/recipe/162130/)
+> 
+> Eventually when the toolchain migrates to 2024+, the `pyproject.toml` will be accepted by default without these workarounds.
+
 The Python module now needs a setup file. This is a standardised file and out of scope. However, some considerations:
 - `install_requires` should include `odin-control`
 - The repository URL should point to your own repository
