@@ -158,7 +158,7 @@ Once U-Boot has located its first 'bootable' device with a valid image, it will 
 Debugging both the bootloader and kernel are possible using the available UART (see [Debugging](#debugging)).
 
 ### Booting to Recovery from eMMC Bootloader
-By holding user button 1 during the boot process, you can boot to the recovery image in SoM flash.
+By holding user button 1 (or both, since currently the other button has no function at boot) during the boot process, you can boot to the recovery image in SoM flash.
 This will work without touching the boot select switch, as long as there is a working bootloader present in the eMMC.
 
 Hold the button down while the device is reset or power cycled until you see the normal strobe from user LED 0-3 (red->green) followed by both green LEDS remaining lit.
@@ -225,7 +225,7 @@ image info in emmc:
 > On your control machine browse to `http://<LOKI IP>:8889` to see if this is running.
 
 In essence, the idea is to get the boot files (`image.ub`, `boot.scr`, `BOOT.BIN`) onto the desired boot device.
-Typically this is the eMMC, which is mounted to `/mnt/sd-mmcblk0p1`.
+Typically this is the eMMC, which is mounted to `/mnt/sd`.
 For progamming the flash, the files go on separate mtd 'partitions' that must be programmed with `flashcp`.
 Although this could be done manually, some tools have been written to make it easier.
 
@@ -235,20 +235,30 @@ The `image.ub` contains only the OS image, but if you have only made updates to 
 However, **if you have made changes to the hardware design (firmware), you *MUST* also replace the `BOOT.BIN`**.
 
 There are a few methods:
-1. **Network Copy:**
+1. **`loki-update` Web UI** (For boot files only)
+2. **Network Copy:**
 The easiest method is typically to use `scp` to copy over an available network to the unprivileged `loki` user's home directory (convenient since this is volatile and will be erased at restart): `scp /PATH/TO/BUILDFILES/{image.ub,boot.scr,BOOT.BIN} loki@<LOKIIP>:~/`.
 You can then `ssh` in and proceed with steps below.
 
-2. **microSD Transfer:**
-An alternative method is to use a microSD card: copy the files onto it, insert it into the device, and after logging in they will be found in `/mnt/sd-mmclk1p1/`.
+3. **microSD Transfer:**
+An alternative method is to use a microSD card: copy the files onto it, insert it into the device, and after logging in they will be found in `/mnt/sd/`.
 They can be installed using the tools (below) directly from this directory.
 
-3. **NFS Mount:**
+4. **NFS Mount:**
 Finally, some systems are configured to NFS mount directories from a host machine.
 If there is an image update directory (typically configured in the host's `layout.conf` as `IMAGE_UPDATE_LOC`_), copy the files there on the host.
 When you log in, the files will be present at `/controlhost/<APPLICATION NAME>/${IMAGE__UPDATE_LOC}`.
 
 ### Updating Main (Application) Image
+
+#### Modern method: `loki-update` Web UI
+
+> [!INFO]
+> This backup functionality is also now available in the `loki-update` web UI on port 8889. This allows you to inspect images in each location as well as programming new ones, backing up and restoring.
+> 
+> You may also initiate a reboot of the board from here.
+
+#### Manually, using `loki-update.sh` Script
 
 > [!WARNING]
 > You must be root
@@ -303,8 +313,17 @@ function loki-netflash-reboot() {
 This means that assuming I've already added my SSH key to the device, everything works on one command and I only have to type in the root password.
 If you've added an SSH config entry for the device (and potentially used a passwordless key) this could be as simple as something like `loki-netflash-reboot babyd loki/os/petalinux-custom/images/linux/` assuming I'm in the application project's root directory.
 
-
 ### Updating Recovery Image
+
+#### Using the `loki-update` Web UI
+
+Go to the web UI, default port 8889.
+
+The secondary installations panel allows you to program the flash recovery, which should be selected from the LOKI repository releases if networked.
+
+#### Using `loki-update.sh` Tool Directly
+
+This should no longer frequently be required
 
 > [!WARNING]
 > You must be root
@@ -328,6 +347,9 @@ Although the 'recovery' image is present to ensure that a bootable image is alre
 This facility will store the image in a secondary directory in the eMMC so that it can be later recovered.
 The eMMC is by far large enough to accommodate this.
 
+> [!INFO]
+> This backup functionality is also now available in the `loki-update` web UI on port 8889. This allows you to inspect images in each location as well as programming new ones, backing up and restoring.
+
 To back up the current eMMC image:
 
 ```bash
@@ -348,7 +370,7 @@ You will need to either change it to boot from flash (if available) or micro-SD.
 If you want to program the board, you will also need a mechanism for getting an image onto it: network `scp` is easiest, but you can also use a micro-SD for the transfer if not.
 
 > [!NOTE]
-> On first boot, the system will automatically format the eMMC for you, so it will appear as `/mnt/sd-mmcblk0p1`.
+> On first boot, the system will automatically format the eMMC for you, so it will appear as `/mnt/emmc`.
 
 If you don't want to actually program the board -if are just testing it- you could use the micro-SD boot method without programming in a new image.
 
@@ -366,8 +388,9 @@ If you don't want to actually program the board -if are just testing it- you cou
 4. Boot the board either with network access to it, or using an XMOD adapter for USB UART (see [Debugging](#debugging)).
 5. From here you can:
     - Utilise the tools available in the Embedded Linux image to run test code, debug hardware and operate peripherals.
-    - Clone your image to the eMMC (`loki-update.sh --target=emmc --source-dev sd` as root) if you would like a persistent installation.
-    - Consider programming a recovery image if there is nothing in flash (`loki-update.sh --target=flash --source-dev sd` as root) ([Updating Recovery Image](#updating-recovery-image)).
+    - Use the loki-update UI made available in the recovery image via a web browser on port 8889 (default) to program the main eMMC or flash recovery
+    - Manually clone your image to the eMMC (`loki-update.sh --target=emmc --source-dev sd` as root) if you would like a persistent installation.
+    - Consider manually programming a recovery image if there is nothing in flash (`loki-update.sh --target=flash --source-dev sd` as root) ([Updating Recovery Image](#updating-recovery-image)).
 
 > [!TIP]
 > Don't forget to return the boot switches to normal once you're done!
