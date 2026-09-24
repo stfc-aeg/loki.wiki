@@ -82,7 +82,7 @@ On boot, the LOKI system will look for a control host providing a valid control 
 By default it will expect this to be located at default control host IP and mountpoint `192.168.100.1:/opt/export/loki`.
 By convention, most systems should have it located here (all 'standard' control hosts).
 
-However, if you need to override the default location, **you must modify the /mnt/sd-mmcblk0p1/loki-config/loki-host.conf` file on your specific unit's eMMC card**.
+However, if you need to override the default location, **you must modify the /mnt/emmc/loki-config/loki-host.conf` file on your specific unit's eMMC card**.
 
 Inside this file, set the host IP and mountpoint with variables `LOKI_CONTROLHOST_IP` and `LOKI_CONTROLHOST_MOUNTPOINT`.
 
