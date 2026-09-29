@@ -26,6 +26,11 @@ images for the system are produced from FPGA firmware (Xilinx Vivado) through to
 while application-specifics (custom firmware, detector-specific ASIC adapters for odin-control, pinouts) make use of the aforementioned git submodule. The complexity of developing control software for the
 platform is reduced by pre-installed support for 'odin-control' adapters, and managers for auto-starting control servers as configured by the user.
 
+> [!NOTE]
+> **Looking for how to start your application repository?**
+> 
+> New applications should make use of the [application template repository](https://github.com/stfc-aeg/loki-embedded-application-template)- see its README.
+
 ## Technical Spec
 Trenz TE0803/8 SoM:
 This is the core of the device, hosting the MPSoC. It is available in a product range of varying
