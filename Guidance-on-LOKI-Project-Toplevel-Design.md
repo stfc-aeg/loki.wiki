@@ -12,7 +12,11 @@ Contents:
 - [Building the Recovery Image](#building-the-recovery-image)
 
 ## Introduction
-#TODO What LOKI is, the hardware it relates to, and what is already defined in the base project (use diagrams!). General concepts like what odin-control is.
+
+> [!NOTE]
+> **Looking for how to start your application repository?**
+> 
+> New applications should make use of the [application template repository](https://github.com/stfc-aeg/loki-embedded-application-template)- see its README.
 
 ## Typical Application Repository Architecture
 
@@ -144,6 +148,10 @@ A good example of this is the [BabyD UI Repo](https://github.com/stfc-aeg/babyd-
 There is more information on how to build in these resources to Yocto recipes for `odin-control` in [this wiki article](https://github.com/stfc-aeg/loki/wiki/Yocto-Layer-for-Odin-Control).
 
 ## Creating an Application Project with LOKI as a Submodule
+
+> [!WARNING]
+> This method is now out of date, but required in case of maintaining old projects. New projects should use [the application template](https://github.com/stfc-aeg/loki-embedded-application-template).
+
 1. Create your application directory / repository
 
 ```bash
@@ -214,5 +222,3 @@ make -f MakefileRecovery
 
 The image outputs will be built to `os/petalinux-custom/images/linux/`.
 To upload these files to a board, see [Booting, Configuring and Updating Systems](https://github.com/stfc-aeg/loki/wiki/Booting-Updating-Debugging-and-Configuring-LOKI-Systems).
-
-## Examples of Different Techniques - HEXITEC-MHz vs BabyD
