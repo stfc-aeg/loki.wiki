@@ -33,7 +33,7 @@ This is a python library that facilitates the control of JTAG devices.
 > [!NOTE]
 > **A note on firmware design and device tree**
 > 
-> This software is a Python uio-based driver, which requires that the JTAG interface being used is registered as a UI device and is of type `debug_bridge` from Xilinx in *From AXI to JTAG* mode (selected when IP is added to the block design).
+> This software is a Python uio-based driver, which requires that the JTAG interface being used is registered as a UIO device and is of type `debug_bridge` from Xilinx in *From AXI to JTAG* mode (selected when IP is added to the block design).
 > 
 > For the IP to be added to the device tree and accessible, you must also add a device tree modification like this:
 > 
