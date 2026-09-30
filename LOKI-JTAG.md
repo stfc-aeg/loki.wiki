@@ -1,6 +1,6 @@
 # LOKI JTAG
 
-This is a python library that facilitates the control of JTAG devices.
+This is a python library that facilitates the control of JTAG devices. It is baked into LOKI devices; the source can be found [here](https://github.com/stfc-aeg/loki/tree/master/os/petalinux-custom/project-spec/meta-user/recipes-devtools/python/python-axi-jtag/), installed as `python-axi-jtag`.
 
 **Table of Contents:**
 
