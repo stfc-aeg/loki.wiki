@@ -30,6 +30,21 @@ This is a python library that facilitates the control of JTAG devices.
     -   [Reading a Register](#reading-a-register)
     -   [Reading a Destructive Register](#reading-a-destructive-register)
 
+> [!NOTE]
+> **A note on firmware design and device tree**
+> 
+> This software is a Python uio-based driver, which requires that the JTAG interface being used is registered as a UI device and is of type `debug_bridge` from Xilinx in *From AXI to JTAG* mode (selected when IP is added to the block design).
+> 
+> For the IP to be added to the device tree and accessible, you must also add a device tree modification like this:
+> 
+> ```conf
+> &debug_bridge_0 {
+>     compatible = "generic-uio";
+> };
+> ```
+> 
+> The full guide on how to perform this modification process is [here](https://github.com/stfc-aeg/loki/wiki/Guidance-on-Altering-Hardware-Design-and-Device-Tree#modifying-the-loki-device-tree).
+
 ## Creating a JTAG Device
 
 To create an instance of a JTAG device to interact with, simply instantiate an instance of the `GenericDevice` class. This class' constructor takes a path to the corresponding configuration file (more on this below).
