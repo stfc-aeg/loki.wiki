@@ -19,6 +19,11 @@ A good example of how this can work is in the [BabyD repository](https://github.
   - [Application Recipe Configuration Files](#application-recipe-configuration-files)
 - [Troubleshooting](#troubleshooting)
 
+## Modifying the Device Tree
+
+> [!NOTE]
+> Modifying the device tree (and the Yocto layer parts that achieve it) are covered elsewhere in the [Altering Hardware Design and Device Tree](https://github.com/stfc-aeg/loki/wiki/Guidance-on-Altering-Hardware-Design-and-Device-Tree#modifying-the-loki-device-tree) section.
+
 ## Creating the Yocto Layer
 
 1. Create the parent directories from your project root. The name `meta-<project>` is just a convention, but the other directories and files must have the same names to overlay properly.
