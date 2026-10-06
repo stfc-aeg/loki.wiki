@@ -39,16 +39,19 @@ touch $YOURLAYERPATH/recipes-bsp/device-tree/files/custom-pins.dtsi
 Now we can populate the contents of the append file to include this DTSI (DTS include) file.
 ```conf
 # Contents of device-tree.bbappend
-FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
+FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
 
 SRC_URI += "file://custom-pins.dtsi \
             "
 
-do_configure_append() {
+do_configure:append() {
     # Add an include line to the base device tree for our extra definition
     sed -i '2i /include/ "custom-pins.dtsi"' ${WORKDIR}/system-user.dtsi
 }
 ```
+
+> [!WARNING]
+> For 2023 tools, `_prepend` becomes `:prepend`, `_append` becomes `:append`, and `_${PN}` becomes `:${PN}` (already modified here)
 
 > [!NOTE]
 > This line will include the custom DTSI file after the main system one, meaning the modifications in the LOKI DTSI will be applied **after** it, and as such will override it.
