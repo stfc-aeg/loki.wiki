@@ -139,22 +139,22 @@ You can create this initially by using this template:
 ```conf
 SUMMARY = "A recipe for the <project> adapter"
 
-RDEPENDS_${PN} += "odin-control (= 1.6.0)"
+RDEPENDS:${PN} += "odin-control (= 1.6.0)"
 
 SRC_URI = "file://control/* \
           "
 
 inherit setuptools3
 
-do_configure_prepend() {
+do_configure:prepend() {
 	cd ${WORKDIR}/<directory_with_setup.py>
 }
 
-do_compile_prepend() {
+do_compile:prepend() {
 	cd ${WORKDIR}/<directory_with_setup.py>
 }
 
-do_install_prepend() {
+do_install:prepend() {
 	cd ${WORKDIR}/<directory_with_setup.py>
 }
 
@@ -163,7 +163,7 @@ LICENSE = "CLOSED"
 ```
 
 > [!WARNING]
-> For 2023 tools, `_prepend` becomes `:prepend`, `_append` becomes `:append`, and `_${PN}` becomes `:${PN}`
+> For 2023 tools, `_prepend` becomes `:prepend`, `_append` becomes `:append`, and `_${PN}` becomes `:${PN}` (already modified here)
 
 #### Application Recipe
 
