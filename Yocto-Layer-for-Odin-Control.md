@@ -49,8 +49,11 @@ BBFILE_COLLECTIONS += "<project>"
 BBFILE_PATTERN_<project> = "^${LAYERDIR}/"
 BBFILE_PRIORITY_<project> = "9"
 LAYERVERSION_<project> = "1"
-LAYERSERIES_COMPAT_<project> = "zeus"    # For 2020 tools
-LAYERSERIES_COMPAT_<project> = "langdale"    # For 2023 tools
+
+# For 2020 tools
+LAYERSERIES_COMPAT_<project> = "zeus"
+# For 2023 tools
+LAYERSERIES_COMPAT_<project> = "langdale"
 ```
 
 3. Create an odin-detector recipe instance (see [Creating a Recipe for an Odin-Control Instance](#creating-a-recipe-for-an-odin-control-instance)), by convention called `<project>-detector`.
