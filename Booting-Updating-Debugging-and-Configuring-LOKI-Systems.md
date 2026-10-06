@@ -253,7 +253,7 @@ When you log in, the files will be present at `/controlhost/<APPLICATION NAME>/$
 
 #### Modern method: `loki-update` Web UI
 
-> [!INFO]
+> [!TIP]
 > This backup functionality is also now available in the `loki-update` web UI on port 8889. This allows you to inspect images in each location as well as programming new ones, backing up and restoring.
 > 
 > You may also initiate a reboot of the board from here.
