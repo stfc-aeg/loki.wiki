@@ -110,7 +110,7 @@ Create the recipe files themselves (update name to match your project):
 
 ```bash
 touch <project>-adapter.bb
-touch <project>.bb
+touch <project>-instance.bb
 ```
 
 ### Adding the Control Source
@@ -129,7 +129,7 @@ There are two types of recipe files that need to be created, adapter recipe(s) a
 
 An adapter recipe uses `<project>-adapter.bb` as its naming convention. This recipe is used to install an adapter as a python package that the application recipe will later depend on.
 
-An application recipe uses `<project>.bb` as its naming convention. This recipe is used to install any UIs, or config files that are required.
+An application recipe uses `<project>-instance.bb` as its naming convention. This recipe is used to install any UIs, or config files that are required.
 
 ### Templates
 
@@ -144,9 +144,9 @@ You can create this initially by using this template:
 ```conf
 SUMMARY = "A recipe for the <project> adapter"
 
-RDEPENDS:${PN} += "odin-control (= 1.6.0)"
+RDEPENDS:${PN} += "python3-odin-control (>= 2.0.0)"
 
-SRC_URI = "file://control/* \
+SRC_URI = "file://control/ \
           "
 
 inherit setuptools3
@@ -228,7 +228,7 @@ FILES_${PN} += "${base_prefix}/opt/loki-detector/instances/${PN}/*"
   - If (**typical**) your control code is in the current application repository, specify the local location (this also works with symlink directories). E.g.
 
   ```conf
-  SRC_URI = "file://control/* \
+  SRC_URI = "file://control/ \
             "
   ```
 
@@ -299,7 +299,7 @@ To add a files from a local directory (files in the Yocto layer):
 
 ```conf
 # Add the files to the source for the recipe
-SRC_URI += " file://control/*"
+SRC_URI += " file://control/"
 
 # Install the target directory into the image
 copy_resource_protected 'control/clkgen' 'clkgen'
@@ -308,7 +308,7 @@ copy_resource_protected 'control/clkgen' 'clkgen'
 To add a directory from a cloned source after creating the destination directory:
 
 ```conf
-do_install_append() {
+do_install:append() {
     # Add a directory to the image for the clock configs at the same relative place
     loki_mkdir 'carrier'    # Must create parent
     copy_resource_protected '${MERCURY_REPO_CLONED_BASE}/control/test/carrier/clk_config' 'carrier/clk_config'
@@ -327,7 +327,7 @@ Essentially this boils down to three steps:
 2. Move the sequencer's `index.html` to a page with a different name post-install, to clear the way for the React UI:
 
 ```conf
-do_install_prepend() {
+do_install:prepend() {
     # Rename the original UI index.html to prevent conflict. This means the sequencer
     # can be accessed at <IP>:8888/original.html
     # TEMPORARY UNTIL SEQUENCER IS INCLUDED IN REACT UI
@@ -338,7 +338,7 @@ do_install_prepend() {
 3. Copy of the React resources manually, hoping that none of the filenames conflict with filenames of the sequencer UI already added to the same location:
 
 ```conf
-do_install_append() {
+do_install:append() {
 
     # Directly copy the resources into the default working static location.
     # This is an untidy way of doing things, and relies on a lack of conflicts
@@ -361,12 +361,12 @@ To override these default configurations for your application, follow these step
 3. Add the following to `<project>.bb`:
 
 ```
-do_install_append() {
+do_install:append() {
     install -d ${D}${base_prefix}/etc/conf.d/loki-config
     install -m 0644 '${WORKDIR}/<project>-config.conf' '${D}${base_prefix}/etc/conf.d/loki-config/<project>-config.conf'
 }
 
-FILES_${PN} += "${base_prefix}/etc/conf.d/loki-config/*"
+FILES:${PN} += "${base_prefix}/etc/conf.d/loki-config/*"
 ```
 
 ### Automatically Starting Intances
